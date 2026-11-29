@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Nivesho SIP Guide</title>
+<meta name="description" content="Mutual funds explained for first-time investors in India: SIP calculator, cost of waiting, crash test, money personality quiz and a facts-only fund explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Unbounded:wght@800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08102b);--ink:light-dark(#0b1437,#eef1fb);--soft:light-dark(#566079,#a3add0);--line:light-dark(#e5e8f0,#1f2a55);--card:light-dark(#ffffff,#0e1838);--tint:light-dark(#fbf8f3,#0b1431);--acc:light-dark(#d9650a,#ffa24d);--acct:light-dark(#fff1e3,#3a2710);--grow:light-dark(#138808,#4cc95e);--growt:light-dark(#e8f5e6,#0f2e1a);--saff:#ff9933;--mute:light-dark(#d8dce8,#2c3766);--dark:light-dark(#ffffff,#08102b);--dk2:light-dark(#ffffff,#0e1838);--dkline:light-dark(#e5e8f0,#1f2a55);--dktext:light-dark(#0b1437,#eef1fb);--dksoft:light-dark(#566079,#a3add0);--saffink:light-dark(#d9650a,#ffa24d);--hair:var(--line);--panel:var(--card);--onacc:#fff}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,68px)}
+h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:14px}
+h3{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+h1 em,h2 em{font-style:normal;color:var(--acc)}
+p{margin:0 0 12px;max-width:62ch}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.lede{font-size:clamp(17px,1.4vw,19px);color:var(--soft);margin:16px 0 24px;max-width:56ch}
+.note{font-size:14px;color:var(--soft)}
+.note a{color:var(--acc)}
+.lvl{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:var(--acc);background:var(--acct);border-radius:99px;padding:5px 12px 5px 8px;margin-bottom:18px}
+.lvl::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}
+.lvl.done::before{background:currentColor;box-shadow:inset 0 0 0 3px var(--acct)}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--dark) 94%,transparent);backdrop-filter:blur(14px);color:var(--dktext);padding:12px max(5vw,16px);border-bottom:0}
+nav{border-bottom:1px solid var(--dkline)!important}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,#ff9933 0 33.3%,#ffffff 33.3% 66.6%,#138808 66.6%)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+.logo{font:800 21px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo::before{content:"";width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#ff9933 0 50%,#138808 50%)}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-right:auto}
+.links a{text-decoration:none;font-size:14px;font-weight:500;color:var(--dksoft);padding:6px 0}
+.links a:hover{color:var(--dktext)}
+.xp{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--dksoft);background:var(--dk2);border:1px solid var(--dkline);border-radius:99px;padding:6px 12px}
+.xpbar{width:90px;height:6px;border-radius:3px;background:var(--dkline);overflow:hidden}
+.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9933,#138808);transition:width .6s}
+.intro{background:var(--dark);color:var(--dktext);padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(32px,4vw,56px);overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center}
+.intro h1 em{color:var(--saffink)}
+.intro .lede{color:var(--dksoft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:99px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:#ff9933;color:#0b1437}
+.btn.pri:hover{background:#ffa94d}
+.btn.ghost{background:transparent;color:var(--dktext);box-shadow:inset 0 0 0 1px var(--dkline)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--dksoft)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:14px;color:var(--dksoft)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust span::before{content:"";width:6px;height:6px;border-radius:50%;background:#4cc95e}
+.phonewrap{display:flex;justify-content:center;position:relative}
+.phonewrap::before{content:"";position:absolute;width:115%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#ff993333,transparent);top:50%;left:50%;transform:translate(-50%,-50%)}
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:9/18.5;background:#000;border-radius:46px;padding:10px;box-shadow:0 0 0 1px #2c3140,0 40px 70px -30px #0b143766}
+.screen{height:100%;border-radius:37px;background:#f6f7fb;color:#0b0d12;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.sbar{display:flex;justify-content:space-between;padding:12px 22px 4px;font-weight:600;font-size:12px}
+.notch{width:90px;height:24px;background:#000;border-radius:14px;margin:-2px auto 0}
+.appbody{padding:10px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.apphead{display:flex;justify-content:space-between;align-items:center}
+.apphead b{font:800 17px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+.avatar{width:30px;height:30px;border-radius:50%;background:#ff9933;color:#0b1437!important;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.vcard{background:#0b1437;color:#fff;border-radius:20px;padding:14px}
+.vcard small{color:#9aa1b2;font-size:11px}
+.vcard .v{font:800 26px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;margin:2px 0}
+.vcard .g{color:#5fd46f;font-weight:600;font-size:12px}
+.vcard svg{width:100%;height:60px;display:block;margin-top:8px}
+.arow{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 2px #0b0d120f}
+.arow div{display:flex;flex-direction:column}
+.arow small{color:#5b6170;font-size:11px}
+.arow b{font-weight:600}
+.pill{font-size:11px;font-weight:600;background:#fff1e3;color:#b45309;border-radius:99px;padding:3px 8px}
+.streak{display:flex;align-items:center;gap:10px;background:#e8f5e6;border-radius:14px;padding:10px 12px;color:#0d6206;font-weight:600;font-size:12px}
+.streak i{font-style:normal;display:flex;gap:3px}
+.streak i span{width:8px;height:18px;border-radius:3px;background:#138808}
+.streak i span.o{background:#b9dfb4}
+.goal{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 2px #0b0d120f}
+.gt{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.gt b{font-weight:600}.gt small{color:#5b6170;font-size:11px}
+.gbar{height:6px;border-radius:3px;background:#e6e8ee;overflow:hidden}.gbar i{display:block;width:62%;height:100%;background:#ff9933;border-radius:3px}
+.tabbar{display:flex;justify-content:space-around;padding:10px 0 16px;border-top:1px solid #e6e8ee;background:#fff;font-size:10px;color:#5b6170}
+.tabbar span.on{color:#d9650a;font-weight:600}
+.preview{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--dksoft);white-space:nowrap}
+.slider{margin-top:clamp(40px,5vw,64px);background:var(--tint);border:1px solid var(--dkline);border-radius:24px;padding:22px clamp(18px,3vw,32px);color:var(--dktext)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 40px;align-items:center;padding:2px}
+.slide .note{color:var(--saffink);font-weight:600;grid-column:1/-1;margin-bottom:-4px}
+.sh{font:700 clamp(19px,2vw,24px)/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;margin:0;max-width:none}
+.sbars{display:grid;gap:12px}
+.more{font-weight:600;color:var(--saffink);text-decoration:none;font-size:15px;grid-column:1}
+.ib{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:end}
+.ib span{grid-column:1;grid-row:1}
+.ibt{grid-column:1/-1;grid-row:2}
+.ib span{font-size:14px;color:var(--dksoft)}
+.ib b{font:800 clamp(18px,2vw,24px)/1 "Plus Jakarta Sans",sans-serif;white-space:nowrap;grid-column:2;grid-row:1;color:var(--dksoft)}
+.ib.me span{color:var(--dktext);font-weight:600}
+.ib.me b{color:var(--dktext)}
+.ibt{height:10px;border-radius:5px;background:var(--dkline);overflow:hidden}
+.ibt i{display:block;height:100%;width:0;background:var(--mute);border-radius:5px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.ib.me .ibt i{background:#ff9933}
+.snav{display:flex;align-items:center;gap:14px;margin-top:18px}
+.sdots{display:flex;gap:6px;margin-right:auto}
+.sdots button{width:8px;height:8px;padding:0;border-radius:4px;border:0;background:var(--dkline);cursor:pointer;transition:width .3s,background .3s}
+.sdots button[aria-current=true]{width:28px;background:#ff9933}
+.sbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--dkline);background:transparent;color:var(--dktext);cursor:pointer;font-size:16px}
+.sbtn:hover{border-color:var(--dksoft)}
+.slider>.note{color:var(--dksoft);font-size:12px;margin:10px 0 0}
+.sticker{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.4vw,28px);box-shadow:0 1px 2px #0b0d120a,0 12px 32px -16px #0b0d1220}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font-weight:500;font-size:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.field{margin:18px 0}
+.field label{display:flex;justify-content:space-between;gap:8px;font-weight:500;font-size:15px;color:var(--soft)}
+.field output{white-space:nowrap;color:var(--ink);font-weight:700}
+input[type=range]{width:100%;height:36px;accent-color:var(--acc);cursor:pointer}
+input[type=number]{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px;margin-top:6px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--tint);padding:4px;border-radius:14px}
+.tabs button{min-height:44px;border:0;border-radius:10px;background:transparent;font-weight:600;font-size:14px;cursor:pointer;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0b0d121f}
+.linkbtn{background:none;border:0;cursor:pointer;min-height:44px;font-weight:500;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-weight:600;font-size:14px;cursor:pointer;margin-top:14px}
+.go:hover{border-color:var(--soft)}
+.play{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:var(--saff);color:#0b1437;font-weight:600;cursor:pointer}
+.play:hover{filter:brightness(.95)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero h2{font-size:clamp(30px,3.8vw,46px)!important}
+.habit{margin-top:10px;font-weight:600;color:var(--acc);min-height:1.5em;font-size:15px}
+.result{display:flex;flex-direction:column;position:sticky;top:96px}
+.big{font:800 clamp(40px,5.6vw,68px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;white-space:nowrap;margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px;margin:20px 0}
+.figs div{border-left:2px solid var(--line);padding:2px 0 2px 12px}
+.figs b{display:block;font:700 19px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.figs span{font-size:13px;color:var(--soft)}
+.fig{position:relative;min-height:280px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px Inter,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.callout{margin-top:16px;background:var(--tint);border-radius:16px;padding:14px 16px;font-size:15px}
+.callout a{color:var(--acc);font-weight:600}
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.wait{background:var(--tint)}
+.wait h2{max-width:18ch}
+.wait h2 em{white-space:nowrap}
+.wait>.wrap>p{font-size:18px;color:var(--soft)}
+.wgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,3vw,40px);align-items:start;margin-top:28px}
+.race{display:grid;gap:16px}
+.lane{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;align-items:center}
+.lane .who{font-weight:600;font-size:15px;line-height:1.3}
+.lane .who small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.track{position:relative;height:52px;background:var(--card);border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--mute);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.lane.first .fill{background:var(--grow)}
+.amt{position:absolute;left:14px;top:50%;transform:translateY(-50%);font:700 16px "Plus Jakarta Sans",sans-serif;white-space:nowrap;color:#0b0d12;background:#ffffffeb;padding:2px 10px;border-radius:8px}
+.lost{display:block;font-size:14px;font-weight:600;color:var(--acc);margin-top:4px;padding-left:calc(9em + 14px)}
+.wstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin-top:22px}
+.wstat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.wstat b{display:block;font:800 clamp(24px,2.8vw,32px) "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;white-space:nowrap;color:var(--acc)}
+.wstat span{font-size:14px;color:var(--soft)}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;min-height:44px;cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:var(--acc)}
+.crash .ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.score{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card)}
+.score b{display:block;font:700 clamp(17px,1.9vw,21px) "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.score span{font-size:12.5px;color:var(--soft)}
+.score.win{background:var(--grow);border-color:var(--grow);color:#fff}
+.score.win span{color:#ffffffcc}
+#quiz{background:var(--tint)}
+.quizbox{min-height:440px;display:flex;flex-direction:column}
+.dots{display:flex;gap:6px;margin-bottom:18px}
+.dots i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--acc)}
+.qtext{font:700 clamp(21px,2.4vw,28px)/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;margin:6px 0 22px}
+.answers{display:grid;gap:10px}
+.answers button{text-align:left;min-height:58px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--bg);font-size:16px;font-weight:500;cursor:pointer;transition:border-color .12s,background .12s}
+.answers button:hover{border-color:var(--acc);background:var(--acct)}
+.answers button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.tags span{background:var(--acct);color:var(--acc);border-radius:99px;padding:4px 12px;white-space:nowrap;font-weight:500}
+.funds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:24px}
+.fund{display:flex;flex-direction:column;gap:10px;transition:opacity .25s,transform .25s}
+.fund.dim{opacity:.28;transform:scale(.98)}
+.fund p{color:var(--soft)}
+.risk{display:flex;gap:3px;align-items:center;font-size:13px;color:var(--soft)}
+.risk i{width:18px;height:6px;border-radius:3px;background:var(--line)}
+.risk i.on{background:var(--acc)}
+.story{background:var(--dark);color:var(--dktext);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.story .note,.story p{color:var(--dksoft)}
+.story h2,.story h3{color:var(--dktext)}
+.story .lvl{background:var(--acct);color:var(--acc)}
+.story .lvl.done::before{box-shadow:inset 0 0 0 3px var(--acct)}
+.story a{color:var(--acc)}
+.bars{display:grid;gap:12px;margin:18px 0}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 7.5em;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:12px;border-radius:6px;width:0;transition:width 1s}
+.bar .v{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--dktext)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;margin-top:20px}
+.stats div{background:var(--dk2);border:1px solid var(--dkline);border-radius:18px;padding:14px 16px}
+.stats b{display:block;font:800 clamp(24px,2.6vw,30px) "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;white-space:nowrap;color:var(--dktext)}
+.cmp{display:grid;gap:12px;margin:18px 0}
+.crow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:15px}
+.crow .t{height:12px;border-radius:6px;background:var(--mute);width:0;transition:width 1s}
+.crow.me .t{background:var(--acc)}
+.crow.me{font-weight:700}
+.crow .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stack{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:18px 0 12px;gap:2px}
+.stack div{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;color:#0b0d12}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:8px 14px;font-size:14px;color:var(--soft)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:3px;flex:none;border:0!important}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px;counter-reset:lp}
+.loop div{position:relative;border:1px solid var(--line);border-radius:20px;padding:20px 18px 18px;background:var(--card);counter-increment:lp}
+.loop div::before{content:counter(lp);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acct);color:var(--acc);font-weight:700;font-size:13px;margin-bottom:12px}
+.loop div b{display:block;font:700 17px/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;margin-bottom:6px}
+.loop div span{font-size:15px;color:var(--soft)}
+.loop div:last-child{background:var(--grow);color:#fff;border-color:var(--grow)}
+.loop div:last-child::before{background:#ffffff26;color:#fff}
+.loop div:last-child span{color:#ffffffd9}
+.splurge{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,3vw,48px);align-items:start;margin-top:56px;padding-top:48px;border-top:1px solid var(--line)}
+.sbig{font:800 clamp(34px,4.6vw,52px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--acc);white-space:nowrap;margin:6px 0}
+.honest{margin-top:32px;background:var(--tint);border-radius:16px;padding:16px 18px;max-width:none}
+#jargon{background:var(--tint)}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px;margin-top:24px}
+.card{perspective:1000px;min-height:210px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.inner{position:relative;width:100%;height:100%;min-height:210px;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.front{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.front b{font:800 24px/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}
+.front span{font-size:13px;font-weight:600;color:var(--acc)}
+.card:hover .front{border-color:var(--acc)}
+.back{background:#0b1437;color:#fff;border-top:4px solid var(--saff)!important;transform:rotateY(180deg);font-size:15px;overflow:auto;justify-content:flex-start;gap:8px}
+.back b{font-family:"Plus Jakarta Sans",sans-serif!important}
+.soon{background:#138808;color:#fff}
+.soon .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:center}
+.soon p{color:#ffffffd9}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.steps li{background:#ffffff1a;border-radius:14px;padding:14px 16px;font-weight:600}
+footer{background:var(--dark);color:var(--dksoft);font-size:14px;border-top:3px solid;border-image:linear-gradient(90deg,#ff9933 0 33.3%,#ffffff 33.3% 66.6%,#138808 66.6%) 1}
+footer p{max-width:90ch}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,180%);background:#0b1437;color:#fff;border-radius:99px;padding:12px 20px;font-weight:600;font-size:15px;transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:20;white-space:nowrap;box-shadow:0 12px 32px -8px #0b0d1266;display:flex;gap:10px;align-items:center}
+.toast::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff9933}
+.toast{visibility:hidden}.toast.show{transform:translate(-50%,0);visibility:visible}
+.tick{position:relative;background:#0b1437;color:#eef1fb;overflow:hidden;border-bottom:1px solid #1f2a55;font:600 14px Inter,sans-serif}
+.tick::before,.tick::after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:1;pointer-events:none}
+.tick::before{left:0;background:linear-gradient(90deg,#0b1437,transparent)}.tick::after{right:0;background:linear-gradient(270deg,#0b1437,transparent)}
+.tick-track{display:flex;width:max-content;animation:tick 55s linear infinite}
+.tick:hover .tick-track{animation-play-state:paused}
+.ti{display:flex;align-items:center;gap:9px;padding:11px 24px;white-space:nowrap;border-right:1px solid #1f2a55}
+.ti b{color:#fff;font-weight:700}.ti small{color:#a3add0;font-weight:500;font-size:13px}
+.ti .up{color:#5fd46f}.ti .dn{color:#ff9a8a}.ti.fact b{color:#ff9933}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.phone{animation:floaty 6s ease-in-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+.vcard svg path:last-child{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s ease .5s forwards}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.tick-track{animation:none}.tick{overflow-x:auto}.phone{animation:none}.vcard svg path:last-child{animation:none;stroke-dashoffset:0}}
+.chip,.go,.play,.sbtn,.tabs button,.answers button,.fund,.card,.wstat,.score,.loop div,.stats div,.figs div{transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s,border-color .15s,background .15s,opacity .25s}
+.btn,.chip,.play,.go,.sbtn,.tabs button,.answers button,.linkbtn{position:relative;overflow:hidden}
+@media(hover:hover){
+.btn:hover,.play:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 12px 26px -10px #ff993399}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--dksoft),0 12px 26px -12px #0b143766}
+.chip:hover,.go:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 8px 18px -10px #0b143755;border-color:var(--acc)}
+.sbtn:hover{transform:scale(1.12)}
+.tabs button:hover{transform:scale(1.03)}
+.answers button:hover{transform:translateX(6px) scale(1.02);box-shadow:0 10px 22px -14px #0b143766}
+.fund:not(.dim):hover,.wstat:hover,.score:hover,.loop div:hover,.stats div:hover{transform:translateY(-6px);box-shadow:0 18px 36px -18px #0b143759}
+.card:hover{transform:translateY(-6px) rotate(-1deg)}
+.figs div:hover{transform:translateY(-3px)}
+.links a{position:relative}.links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:#ff9933;transform:scaleX(0);transform-origin:left;transition:transform .25s}.links a:hover::after{transform:scaleX(1)}
+.ti{transition:background .2s}.ti:hover{background:#ffffff12}
+}
+.btn:active,.play:active,.chip:active,.go:active,.sbtn:active,.answers button:active,.tabs button:active{transform:scale(.94);transition-duration:.08s}
+.card:active{transform:scale(.97)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.3;transform:scale(0);pointer-events:none;animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes popin{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.chip[aria-pressed=true]{animation:popin .3s ease}
+@media(prefers-reduced-motion:reduce){.chip[aria-pressed=true]{animation:none}}
+.motto{display:inline-block;font:700 15px Inter,sans-serif;color:var(--saffink);border:1px solid var(--dkline);border-radius:99px;padding:6px 14px;margin-bottom:18px}
+#quiz [hidden]{display:none!important}
+.pq-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:6px}
+.pq-side{display:flex;justify-content:center;position:sticky;top:96px}
+.pq-fan{position:relative;width:100%;height:clamp(320px,36vw,460px)}
+.pq-fan canvas{position:absolute;top:50%;left:50%;height:90%;width:auto;aspect-ratio:9/16;border-radius:18px;box-shadow:0 18px 40px #0b143740}
+.pq-fan canvas:nth-child(1){transform:translate(-95%,-50%) rotate(-9deg)}
+.pq-fan canvas:nth-child(2){transform:translate(-5%,-50%) rotate(8deg)}
+.pq-fan canvas:nth-child(3){transform:translate(-50%,-53%);z-index:2}
+#pq-card{width:min(340px,80vw);aspect-ratio:9/16;height:auto;border-radius:22px;box-shadow:0 22px 50px #0b143747}
+.pq-title{font:800 clamp(26px,3vw,36px)/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;margin:6px 0 8px}
+.pq-dl{display:grid;gap:12px;margin:16px 0}
+.pq-dl dt{font-size:14px;font-weight:600;color:var(--soft)}.pq-dl dd{margin:2px 0 0}
+.pq-lab{font-size:14px;font-weight:600;color:var(--soft)}
+.pq-in{display:block;width:min(100%,320px);font:16px Inter,sans-serif;padding:0 14px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-top:6px}
+@media(max-width:900px){.pq-grid{grid-template-columns:minmax(0,1fr)}.pq-side{position:static;order:-1}.pq-fan{height:300px}}
+.fx-ctrl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1.4fr);gap:12px;margin:22px 0 8px}
+.fx-f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--soft)}
+.fx-f input,.fx-f select{font:16px Inter,sans-serif;padding:0 14px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+.fx-wrap{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);margin-top:10px}
+table.fx{width:100%;border-collapse:collapse;font-size:15px}
+.fx th{font:600 13px Inter,sans-serif;color:var(--soft);text-align:right;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--tint);white-space:nowrap}
+.fx th:first-child,.fx td:first-child{text-align:left}
+.fx td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:top}
+.fx td:first-child{white-space:normal;min-width:14em}
+.fx td small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.fx tr.typ td{background:var(--acct);font-weight:600}
+.fx tr:last-child td{border-bottom:0}
+.fx .up{color:var(--grow);font-weight:700}.fx .dn{color:var(--acc);font-weight:700}
+.fx .ar{font-size:10px}
+.fx .na{color:var(--mute)}
+.fx-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.fx-foot .go{margin-top:14px}.fx-foot .note{margin:14px 0 0}
+.fx-key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--soft);margin-top:12px}
+.fx-key i{font-style:normal;font-size:10px}.fx-key .up{color:var(--grow)}.fx-key .dn{color:var(--acc)}
+@media(max-width:760px){.fx tr.typ{background:var(--acct)}.fx tr.typ td{background:none}.fx-ctrl{grid-template-columns:minmax(0,1fr)}.fx thead{display:none}.fx tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:14px;border-bottom:1px solid var(--line)}.fx td{display:block;border:0;padding:0;text-align:left;white-space:normal}.fx td:first-child{grid-column:1/-1;min-width:0}.fx td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;color:var(--soft);font-weight:500}}
+@media(max-width:900px){.hgrid,.hero .wrap,.sec,.soon .wrap,.wgrid,.splurge{grid-template-columns:minmax(0,1fr)}.result{position:static}.hero .result{order:-1}.loop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slide{grid-template-columns:minmax(0,1fr)}.phonewrap{margin-top:12px}}
+@media(max-width:600px){.links{display:none}.lane{grid-template-columns:minmax(0,1fr)}.lost{padding-left:0}.amt{font-size:14px}.bar{grid-template-columns:6.5em minmax(0,1fr) 6.8em;font-size:14px}.crow{grid-template-columns:5.5em minmax(0,1fr) 3.2em;font-size:14px}.fig{min-height:230px}.scores{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.xpbar{width:56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* ===== REDESIGN: bold sticker-sheet look ===== */
+:root{--bg:#fff;--ink:#111;--soft:#3a3a3a;--line:#111;--card:#fff;--tint:#fff6c2;--acc:#d14000;--acct:#ffe14d;--grow:#13b26b;--growt:#c6f6dc;--mute:#cfc4ff;--dark:#fff;--dk2:#fff;--dkline:#111;--dktext:#111;--dksoft:#2a2a2a;--saffink:#111;--hair:#e2e2e2;--panel:#fff;--sh:6px 6px 0 #111;--bd:2.5px solid #111}
+body{font-family:"Instrument Sans",Inter,system-ui,sans-serif;font-size:17px}
+h1,h2,h3,.big,.sbig,.qtext,.pq-title,.sh,.front b,.wstat b,.stats b,.score b,.figs b,.loop div b,.vcard .v,.apphead b,.logo{font-family:Archivo,"Plus Jakarta Sans",sans-serif!important;font-stretch:120%;font-weight:900}
+h1{font-size:clamp(40px,6vw,80px);line-height:.98;letter-spacing:-.035em}
+h2{line-height:1;letter-spacing:-.03em}
+h3{font-weight:800}
+h1 em,h2 em{color:inherit;background:linear-gradient(transparent 58%,#ffe14d 58% 92%,transparent 92%);padding:0 .08em}
+.intro h1 em{color:#ffe14d;background:#111;padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+nav{background:#fff;color:#111;border-bottom:3px solid #111!important;backdrop-filter:none}
+nav::after{display:none}
+.logo{font-size:23px;letter-spacing:-.04em}
+.logo::before{background:#ff7a1a;border:2.5px solid #111;border-radius:6px;box-shadow:2px 2px 0 #111}
+.links a{color:#111;font-weight:600}
+.links a::after{background:#ff7a1a!important;height:3px!important}
+.xp{background:#fff;border:var(--bd);color:#111;border-radius:10px;box-shadow:3px 3px 0 #111}
+.xpbar{background:#eee;border:1.5px solid #111}.xpbar i{background:#ff7a1a}
+.tick{background:#111;border-bottom:3px solid #111}
+.tick::before{background:linear-gradient(90deg,#111,transparent)}.tick::after{background:linear-gradient(270deg,#111,transparent)}
+.ti{border-right:2px solid #333}.ti .up{color:#3dff9a}.ti .dn{color:#ff7b7b}.ti.fact b{color:#ffe14d}
+.intro{background:#ff7a1a;color:#111;border-bottom:3px solid #111}
+.intro .lede{color:#111;font-weight:500}
+.motto{background:#111;color:#fff;border:0;border-radius:8px;transform:rotate(-2deg);font-weight:700}
+.btn{border:var(--bd);border-radius:12px;font-weight:700;transition:transform .15s,box-shadow .15s,background .15s}
+.btn.pri{background:#fff;color:#111;box-shadow:5px 5px 0 #111}
+.btn.ghost{background:transparent;color:#111;box-shadow:none}
+.trust{color:#111;font-weight:600}.trust span::before{background:#111;border-radius:2px;width:8px;height:8px}
+.phonewrap{transform:rotate(3deg)}
+.phonewrap::before{display:none}
+.phone{box-shadow:12px 12px 0 #111;border:3px solid #111}
+.vcard{background:#111}
+.pill{background:#ffe14d;color:#111;border:1.5px solid #111}
+.streak{background:#c6f6dc;color:#0b5a35}
+.preview{color:#111;font-weight:600}
+.slider{background:#fff;border:var(--bd);border-radius:16px;box-shadow:var(--sh);color:#111}
+.slide .note{color:#111;background:#ffe14d;border:2px solid #111;border-radius:6px;justify-self:start;padding:2px 10px;font-weight:700;margin-bottom:4px}
+.ib span,.ib b{color:#111}.ibt{background:#eee;border:1.5px solid #111;height:14px}.ibt i{background:#cfc4ff}.ib.me .ibt i{background:#ff7a1a}
+.more{color:#111;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.sdots button{background:#ddd;border:1.5px solid #111}.sdots button[aria-current=true]{background:#111}
+.sbtn{border:var(--bd);color:#111;background:#fff;box-shadow:3px 3px 0 #111}
+.slider>.note,.slider .note{color:#333}
+.lvl{background:#111;color:#fff;border-radius:8px;transform:rotate(-1.5deg);font-weight:700;padding:6px 12px 6px 9px}
+.lvl::before{border-color:#fff}.lvl.done{background:#13b26b}.lvl.done::before{background:#fff;box-shadow:none}
+.sticker{border:var(--bd);border-radius:16px;box-shadow:var(--sh)}
+.chip,.go{border:2px solid #111;border-radius:10px;font-weight:600;background:#fff;color:#111}
+.chip[aria-pressed=true]{background:#111;color:#ffe14d;border-color:#111}
+.play{background:#ffe14d;color:#111;border:var(--bd);border-radius:12px;box-shadow:5px 5px 0 #111;font-weight:700}
+.tabs{background:#fff;border:2px solid #111;border-radius:12px}
+.tabs button{color:#111}.tabs button[aria-selected=true]{background:#111;color:#fff;box-shadow:none}
+input[type=range]{accent-color:#111}
+input[type=number],.pq-in,.fx-f input,.fx-f select{border:2px solid #111;border-radius:10px}
+.field label{color:#222}
+.note{color:#444}.note a,.callout a{color:#111;text-decoration-thickness:2px}
+.callout{border:2px dashed #111;background:#fff6c2}
+.figs div{border-left:4px solid #111}
+.habit{color:#111;background:linear-gradient(transparent 60%,#ffe14d 60%);display:inline}
+.band+.band,section.band{border-top:3px solid #111}
+.wait{background:#ffe14d}
+.wait>.wrap>p{color:#111}
+#quiz{background:#d9ceff!important}
+#explorer{background:#c6f6dc}
+#jargon{background:#ffe14d}
+.track{border:2px solid #111;border-radius:10px}
+.lane.first .fill{background:#13b26b}.fill{background:#cfc4ff}
+.amt{border:1.5px solid #111;background:#fff}
+.lost{color:#111}
+.wstat{border:var(--bd);box-shadow:4px 4px 0 #111}.wstat b{color:#111}
+.score{border:2px solid #111;box-shadow:3px 3px 0 #111}.score.win{background:#13b26b;border-color:#111;color:#111}.score.win span{color:#111}
+.answers button{border:2px solid #111;border-radius:12px;background:#fff}
+.answers button:hover{background:#ffe14d;border-color:#111}
+.answers button.sel{background:#111;color:#fff}
+.dots i{background:#fff;border:1.5px solid #111;height:8px}.dots i.on{background:#111}
+.pq-fan canvas,#pq-card{border:3px solid #111;box-shadow:8px 8px 0 #111}
+.pq-dl dt{color:#111;font-weight:700}
+.risk i{border:1.5px solid #111;height:8px}.risk i.on{background:#111}
+.tags span{background:#111;color:#fff;border-radius:6px}
+.fx-wrap{border:var(--bd);border-radius:14px;box-shadow:var(--sh)}
+.fx th{background:#111;color:#fff;border-bottom:0}
+.fx td{border-bottom:1.5px solid #ddd}
+.fx .up{color:#0a8a4a}.fx .dn{color:#c63a00}.fx-key .up{color:#0a8a4a}.fx-key .dn{color:#c63a00}
+.story{background:#111;color:#fff;border-color:#111}
+.story h2,.story h3{color:#fff}.story p,.story .note{color:#d6d6d6}
+.story h2 em{background:none;color:#ffe14d}
+.story .lvl{background:#ffe14d;color:#111}.story .lvl::before{border-color:#111}
+.story a{color:#ffe14d}
+.story .bar .v{color:#fff}
+.stats div{background:#1d1d1d;border:2px solid #fff;border-radius:14px}.stats b{color:#fff}
+.crow .t{background:#cfc4ff;border:1.5px solid #111}.crow.me .t{background:#ff7a1a}
+.stack{border:2px solid #111;gap:0}.stack div{border-right:2px solid #111}.stack div:last-child{border-right:0}
+.loop div{border:var(--bd);box-shadow:4px 4px 0 #111}
+.loop div::before{background:#111;color:#fff;border-radius:6px}
+.loop div:last-child{background:#13b26b;color:#111;border-color:#111}.loop div:last-child span{color:#111}.loop div:last-child::before{background:#111;color:#fff}
+.splurge{border-top:3px solid #111}
+.sbig{color:#111}
+.honest{border:2px solid #111;background:#fff}
+.front{border:var(--bd);box-shadow:5px 5px 0 #111}
+.front span{color:#111;background:#ffe14d;border:1.5px solid #111;border-radius:6px;padding:1px 8px;align-self:flex-start}
+.back{background:#111;border:var(--bd)!important;border-top:6px solid #ff7a1a!important}
+.soon{background:#ff7a1a;color:#111}
+.soon p{color:#111}
+.steps li{background:#fff;border:2px solid #111;color:#111;box-shadow:3px 3px 0 #111}
+footer{background:#111;color:#ccc;border-top:3px solid #111;border-image:none}
+.toast{background:#111;border:2px solid #ffe14d;border-radius:12px}.toast::before{background:#ffe14d}
+@media(hover:hover){
+.btn:hover,.play:hover,.chip:hover,.go:hover,.sbtn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #111}
+.btn.ghost:hover{background:#111;color:#fff;box-shadow:none;transform:translate(-2px,-2px)}
+.chip:hover,.go:hover{box-shadow:4px 4px 0 #111;border-color:#111}
+.answers button:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #111}
+.fund:not(.dim):hover,.wstat:hover,.score:hover,.loop div:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #111}
+.stats div:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #ffe14d}
+}
+.btn:active,.play:active,.chip:active,.go:active,.sbtn:active,.answers button:active{transform:translate(4px,4px);box-shadow:0 0 0 #111}
+@media(max-width:600px){.phonewrap{transform:rotate(2deg)}.sticker{box-shadow:4px 4px 0 #111}h1{font-size:clamp(36px,10vw,52px)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top">Nivesho</a>
+<div class="links"><a href="#calc">Calculator</a><a href="#wait">Cost of waiting</a><a href="#crash">Crash test</a><a href="#quiz">Money personality</a><a href="#funds">Funds</a><a href="#explorer">Fund explorer</a><a href="#story">SIP story</a><a href="#world">India vs world</a><a href="#jargon">Jargon</a></div>
+<div class="xp" title="Clear levels to fill the bar"><span id="xpText">Level 0/7</span><div class="xpbar"><i id="xpFill"></i></div></div>
+</div></nav>
+<div class="tick" aria-label="Index returns including dividends, to 25 November 2026"><div class="tick-track" id="tickTrack"></div></div>
+
+<header class="band intro" id="top"><div class="wrap">
+<div class="hgrid">
+<div>
+<span class="motto">No tips. No gurus. Just maths.</span>
+<h1>Investing was never boring. It was just <em>explained badly.</em></h1>
+<p class="lede">Nivesho explains mutual funds the way they should have been explained all along: real numbers, plain words and games that make the maths click. Find your money personality, see what a SIP can become and look up any fund.</p>
+<div class="cta"><a class="btn pri" href="#quiz">Find my money personality</a><a class="btn ghost" href="#calc">Try the SIP calculator</a></div>
+<div class="trust"><span>No commissions, ever</span><span>Direct plans only</span><span>SEBI registration in progress</span></div>
+</div>
+<div class="phonewrap" aria-hidden="true">
+<div class="phone"><div class="screen">
+<div class="sbar"><span>9:41</span><span>5G ▮▮▮</span></div><div class="notch"></div>
+<div class="appbody">
+<div class="apphead"><b>Nivesho</b><span class="avatar">AA</span></div>
+<div class="vcard"><small>Your SIPs are worth</small><div class="v">₹1,24,560</div><span class="g">▲ ₹18,420 (17.4%) all time</span>
+<svg viewBox="0 0 240 60" preserveAspectRatio="none"><path d="M0 52 L20 49 L40 50 L60 44 L80 46 L100 38 L120 40 L140 31 L160 34 L180 24 L200 26 L220 15 L240 10 L240 60 L0 60Z" fill="#138808" opacity=".45"/><path d="M0 52 L20 49 L40 50 L60 44 L80 46 L100 38 L120 40 L140 31 L160 34 L180 24 L200 26 L220 15 L240 10" fill="none" stroke="#5fd46f" stroke-width="2"/></svg></div>
+<div class="streak"><i><span></span><span></span><span></span><span></span><span></span><span class="o"></span></i>14-month SIP streak</div>
+<div class="arow"><div><b>Nifty 50 index</b><small>₹2,000 / month</small></div><span class="pill">5 Dec</span></div>
+<div class="arow"><div><b>Flexi cap</b><small>₹1,500 / month</small></div><span class="pill">12 Dec</span></div>
+<div class="goal"><div class="gt"><b>Goal: Bike</b><small>₹93,000 of ₹1.5 L</small></div><div class="gbar"><i></i></div></div>
+</div>
+<div class="tabbar"><span class="on">Home</span><span>Learn</span><span>Goals</span><span>Profile</span></div>
+</div></div>
+<span class="preview">App preview, sample numbers</span>
+</div>
+</div>
+<div class="slider" aria-roledescription="carousel" aria-label="Quick facts">
+<div class="slides" id="slides" tabindex="0">
+<div class="slide" aria-label="Fact 1 of 3">
+<span class="note">Did you know?</span>
+<p class="sh">Mutual fund money is worth 124% of the US economy. In India it's 21%.</p>
+<div class="sbars"><div class="ib"><span>United States</span><div class="ibt"><i data-w="100"></i></div><b>124%</b></div>
+<div class="ib"><span>World average</span><div class="ibt"><i data-w="59.7"></i></div><b>74%</b></div>
+<div class="ib me"><span>India</span><div class="ibt"><i data-w="16.9"></i></div><b>21%</b></div>
+</div>
+<a class="more" href="#world">See the full comparison →</a>
+</div>
+<div class="slide" aria-label="Fact 2 of 3">
+<span class="note">Did you know?</span>
+<p class="sh">In FY26, Indian investors more than covered the money foreign investors took out.</p>
+<div class="sbars"><div class="ib me"><span>Domestic institutions put in</span><div class="ibt"><i data-w="100"></i></div><b>₹8.5L cr</b></div>
+<div class="ib"><span>Foreign investors took out</span><div class="ibt"><i data-w="21.2"></i></div><b>₹1.8L cr</b></div>
+</div>
+<a class="more" href="#story">Read the SIP story →</a>
+</div>
+<div class="slide" aria-label="Fact 3 of 3">
+<span class="note">Did you know?</span>
+<p class="sh">₹2,000 a month started at 22 instead of 27 could mean ₹68 lakh more by 60.</p>
+<div class="sbars"><div class="ib me"><span>Start at 22</span><div class="ibt"><i data-w="100"></i></div><b>₹1.56 cr</b></div>
+<div class="ib"><span>Start at 27</span><div class="ibt"><i data-w="56"></i></div><b>₹87 L</b></div>
+</div>
+<a class="more" href="#wait">See the cost of waiting →</a>
+</div>
+</div>
+<div class="snav"><button class="sbtn" id="sPrev" aria-label="Previous fact">←</button><div class="sdots" id="sDots"></div><button class="sbtn" id="sNext" aria-label="Next fact">→</button></div>
+<p class="note" style="margin:8px 0 0;font-size:12px">At an assumed 12% a year for slide 3. Sources in the sections below.</p>
+</div>
+</div></header>
+
+<section class="hero band" id="calc"><div class="wrap">
+<div>
+<span class="lvl" data-k="calc">Level 1 · Calculator</span>
+<h2 style="font-size:clamp(30px,4.4vw,48px)">Turn your chai money into a <em>SIP</em></h2>
+<p class="lede">Pick a habit you could cut, or set your own amount. Watch what it becomes.</p>
+<div class="chips" id="habits"></div>
+<div class="habit" id="habitLine"></div>
+<div class="sticker" style="margin-top:14px">
+<div class="tabs" role="tablist"><button id="tab-sip" role="tab" aria-selected="true">I can invest monthly</button><button id="tab-goal" role="tab" aria-selected="false">I have a goal</button></div>
+<div id="mode-sip">
+<div class="field"><label for="amt">Monthly SIP <output id="amtO"></output></label><input type="range" id="amt" min="100" max="25000" step="100" value="1000"></div>
+<div class="field"><label for="step">Raise it every year by <output id="stepO"></output></label><input type="range" id="step" min="0" max="20" step="1" value="10"></div>
+</div>
+<div id="mode-goal" hidden>
+<div class="field"><label for="goal">Goal amount (₹)</label><input type="number" id="goal" min="10000" step="10000" value="500000" inputmode="numeric"></div>
+<div class="chips" id="goals"></div>
+</div>
+<div class="field"><label for="yrs">For how long <output id="yrsO"></output></label><input type="range" id="yrs" min="1" max="40" step="1" value="10"></div>
+<div class="field"><label for="ret">Assumed yearly return <output id="retO"></output></label><input type="range" id="ret" min="4" max="15" step="0.5" value="12"></div>
+<div class="chips" id="rets"></div>
+<p class="note" style="margin-top:10px">Returns are assumptions, not promises. Equity funds can fall 20–30% in a bad year.</p>
+<button class="linkbtn" id="reset">Reset</button>
+</div>
+</div>
+<div class="sticker result" aria-live="polite">
+<span id="resLabel" class="note" style="font-size:15px;font-weight:700">Value after 10 years</span>
+<div class="big" id="resBig">₹0</div>
+<div class="figs" id="resFigs"></div>
+<div class="fig"><svg id="chart" role="img" aria-label="Growth of the SIP over time"></svg></div>
+<div class="callout" id="delay"></div>
+</div>
+</div></section>
+
+<section class="band wait" id="wait"><div class="wrap">
+<span class="lvl" data-k="wait">Level 2 · Cost of waiting</span>
+<h2 id="waitHead">Wait 5 years and you lose <em>₹0</em></h2>
+<p style="font-size:18px;font-weight:500">Same SIP, same fund, same return. The only difference is the year you start. Compounding rewards the early years most, so every year you wait cuts the most powerful years off the end.</p>
+<div class="wgrid">
+<div class="sticker">
+<div class="field"><label for="wAge">Your age now <output id="wAgeO"></output></label><input type="range" id="wAge" min="18" max="40" step="1" value="22"></div>
+<div class="field"><label for="wAmt">Monthly SIP <output id="wAmtO"></output></label><input type="range" id="wAmt" min="500" max="20000" step="500" value="2000"></div>
+<div class="field"><label for="wRet">Assumed yearly return <output id="wRetO"></output></label><input type="range" id="wRet" min="6" max="14" step="0.5" value="12"></div>
+<div class="field"><label for="wEnd">Keep investing until age <output id="wEndO">60</output></label><input type="range" id="wEnd" min="33" max="70" step="1" value="60"></div>
+<label class="toggle"><input type="checkbox" id="wReal"> Show in today's money (after 6% inflation)</label>
+<p class="note">Everyone keeps investing until the age you pick. Figures are before tax and use the assumed return, not a promise.</p>
+</div>
+<div>
+<div class="race" id="race"></div>
+<div class="wstats" id="wstats"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band crash" id="crash"><div class="wrap sec">
+<div>
+<span class="lvl" data-k="crash">Level 3 · Crash test</span>
+<h2>The market just fell 35%. What do you do?</h2>
+<p>Play three years of a made-up market that crashes and recovers. Your SIP is ₹1,000 a month. Pick a move, press play, and compare how each choice ends.</p>
+<div class="chips" id="moves" role="group" aria-label="Your move during the crash"></div>
+<div class="ctrl"><button class="play" id="playBtn">▶ Play 3 years</button></div>
+<p class="note">Illustrative price path, not real fund data. Real crashes can be deeper or last longer.</p>
+</div>
+<div class="sticker">
+<div class="fig" style="min-height:300px"><svg id="crashChart" role="img" aria-label="Price path and units bought each month"></svg></div>
+<div class="scores" id="scores"></div>
+<div class="callout" id="crashMsg">Notice the tall bars: when prices are low, the same ₹1,000 buys more units.</div>
+</div>
+</div></section>
+
+<section class="band" id="quiz" style="background:var(--tint)"><div class="wrap">
+<span class="lvl" data-k="quiz">Level 4 · Money personality</span>
+<div class="pq-grid">
+<div>
+<h2>What kind of investor are you, <em>really?</em></h2>
+<p>Seven everyday questions. You get a money personality card made for your story, with a title, colours and a card code nobody else has.</p>
+<div id="pq-start"><button class="play" id="pq-go">Find my card</button><p class="note" style="margin-top:12px">About a minute. Zero jargon.</p></div>
+<div id="pq-quiz" class="sticker quizbox" hidden>
+<div class="dots" id="pq-dots"></div>
+<div class="note" id="pq-n"></div>
+<div class="qtext" id="pq-q"></div>
+<div class="answers" id="pq-opts"></div>
+<div class="qnav"><button class="linkbtn" id="pq-back">← Back</button><span class="note">Tap an answer</span></div>
+</div>
+<div id="pq-res" hidden aria-live="polite">
+<h3 id="pq-name" class="pq-title"></h3>
+<p id="pq-tag" style="font-size:18px"></p>
+<dl class="pq-dl">
+<div><dt>Your superpower</dt><dd id="pq-sup"></dd></div>
+<div><dt>Your money move</dt><dd id="pq-move"></dd></div>
+<div><dt>Watch out for</dt><dd id="pq-wat"></dd></div>
+<div><dt>What this means for investing</dt><dd id="pq-mean"></dd></div>
+</dl>
+<label for="pq-nm" class="pq-lab">Put your name on the card</label>
+<input id="pq-nm" class="pq-in" maxlength="16" autocomplete="given-name" placeholder="First name (optional)">
+<p class="note" style="margin:8px 0 14px">Card code <b id="pq-code"></b> is unique to your answers and name.</p>
+<div class="chips"><button class="play" id="pq-save">Save card</button><button class="chip" id="pq-copy">Copy caption</button><button class="chip" id="pq-again">Retake</button></div>
+<p class="note" id="pq-sn" style="margin-top:12px">On your phone you can also screenshot the card and post it to your story.</p>
+</div>
+</div>
+<div class="pq-side"><div class="pq-fan" id="pq-fan" aria-hidden="true"></div><canvas id="pq-card" width="1080" height="1920" hidden aria-label="Your money personality card"></canvas></div>
+</div>
+<p class="note" style="margin-top:20px">For fun and learning. Your personality type is general education, not a recommendation of any fund.</p>
+</div></section>
+
+<section class="band" id="funds"><div class="wrap">
+<span class="lvl" data-k="funds">Level 5 · Fund types</span>
+<h2>Which funds fit when you need the money?</h2>
+<p>Tap when you'll need the money. Funds that don't fit fade out. Every fund also shows SEBI's risk label, from Low to Very High.</p>
+<div class="chips" id="horizons" role="group" aria-label="When you need the money"></div>
+<div class="funds" id="fundGrid"></div>
+</div></section>
+
+<section class="band" id="explorer" style="border-top:1px solid var(--line)"><div class="wrap">
+<span class="lvl">New · Fund explorer</span>
+<h2>Look up any fund. <em>Just the facts.</em></h2>
+<p class="lede" id="fxLede">Every direct-plan fund we track, with numbers our research engine works out from official AMFI data. No ratings, no tips: see how a fund has done next to the typical fund of the same type.</p>
+<div class="fx-ctrl">
+<label class="fx-f">Search a fund or fund house<input type="search" id="fxQ" placeholder="e.g. Parag Parikh, Nifty 50, HDFC" autocomplete="off"></label>
+<label class="fx-f">Fund type<select id="fxCat"></select></label>
+<label class="fx-f">Sort by<select id="fxSort"><option value="0">Name (A–Z)</option><option value="4">3-year return</option><option value="5">5-year return</option><option value="6">SIP return (3y)</option><option value="7">Smallest worst fall</option><option value="8">Lowest expense ratio</option></select></label>
+</div>
+<p class="note" id="fxHint"></p>
+<div class="fx-wrap"><table class="fx" id="fxT"><thead><tr><th>Fund</th><th>1-year return</th><th>3-year return</th><th>5-year return</th><th>SIP return (3y)</th><th>Worst fall (3y)</th><th>Expense ratio</th></tr></thead><tbody id="fxB"><tr><td>Loading funds…</td></tr></tbody></table></div>
+<div class="fx-foot"><button class="go" id="fxMore" hidden>Show more funds</button><span class="note" id="fxCount"></span></div>
+<div class="fx-key"><span><i class="up">▲</i> clearly better than the typical fund of its type</span><span><i class="dn">▼</i> clearly worse</span></div>
+<p class="note" id="fxNote" style="max-width:none;margin-top:14px"></p>
+<div class="callout" style="margin-top:18px"><b>The full Nivesho Score is coming in 2027.</b> Our engine also rates every fund on consistency, protection in falls, skill, cost and the SIP experience. We'll show those scores and personal picks once we're SEBI-registered.</div>
+</div></section>
+
+<section class="band story" id="story"><div class="wrap sec">
+<div>
+<span class="lvl" data-k="story">Bonus · The SIP story</span>
+<h2>Foreign investors sold. SIPs held the market up.</h2>
+<p>In FY26 (April 2025 to March 2026), foreign investors pulled about ₹1.8 lakh crore out of Indian shares. Domestic institutions put in a record ₹8.5 lakh crore, more than covering the exit. Mutual funds alone brought about ₹6.4 lakh crore, much of it from monthly SIPs.</p>
+<p>Millions of ₹500 and ₹1,000 SIPs keep arriving every month, whatever the headlines say.</p>
+<div class="bars" id="flowBars"></div>
+<p class="note">FY26 net equity flows. Source: <a href="https://telanganatoday.com/rs-8-5-lakh-crore-dii-inflows-dwarf-fpi-outflows-in-fy26-sebi">SEBI annual report figures via IANS</a>.</p>
+</div>
+<div>
+<h3>Monthly SIP money, 2026</h3>
+<p class="note">₹ crore per month, AMFI data</p>
+<div class="bars" id="sipBars"></div>
+<div class="stats"><div><b>~10 crore</b><span class="note">SIP accounts paying in, Oct 2026</span></div><div><b>₹17.68 lakh cr</b><span class="note">Held in SIPs, 21% of all fund assets</span></div></div>
+<p class="note" style="margin-top:12px">Sources: <a href="https://www.equitybulls.com/news/379006/highlights-amfi-mutual-fund-industry-monthly-data-october-2026">AMFI October 2026 data</a>, <a href="https://www.kotakneo.com/news/mutual-funds/sip-inflows-hit-record-32490-crore-september/">AMFI September 2026 data</a>.</p>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<span class="lvl" data-k="world-x">Bonus · India vs the world</span>
+<h2>Rich countries put their savings to work. <em>India is just getting started.</em></h2>
+<p>India has been called "the next big thing" for years. One reason it still feels like a promise: most Indian household money sits in property, gold and bank deposits, while in developed countries a much bigger share is invested in companies through funds.</p>
+<div class="sec" style="margin-top:22px">
+<div class="sticker">
+<h3>Mutual fund money as a share of the economy</h3>
+<p class="note">Fund assets ÷ GDP, latest available. The US has more in funds than its whole economy produces in a year.</p>
+<div class="cmp" id="cmp"></div>
+<p class="note">Sources: <a href="https://kotakneo.com/investing-guide/articles/india-mutual-fund-industry-growth/">Kotak Neo, 2026</a> (US, Canada, France, Brazil); <a href="https://www.amfiindia.com/uploads/AMFI_Factbook2026_14b34a6447.pdf">AMFI Factbook 2026</a> (India, world).</p>
+</div>
+<div class="sticker">
+<h3>Where Indian household wealth sits</h3>
+<p class="note">Share of about $16 trillion in household assets, March 2026 estimate</p>
+<div class="stack" id="stack"></div>
+<div class="legend" id="legend"></div>
+<p style="margin-top:14px">In the US, <b>58% of adults own shares</b>, mostly through retirement accounts. In India, shares and funds still get only about <b>15% of each year's household financial savings</b>, though that's up from 2% in 2012.</p>
+<p class="note">Sources: <a href="https://www.5paisa.com/blog/indian-household-assets-monthly-sip-contributions">household asset estimate via 5paisa</a>, <a href="https://stacker.com/stories/personal-finance-investing/how-many-americans-own-stock-top-1-own-more-bottom-90-combined">Gallup, April 2026</a>, <a href="https://www.businesstoday.in/markets/stocks/story/economic-survey-2026-highlights-shift-in-household-savings-towards-equities-513442-2026-01-29">Economic Survey 2026</a>.</p>
+</div>
+</div>
+
+<h3 style="margin-top:36px;font-size:24px">Why investing is a win-win</h3>
+<div class="loop">
+<div><b>You start a SIP</b><span>₹1,000 a month joins crores of other SIPs, more than ₹32,000 crore every month.</span></div>
+<div><b>Companies get capital</b><span>Funds buy shares and bonds. Indian companies raised a record ₹2.35 lakh crore through public offers in FY26.</span></div>
+<div><b>India builds</b><span>That money becomes factories, software, hospitals and jobs, funded by Indians instead of foreign money that can leave.</span></div>
+<div><b>You share the growth</b><span>As those companies earn more, your units are worth more. The country grows and so does your money.</span></div>
+</div>
+
+<div class="splurge">
+<div>
+<h3 style="font-size:24px;margin-bottom:8px">Where does your "small stuff" go?</h3>
+<p>Treats are part of life, and some are worth every rupee. But the ones you forget a week later add up. Tick the ones that sound like you.</p>
+<div class="chips" id="spl" role="group" aria-label="Spending you could redirect"></div>
+<p class="note" style="margin-top:10px">Amounts are rough examples for a young earner in a city.</p>
+</div>
+<div class="sticker" aria-live="polite">
+<span class="note" id="splLine">Tick a few to see the total</span>
+<div class="sbig" id="splBig">₹0/mo</div>
+<div class="field"><label for="splYrs">For how long <output id="splYrsO">10 years</output></label><input type="range" id="splYrs" min="1" max="40" step="1" value="10"></div>
+<div class="figs" id="splFigs"></div>
+<button class="go" id="splGo">Put this into the calculator ↑</button>
+</div>
+</div>
+
+<p class="honest note">To be fair to India: much of the West's investing happens automatically through workplace retirement plans, and that wealth is unevenly spread. In the US, the richest 1% own more shares than the bottom 90% combined. The lesson isn't "copy the West". It's to automate your investing the same way, with a SIP. Sources: <a href="https://www.businesstoday.in/personal-finance/news/story/was-india-underestimating-household-wealth-sebis-new-data-says-yes-532540-2026-05-20">SEBI data via Business Today</a>, <a href="https://telanganatoday.com/rs-8-5-lakh-crore-dii-inflows-dwarf-fpi-outflows-in-fy26-sebi">SEBI FY26 report via IANS</a>.</p>
+</div></section>
+
+<section class="band" id="jargon"><div class="wrap">
+<span class="lvl" data-k="jargon">Level 6 · Jargon deck</span>
+<h2>Flip the words every fund app throws at you</h2>
+<p>Tap a card to flip it. Flip four to clear the level.</p>
+<div class="deck" id="deck"></div>
+</div></section>
+
+<section class="band soon"><div class="wrap">
+<div>
+<h2>Personal fund picks are coming in 2027</h2>
+<p>We're getting registered with SEBI as an investment adviser. Until then, Nivesho only teaches. We won't tell you which scheme to buy, and you should be careful with anyone unregistered who does.</p>
+</div>
+<ol class="steps"><li>1 · Learn the basics here</li><li>2 · Finish KYC on any fund platform</li><li>3 · Start small, in a direct plan</li><li>4 · Keep the SIP going through bad months</li></ol>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><b>Nivesho</b> is an education website for first-time investors in India. It is not yet a SEBI-registered investment adviser and does not recommend any specific scheme. Calculator and crash-test results use the assumptions shown and are illustrations, not predictions. Habit prices are rough examples.</p>
+<p>Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+<p>Prototype site, November 2026. Market figures as of their stated dates. Fund explorer data refreshes automatically every morning.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=v=>{const a=Math.abs(v),sg=v<0?'−':'';if(a>=1e7)return sg+'₹'+(a/1e7).toFixed(2)+' crore';if(a>=1e5)return sg+'₹'+(a/1e5).toFixed(2)+' lakh';return sg+'₹'+Math.round(a).toLocaleString('en-IN')};
+const short=v=>{if(v>=1e7)return '₹'+(v/1e7).toFixed(1)+'Cr';if(v>=1e5)return '₹'+(v/1e5).toFixed(1)+'L';return '₹'+Math.round(v/1e3)+'k'};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* XP */
+const LV={calc:'Calculator',wait:'Cost of waiting',crash:'Crash test',quiz:'Money personality',funds:'Fund types',story:'SIP story',jargon:'Jargon deck'};
+let done={};try{done=JSON.parse(localStorage.getItem('investo-xp')||'{}')}catch(e){}
+let toastT;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('show'),2200)};
+const TOT=Object.keys(LV).length;const renderXP=()=>{const n=Object.keys(LV).filter(k=>done[k]).length;$('xpText').textContent='Level '+n+'/'+TOT;document.querySelectorAll('.lvl[data-k]').forEach(l=>l.classList.toggle('done',!!done[l.dataset.k]));$('xpFill').style.width=(n/TOT*100)+'%'};
+const clear=k=>{if(done[k])return;done[k]=1;try{localStorage.setItem('investo-xp',JSON.stringify(done))}catch(e){}renderXP();const n=Object.keys(LV).filter(x=>done[x]).length;toast(n===TOT?'All levels cleared. You\'re ready to start.':'Level cleared: '+LV[k]+' (+1)')};
+renderXP();
+
+/* Calculator */
+const defaults={amt:1000,step:10,yrs:10,ret:12,goal:500000};
+let mode='sip',touched=0;
+const H=[['Chai ₹20 a day',600,'Skipping one chai a day'],['Café coffee twice a week',1500,'Swapping café coffee for home coffee'],['Weekly food delivery',1600,'One less delivery order a week'],['An extra OTT plan',199,'Cancelling one streaming plan'],['Weekend movie and snacks',1200,'Skipping one movie outing a month']];
+$('habits').innerHTML=H.map((h,i)=>`<button class="chip" data-h="${i}" aria-pressed="false">${esc(h[0])}</button>`).join('');
+const G=[['Bike, 2 yrs',150000,2],['Emergency fund, 3 yrs',300000,3],['Car, 7 yrs',1000000,7],['Home down payment, 15 yrs',5000000,15]];
+$('goals').innerHTML=G.map((g,i)=>`<button class="chip" data-g="${i}">${esc(g[0])}</button>`).join('');
+const R=[['Debt-like 7%',7],['Hybrid-like 10%',10],['Equity-like 12%',12]];
+$('rets').innerHTML=R.map(r=>`<button class="chip" data-r="${r[1]}">${esc(r[0])}</button>`).join('');
+let habit=null,habitAmt=0;
+
+function sim(m,stepPct,years,ret){const r=Math.pow(1+ret/100,1/12)-1;let v=0,inv=0,sip=m;const pts=[{y:0,v:0,i:0}];for(let mo=1;mo<=years*12;mo++){v=(v+sip)*(1+r);inv+=sip;if(mo%12===0){pts.push({y:mo/12,v,i:inv});sip*=1+stepPct/100}}return pts}
+function need(goal,years,ret){const r=Math.pow(1+ret/100,1/12)-1,n=years*12;return goal*r/((Math.pow(1+r,n)-1)*(1+r))}
+
+const s=$('chart');let pts=[];
+const draw=()=>{const W=s.clientWidth,Ht=s.clientHeight;if(!W||!Ht||!pts.length)return;const L=W<520?44:58,Rm=16,T=20,B=28;const max=Math.max(...pts.map(p=>p.v),1),n=pts.at(-1).y||1;const X=y=>L+(W-L-Rm)*y/n,Y=v=>Ht-B-(Ht-T-B)*v/max;
+const area=k=>'M'+X(0)+' '+Y(0)+pts.map(p=>'L'+X(p.y).toFixed(1)+' '+Y(p[k]).toFixed(1)).join('')+'L'+X(n)+' '+Y(0)+'Z';
+let g='';for(let k=0;k<=4;k++){const v=max*k/4;g+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--hair)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${k?short(v):'0'}</text>`}
+const stepY=n<=10?1:n<=20?(W<520?4:2):(W<520?10:5);for(let y=0;y<=n;y+=stepY)g+=`<text x="${X(y)}" y="${Ht-6}" text-anchor="middle">${y}y</text>`;
+const last=pts.at(-1);
+s.innerHTML=g+`<path d="${area('v')}" fill="var(--grow)"/><path d="${area('i')}" fill="var(--mute)"/><text x="${X(n)-8}" y="${Math.max(T+14,Y(last.v)+20)}" text-anchor="end" style="fill:var(--ink);font-weight:700">Growth</text><text x="${X(n)-8}" y="${Math.min(Ht-B-8,Y(last.i/2)+4)}" text-anchor="end" style="fill:var(--ink);stroke:none;font-weight:700">You put in</text>`};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+function update(){const yrs=+$('yrs').value,ret=+$('ret').value;$('yrsO').textContent=yrs+(yrs===1?' year':' years');$('retO').textContent=ret+'%';
+let m,step;
+if(mode==='sip'){m=+$('amt').value;step=+$('step').value;$('amtO').textContent='₹'+m.toLocaleString('en-IN')+'/mo';$('stepO').textContent=step+'%'}
+else{const goal=Math.max(0,+$('goal').value||0);m=Math.ceil(need(goal,yrs,ret)/10)*10;step=0}
+pts=sim(m,step,yrs,ret);const last=pts.at(-1),gain=last.v-last.i;
+if(mode==='sip'){$('resLabel').textContent='Value after '+yrs+(yrs===1?' year':' years');$('resBig').textContent=inr(last.v)}
+else{$('resLabel').textContent='Monthly SIP needed for '+inr(+$('goal').value||0)+' in '+yrs+(yrs===1?' year':' years');$('resBig').textContent='₹'+m.toLocaleString('en-IN')+'/mo'}
+$('resFigs').innerHTML=`<div><b>${inr(last.i)}</b><span>You put in</span></div><div><b style="color:var(--grow)">${inr(gain)}</b><span>Growth on top</span></div><div><b>${last.i?(last.v/last.i).toFixed(2):'0'}×</b><span>Money multiplied</span></div>`;
+$('habitLine').textContent=habit!==null&&mode==='sip'&&m===habitAmt?H[habit][2]+' could grow to '+inr(last.v)+' in '+yrs+' years.':'';
+if(yrs>5){const late=sim(m,step,yrs-5,ret).at(-1);$('delay').innerHTML=`<b>Waiting 5 years costs ${esc(inr(last.v-late.v))}.</b> Starting the same SIP 5 years later ends at ${esc(inr(late.v))}. <a href="#wait">See the full cost of waiting ↓</a>`}
+else $('delay').innerHTML='<b>Short goals need safer funds.</b> For money needed within 3 years, debt-like returns (about 7%) are the honest assumption.';
+draw()}
+const bump=()=>{touched++;if(touched>=3)clear('calc')};
+['amt','step','yrs','ret','goal'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='amt'){habit=null;setHabit()}update();bump()}));
+const setHabit=()=>document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.h===habit)));
+$('habits').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;habit=+b.dataset.h;if(mode!=='sip')setMode('sip');$('amt').value=Math.max(100,Math.round(H[habit][1]/100)*100);habitAmt=+$('amt').value;setHabit();update();bump()});
+$('rets').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;$('ret').value=b.dataset.r;update();bump()});
+$('goals').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=G[+b.dataset.g];$('goal').value=g[1];$('yrs').value=g[2];if(g[2]<=3)$('ret').value=7;update();bump()});
+const setMode=md=>{mode=md;$('tab-sip').setAttribute('aria-selected',md==='sip');$('tab-goal').setAttribute('aria-selected',md==='goal');$('mode-sip').hidden=md!=='sip';$('mode-goal').hidden=md!=='goal';update()};
+$('tab-sip').addEventListener('click',()=>{setMode('sip');bump()});$('tab-goal').addEventListener('click',()=>{setMode('goal');bump()});
+$('reset').addEventListener('click',()=>{for(const k in defaults)$(k).value=defaults[k];habit=null;setHabit();setMode('sip')});
+
+/* Cost of waiting */
+let wEnd=60;
+const fvAge=(m,ret,startAge)=>{const yrs=wEnd-startAge;if(yrs<=0)return 0;const r=Math.pow(1+ret/100,1/12)-1,n=yrs*12;return m*((Math.pow(1+r,n)-1)/r)*(1+r)};
+let wTouched=0;
+function waitUpdate(){const age=+$('wAge').value,m=+$('wAmt').value,ret=+$('wRet').value,real=$('wReal').checked;
+const ws=$('wEnd');ws.min=Math.min(70,age+11);if(+ws.value<+ws.min)ws.value=ws.min;wEnd=+ws.value;$('wEndO').textContent=wEnd;
+$('wAgeO').textContent=age;$('wAmtO').textContent='₹'+m.toLocaleString('en-IN')+'/mo';$('wRetO').textContent=ret+'%';
+const adj=v=>real?v/Math.pow(1.06,wEnd-age):v;
+const delays=[0,3,5,10].filter(d=>age+d<wEnd);
+const rows=delays.map(d=>({d,start:age+d,v:adj(fvAge(m,ret,age+d)),inv:m*12*(wEnd-age-d)}));
+const top=rows[0].v||1;
+$('race').innerHTML=rows.map((r,i)=>`<div><div class="lane ${i?'':'first'}"><div class="who">${i?'Start at '+r.start:'Start now, at '+r.start}<small>${i?'wait '+r.d+' years, invest '+(wEnd-r.start):'invest '+(wEnd-r.start)} years</small></div><div class="track"><div class="fill" data-w="${Math.max(2,r.v/top*100)}"></div><span class="amt">${inr(r.v)}</span></div></div>${i?`<span class="lost">${inr(top-r.v)} less (${Math.round((1-r.v/top)*100)}% gone)</span>`:''}</div>`).join('');
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#race .fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+const five=rows.find(r=>r.d===5)||rows.at(-1);
+$('waitHead').innerHTML=`Wait ${five.d} years and you lose <em>${esc(inr(top-five.v))}</em>`;
+const nextYear=adj(fvAge(m,ret,age+1));const perDay=(rows[0].v-nextYear)/365;
+const ten=rows.find(r=>r.d===10);
+let st=`<div class="wstat"><b>${inr(perDay)}</b><span>less at age ${wEnd} for every day you put off starting this year</span></div>`;
+if(ten){const catchUp=Math.ceil(m*fvAge(m,ret,age)/fvAge(m,ret,ten.start)/100)*100;st+=`<div class="wstat"><b>₹${catchUp.toLocaleString('en-IN')}/mo</b><span>what you'd need at ${ten.start} to catch up with ₹${m.toLocaleString('en-IN')}/mo started today</span></div>`;
+st+=`<div class="wstat"><b>${(rows[0].v/ten.v).toFixed(1)}×</b><span>more money at ${wEnd} for starting now vs 10 years later, with only ${(rows[0].inv/ten.inv).toFixed(1)}× the money put in</span></div>`}
+$('wstats').innerHTML=st}
+['wAge','wAmt','wRet','wEnd','wReal'].forEach(id=>$(id).addEventListener('input',()=>{waitUpdate();wTouched++;if(wTouched>=2)clear('wait')}));
+waitUpdate();
+
+/* Crash test */
+const KP=[[0,100],[3,99],[8,65],[12,70],[16,82],[21,100],[27,110],[35,128]];
+const price=[];for(let m=0;m<36;m++){let j=0;while(KP[j+1]&&KP[j+1][0]<m)j++;const a=KP[j],b=KP[j+1]||a;const t=b[0]===a[0]?0:(m-a[0])/(b[0]-a[0]);price.push(+(a[1]+(b[1]-a[1])*t+Math.sin(m*1.7)*2.2).toFixed(1))}
+const MV=[['keep','Keep the SIP going'],['pause','Pause until it recovers'],['panic','Panic: stop and sell']];
+let move='keep',month=35,timer=null;
+$('moves').innerHTML=MV.map(x=>`<button class="chip" data-m="${x[0]}" aria-pressed="${x[0]===move}">${esc(x[1])}</button>`).join('');
+function run(mv,upto){let units=0,inv=0,cash=0,buys=[];for(let m=0;m<=upto;m++){let buy=true;if(mv==='pause'&&m>=6&&m<21)buy=false;if(mv==='panic'&&m>8)buy=false;const u=buy?1000/price[m]:0;units+=u;inv+=buy?1000:0;buys.push(u);if(mv==='panic'&&m===8){cash=units*price[m];units=0}}return{value:units*price[upto]+cash,inv,buys}}
+const cc=$('crashChart');
+const drawCrash=()=>{const W=cc.clientWidth,Ht=cc.clientHeight;if(!W||!Ht)return;const L=40,Rm=12,T=16,B=26,mid=Ht*0.56;const X=m=>L+(W-L-Rm)*m/35,Y=p=>T+(mid-T)*(1-(p-55)/(135-55));
+const r=run(move,month);const maxU=1000/55;let g='';
+[60,100,130].forEach(v=>{g+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--hair)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});
+const bw=Math.max(2,(W-L-Rm)/36-2);
+r.buys.forEach((u,m)=>{const h=(Ht-B-mid-12)*u/maxU;g+=`<rect x="${X(m)-bw/2}" y="${Ht-B-h}" width="${bw}" height="${h}" rx="2" fill="color-mix(in srgb,var(--grow) 45%,transparent)"/>`});
+g+=`<polyline points="${price.slice(0,month+1).map((p,m)=>X(m).toFixed(1)+','+Y(p).toFixed(1)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/>`;
+g+=`<circle cx="${X(month)}" cy="${Y(price[month])}" r="6" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/>`;
+if(move==='panic'&&month>=8)g+=`<text x="${X(8)+8}" y="${Y(price[8])+18}" style="fill:var(--ink);font-weight:700">Sold here</text>`;
+if(move==='pause'&&month>=6)g+=`<rect x="${X(6)}" y="${mid+6}" width="${X(Math.min(month,20))-X(6)}" height="${Ht-B-mid-6}" fill="var(--tint)"/>`;
+g+=`<text x="${L}" y="${T-2}" style="font-weight:700">Fund price</text><text x="${L}" y="${mid+20}" style="font-weight:700">Units your ₹1,000 bought each month</text>`;
+[0,12,24,35].forEach(m=>g+=`<text x="${X(m)}" y="${Ht-6}" text-anchor="${m===35?'end':m===0?'start':'middle'}">${m===35?'Month 36':'Month '+(m+1)}</text>`);
+cc.innerHTML=g};
+const ro2=new ResizeObserver(drawCrash);ro2.observe(cc);
+function scores(final){$('scores').innerHTML=MV.map(x=>{const r=run(x[0],35);return{k:x[0],l:x[1],r}}).map((o,i,a)=>{const best=Math.max(...a.map(z=>z.r.value-z.r.inv));const pr=o.r.value-o.r.inv;const show=final||o.k!==move?true:false;return `<div class="score ${final&&pr===best?'win':''}"><span>${esc(o.l)}</span><b>${show?inr(o.r.value):'…'}</b><span>${show?(pr>=0?'Profit ':'Loss ')+inr(Math.abs(pr)).replace('−',''):'playing'} on ${inr(o.r.inv)} invested</span></div>`}).join('');
+if(final){const k=run('keep',35),p=run('panic',35);$('crashMsg').innerHTML=`<b>Staying invested ended ${esc(inr(k.value-p.value))} ahead of panic-selling</b>, with the same ₹1,000 a month. The cheap months in the crash did the heavy lifting.`}}
+function play(){clearInterval(timer);if(reduce){month=35;drawCrash();scores(true);clear('crash');return}month=0;scores(false);$('playBtn').textContent='Playing…';timer=setInterval(()=>{month++;drawCrash();if(month>=35){clearInterval(timer);$('playBtn').textContent='↻ Play again';scores(true);clear('crash')}},110)}
+$('playBtn').addEventListener('click',play);
+$('moves').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;move=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.m===move)));month=35;clearInterval(timer);$('playBtn').textContent='▶ Play 3 years';drawCrash();scores(true)});
+scores(true);
+
+/* Money personality quiz */
+{
+const P = {
+  fortress:{name:"The Fortress",band:"Careful",tag:"Nobody touches your money. Not even the market.",sup:"You never panic-sell.",wat:"Keeping too much in the bank, where inflation quietly eats it.",mean:"Stability comes first for you. Steady, lower-risk options and a solid emergency fund suit you, while you learn how a little growth can fight inflation.",c:["#2b59ff","#8fd8ff"],ink:"#fff",pat:"rings"},
+  slowburn:{name:"The Slow Burner",band:"Careful",tag:"Small steps. Big plans. Zero drama.",sup:"You research before you leap.",wat:"Waiting for a 'perfect time' that never comes.",mean:"You like to understand before you commit. Starting small and adding as you learn suits you.",c:["#ff8a3d","#ffd23f"],ink:"#141414",pat:"dots"},
+  strategist:{name:"The Strategist",band:"Balanced",tag:"Every rupee has a role.",sup:"You plan like a chess player.",wat:"Overthinking small moves.",mean:"You're happy mixing growth with stability. A clear plan for each goal plays to your strengths.",c:["#0f9d8a","#c3f5d6"],ink:"#141414",pat:"grid"},
+  chill:{name:"The Chill Compounder",band:"Balanced",tag:"Set it. Forget it. Let the maths work.",sup:"Your SIP runs on autopilot.",wat:"Forgetting to raise your SIP when your salary grows.",mean:"You're built for consistency, which is how compounding actually works. Automate it and review once a year.",c:["#00a6ff","#a8f7ff"],ink:"#141414",pat:"waves"},
+  curious:{name:"The Curious Cat",band:"Balanced",tag:"Reads the fine print. For fun.",sup:"You ask 'why' before 'how much'.",wat:"Analysis paralysis.",mean:"Your curiosity protects you from hype. Pick a simple rule for when research is 'enough' and act on it.",c:["#ff4d2e","#ffc2ae"],ink:"#141414",pat:"stripes"},
+  rocket:{name:"The Rocket",band:"Growth",tag:"Big dreams. Long runway.",sup:"You can sit through a crash.",wat:"Putting everything into one hot theme.",mean:"With time on your side you can handle ups and downs. Spreading money across different kinds of funds keeps the rocket on course.",c:["#ff2e63","#ffa63d"],ink:"#fff",pat:"rays"},
+  visionary:{name:"The Visionary",band:"Growth",tag:"Thinking in decades, not days.",sup:"Patience is your edge.",wat:"Skipping the emergency fund.",mean:"Long horizons are where growth investing shines. Keep a safety cushion so you never have to sell at the wrong time.",c:["#b5179e","#ff9ebb"],ink:"#fff",pat:"stars"},
+  wildcard:{name:"The Wildcard",band:"Growth",tag:"Main-character energy. Needs a plan.",sup:"You move fast when others freeze.",wat:"Chasing tips and hype.",mean:"Your energy is great; the plan is what's missing. A fixed monthly SIP turns impulse into progress.",c:["#1fd1a5","#ffe14d"],ink:"#141414",pat:"zigzag"}
+};
+const MOVES = {
+  fortress:["Build 6 months of expenses as a safety net, then let the extra grow.","Move one small slice of savings into growth and watch it for a year.","Check what your bank balance really earns after inflation."],
+  slowburn:["Start a ₹500 SIP today; research while it runs.","Set a deadline for every money decision. Then decide.","Add ₹250 to your SIP every time you learn something new."],
+  strategist:["Give every goal its own bucket and its own SIP.","Review your plan once a year, not once a week.","Write your rules down so markets can't argue with you."],
+  chill:["Raise your SIP every birthday.","Put your SIP date the day after payday.","Turn on a yearly step-up and forget about it."],
+  curious:["Pick three things to check in a fund, then stop.","Turn one deep-dive into one decision this month.","Explain your plan to a friend in two lines. If you can, you're ready."],
+  rocket:["Spread your growth money across different kinds of funds.","Keep a safety cushion so a crash never forces a sale.","Write down why you invested, for the day markets fall."],
+  visionary:["Build your emergency fund before going all in.","Check your plan yearly; ignore the daily noise.","Let one SIP run untouched for ten years."],
+  wildcard:["Automate a fixed SIP before you spend the rest.","Wait 48 hours before acting on any tip.","Cap 'fun bets' at 5% of what you invest."]
+};
+const MODS = [["Piggy-Bank","Half-Half","Google-First","Sneakerhead"],["Quick-Exit","Zen","Dip-Buying","Refresh-Button"],null,["Hard-Pass","Receipts-Please","Deep-Dive","All-In"],["Spreadsheet","Go-With-the-Flow","Research-Mode","Vibes-Only"],["Hill-Station","Itinerary","Wanderlust","Backpacker"],["Peace-of-Mind","Road-Trip","Future-Landlord","Freedom-by-40"]];
+function hash(str){let h=2166136261;for(const ch of str){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h}
+function code(str){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let h=hash(str+"#investo"),c="";for(let i=0;i<6;i++){c+=A[h%32];h=(Math.floor(h/32)^hash(c+i))>>>0}return c.slice(0,4)+"-"+c.slice(4)}
+function hexToHsl(hx){let r=parseInt(hx.slice(1,3),16)/255,g=parseInt(hx.slice(3,5),16)/255,b=parseInt(hx.slice(5,7),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s*100,l*100]}
+function shade(hx,rot){const [h,s,l]=hexToHsl(hx);return `hsl(${(h+rot+360)%360} ${s}% ${l}%)`}
+const ROT=[0,-16,16,32,-32];
+const Q = [
+  ["Your bua slips you ₹10,000 at a wedding. First move?",[["Straight into savings. Untouched.",0,2,0,0],["Half saved, half treat.",1,1,0,1],["Google 'where to invest ₹10,000'.",1,1,2,0],["New sneakers. Obviously.",1,0,0,3]]],
+  ["Your investments drop 20% in a month. You…",[["Sell everything. Never again.",0,0,0,2],["Close the app. Check next month.",1,3,0,0],["Invest more. It's a sale.",3,2,1,0],["Refresh the app 40 times a day.",1,0,1,2]]],
+  ["When will you need this money?",[["Within 2 years",0,0,0,0,1],["In 2 to 5 years",1,1,0,0,3],["In 5 to 10 years",2,2,0,0,7],["10+ years. Future me's problem.",3,3,0,0,12]]],
+  ["A friend says a coin will 10x by Friday.",[["Hard pass.",0,1,0,0],["Show me the proof.",1,1,2,0],["Three-hour YouTube deep dive.",1,0,3,1],["Already in, bro.",3,0,0,3]]],
+  ["How do you plan things?",[["Spreadsheet. Colour-coded.",0,2,1,0],["Rough plan, flexible.",1,1,1,0],["Research everything, then decide.",1,1,3,0],["Vibes. Pure vibes.",1,0,0,3]]],
+  ["Pick your dream trip.",[["Same hill station, favourite hotel.",0,2,0,0],["Europe, every hour planned.",1,2,1,0],["New country, figure it out there.",2,0,2,1],["Backpack, no bookings, just go.",3,0,1,2]]],
+  ["What would you invest for?",[["An emergency fund. Peace of mind.",0,1,0,0],["A big trip or a new bike.",1,0,0,1],["A house or my own business.",2,2,1,0],["Financial freedom by 40.",3,2,1,0]]]
+];
+const MAX = [17,15,12,14];
+function pick(a){
+  let s=[0,0,0,0], h=7;
+  a.forEach((o,i)=>{const op=Q[i][1][o];for(let k=0;k<4;k++)s[k]+=op[k+1];if(op[5])h=op[5];});
+  const [r,p,c,im]=s.map((v,k)=>v/MAX[k]);
+  let band = r<0.32||h<=1 ? "Careful" : (r>=0.55&&h>=7 ? "Growth" : "Balanced");
+  let key;
+  if(band==="Careful") key = c>p ? "slowburn" : "fortress";
+  else if(band==="Balanced") key = (c>=p&&c>=im) ? "curious" : (p>c&&im<0.3 ? "chill" : "strategist");
+  else key = im>=0.4 ? "wildcard" : (p>=0.55 ? "visionary" : "rocket");
+  const pc=v=>Math.max(8,Math.min(100,Math.round(v*100)));
+  const hs=hash(a.join(""));
+  const qs=[0,1,3,4,5,6], qi=qs[hs%qs.length];
+  const title=MODS[qi][a[qi]];
+  return {key, traits:[["Patience",pc(p)],["Risk appetite",pc(r)],["Curiosity",pc(c)]],
+    title, move:MOVES[key][(hs>>>3)%3], v:(hs>>>6)%ROT.length, seed:a.join("")};
+}
+function sampleTraits(k){
+  const t={fortress:[85,20,35],slowburn:[60,30,75],strategist:[70,50,55],chill:[90,55,25],curious:[55,50,90],rocket:[60,85,40],visionary:[95,75,50],wildcard:[20,90,45]}[k];
+  return [["Patience",t[0]],["Risk appetite",t[1]],["Curiosity",t[2]]];
+}
+function wrap(ctx,text,maxW){
+  const words=text.split(" "), lines=[]; let line="";
+  for(const w of words){const t=line?line+" "+w:w; if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}
+  if(line)lines.push(line); return lines;
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function pattern(ctx,kind,col){
+  ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=10;ctx.globalAlpha=.22;
+  if(kind==="rings")for(let r=80;r<900;r+=70){ctx.beginPath();ctx.arc(900,380,r,0,7);ctx.stroke()}
+  if(kind==="dots")for(let x=40;x<1080;x+=80)for(let y=40;y<1100;y+=80){ctx.beginPath();ctx.arc(x,y,12+((x+y)%160)/16,0,7);ctx.fill()}
+  if(kind==="grid"){for(let x=0;x<1080;x+=120){ctx.fillRect(x,0,6,1100)}for(let y=0;y<1100;y+=120){ctx.fillRect(0,y,1080,6)}ctx.globalAlpha=.35;for(let i=0;i<6;i++)ctx.fillRect(120*((i*3)%9)+6,120*((i*5)%8)+6,114,114)}
+  if(kind==="waves")for(let y=60;y<1150;y+=70){ctx.beginPath();for(let x=0;x<=1080;x+=20)ctx.lineTo(x,y+Math.sin(x/90+y/50)*24);ctx.stroke()}
+  if(kind==="stripes"){ctx.lineWidth=36;for(let x=-1100;x<1100;x+=110){ctx.beginPath();ctx.moveTo(x,1150);ctx.lineTo(x+1150,0);ctx.stroke()}}
+  if(kind==="rays"){ctx.globalAlpha=.18;for(let a=0;a<36;a+=2){ctx.beginPath();ctx.moveTo(880,300);ctx.arc(880,300,1600,a*Math.PI/18,(a+1)*Math.PI/18);ctx.fill()}}
+  if(kind==="stars")for(let i=0;i<46;i++){const x=(i*233)%1080,y=(i*157)%1100,s=8+(i*7)%28;ctx.beginPath();for(let k=0;k<8;k++){const rad=k%2?s/2.6:s;ctx.lineTo(x+rad*Math.cos(k*Math.PI/4),y+rad*Math.sin(k*Math.PI/4))}ctx.fill()}
+  if(kind==="zigzag")for(let y=40;y<1150;y+=90){ctx.beginPath();for(let x=0;x<=1080;x+=60)ctx.lineTo(x,y+((x/60)%2?34:-34));ctx.stroke()}
+  ctx.restore();
+}
+function drawCard(cv,key,traits,scale,x={}){
+  const p=P[key], ctx=cv.getContext("2d"), rot=ROT[x.v||0];
+  cv.width=1080*scale; cv.height=1920*scale; ctx.setTransform(scale,0,0,scale,0,0);
+  const g=ctx.createLinearGradient(0,0,1080,1920);g.addColorStop(0,shade(p.c[0],rot));g.addColorStop(1,shade(p.c[1],rot));
+  ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920);
+  pattern(ctx,p.pat,p.ink);
+  ctx.fillStyle=p.ink;ctx.textBaseline="alphabetic";
+  ctx.font="800 52px Unbounded, sans-serif";ctx.fillText("nivesho",72,140);
+  ctx.font="700 34px Manrope, sans-serif";ctx.textAlign="right";ctx.fillText(x.name?`${x.name}'s money personality`:"money personality",1008,136);
+  ctx.font="800 32px Manrope, sans-serif";const vt=p.band+" vibe",vw=ctx.measureText(vt).width+56;
+  ctx.globalAlpha=.9;ctx.fillStyle=p.ink==="#fff"?"rgba(255,255,255,.22)":"rgba(20,20,20,.12)";rr(ctx,1008-vw,176,vw,62,31);ctx.fill();ctx.globalAlpha=1;
+  ctx.fillStyle=p.ink;ctx.fillText(vt,980,218);ctx.textAlign="left";
+  ctx.font="700 60px Manrope, sans-serif";ctx.fillText("I'm",72,470);
+  const full=x.title?p.name.replace("The ","The "+x.title+" "):p.name;
+  let size=150; ctx.font=`800 ${size}px Unbounded, sans-serif`;
+  let lines=wrap(ctx,full,936);
+  const fits=()=>{ctx.font="700 50px Manrope, sans-serif";const tl=wrap(ctx,p.tag,936).length;ctx.font=`800 ${size}px Unbounded, sans-serif`;return lines.length<=3&&!lines.some(l=>ctx.measureText(l).width>936)&&470+size*1.05+lines.length*size*1.02+42+(tl-1)*68<1050};
+  while(!fits()&&size>64){size-=6;ctx.font=`800 ${size}px Unbounded, sans-serif`;lines=wrap(ctx,full,936)}
+  let y=470+size*1.05; lines.forEach(l=>{ctx.fillText(l,72,y);y+=size*1.02});
+  ctx.font="700 50px Manrope, sans-serif";
+  wrap(ctx,p.tag,936).forEach(l=>{y+=12;ctx.fillText(l,72,y+30);y+=56});
+  const py=1090; ctx.fillStyle="#fff";rr(ctx,56,py,968,700,44);ctx.fill();
+  ctx.fillStyle="#141414";
+  traits.forEach(([lab,v],i)=>{
+    const ty=py+86+i*104;
+    ctx.font="800 36px Manrope, sans-serif";ctx.fillText(lab,104,ty);
+    ctx.textAlign="right";ctx.fillText(v+"%",976,ty);ctx.textAlign="left";
+    ctx.fillStyle="#ece8dd";rr(ctx,104,ty+20,872,26,13);ctx.fill();
+    ctx.fillStyle=shade(p.c[0],rot);rr(ctx,104,ty+20,Math.max(26,872*v/100),26,13);ctx.fill();ctx.fillStyle="#141414";
+  });
+  let sy=py+410;
+  ctx.font="800 30px Manrope, sans-serif";ctx.fillStyle="#6b6b6b";ctx.fillText("Superpower",104,sy);
+  ctx.fillStyle="#141414";ctx.font="700 40px Manrope, sans-serif";
+  wrap(ctx,p.sup,872).slice(0,1).forEach(l=>{sy+=52;ctx.fillText(l,104,sy)});
+  sy+=76;ctx.font="800 30px Manrope, sans-serif";ctx.fillStyle="#6b6b6b";ctx.fillText(x.move?"Your money move":"Watch out for",104,sy);
+  ctx.fillStyle="#141414";let ms=40;ctx.font=`700 ${ms}px Manrope, sans-serif`;let ml=wrap(ctx,x.move||p.wat,872);
+  while(ml.length>2&&ms>30){ms-=2;ctx.font=`700 ${ms}px Manrope, sans-serif`;ml=wrap(ctx,x.move||p.wat,872)}
+  ml.slice(0,2).forEach(l=>{sy+=ms*1.3;ctx.fillText(l,104,sy)});
+  ctx.fillStyle=p.ink;ctx.font="800 34px Manrope, sans-serif";
+  ctx.fillText("No tips. No gurus. Just maths.",72,1868);
+  ctx.textAlign="right";ctx.font="700 30px Manrope, sans-serif";ctx.fillText(x.code?"Card "+x.code:"Find yours on nivesho",1008,1868);ctx.textAlign="left";
+}
+let pqA=[],cur=null,pqStep=0,pqDl=null;
+function pqShowQ(){const [qt,opts]=Q[pqStep];
+$('pq-dots').innerHTML=Q.map((_,i)=>`<i class="${i<pqStep?'on':''}"></i>`).join('');
+$('pq-n').textContent='Question '+(pqStep+1)+' of '+Q.length;$('pq-q').textContent=qt;
+$('pq-opts').innerHTML=opts.map((o,i)=>`<button data-i="${i}">${esc(o[0])}</button>`).join('');}
+function extra(){const name=($('pq-nm').value||'').trim().slice(0,16);return {title:cur.title,move:cur.move,v:cur.v,name,code:code(cur.seed+'|'+name.toLowerCase())}}
+function redraw(){if(!cur)return;const x=extra();drawCard($('pq-card'),cur.key,cur.traits,1,x);$('pq-code').textContent=x.code}
+function pqResult(){cur=pick(pqA);const p=P[cur.key];redraw();
+$('pq-name').textContent=p.name.replace('The ','The '+cur.title+' ');$('pq-tag').textContent=p.tag;$('pq-sup').textContent=p.sup;$('pq-move').textContent=cur.move;$('pq-wat').textContent=p.wat;$('pq-mean').textContent=p.mean;
+$('pq-quiz').hidden=true;$('pq-res').hidden=false;$('pq-fan').hidden=true;$('pq-card').hidden=false;
+$('quiz').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});clear('quiz')}
+$('pq-go').addEventListener('click',()=>{pqA=[];pqStep=0;$('pq-start').hidden=true;$('pq-quiz').hidden=false;pqShowQ()});
+$('pq-opts').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;b.classList.add('sel');pqA[pqStep]=+b.dataset.i;setTimeout(()=>{pqStep++;pqStep<Q.length?pqShowQ():pqResult()},reduce?0:180)});
+$('pq-back').addEventListener('click',()=>{if(pqStep===0){$('pq-quiz').hidden=true;$('pq-start').hidden=false;return}pqStep--;pqA.length=pqStep;pqShowQ()});
+$('pq-again').addEventListener('click',()=>{$('pq-res').hidden=true;$('pq-card').hidden=true;$('pq-fan').hidden=false;$('pq-start').hidden=false;$('pq-nm').value=''});
+$('pq-nm').addEventListener('input',redraw);
+$('pq-copy').addEventListener('click',async()=>{if(!cur)return;const t=`I'm ${$('pq-name').textContent}. ${P[cur.key].tag} What kind of investor are you? #NiveshoCard`;
+try{await navigator.clipboard.writeText(t);toast('Caption copied. Post it with your card.')}catch(e){$('pq-sn').textContent='Caption: '+t}});
+$('pq-save').addEventListener('click',()=>{if(!cur)return;const fn=`nivesho-${cur.key}-${extra().code}.png`;
+$('pq-card').toBlob(async b=>{if(!b){$('pq-sn').textContent='Saving isn\'t available here. Screenshot the card or long-press it to save.';return}
+if(pqDl){try{await pqDl.save({filename:fn,data:b});toast('Card saved. Post it to your story.')}catch(e){$('pq-sn').textContent='Save was cancelled. You can also screenshot the card.'}return}
+try{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Card saved. Post it to your story.')}catch(e){$('pq-sn').textContent='Saving isn\'t available here. Screenshot the card or long-press it to save.'}},'image/png')});
+if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{pqDl=d}).catch(()=>{})}
+function pqFan(){$('pq-fan').innerHTML='<canvas></canvas><canvas></canvas><canvas></canvas>';const fc=$('pq-fan').querySelectorAll('canvas');['visionary','curious','chill'].forEach((k,i)=>drawCard(fc[i],k,sampleTraits(k),.42));if(cur)redraw()}
+pqFan();
+Promise.race([Promise.all(['800 60px Unbounded','700 40px Manrope','800 40px Manrope'].map(f=>document.fonts?document.fonts.load(f):Promise.resolve())),new Promise(r=>setTimeout(r,2500))]).then(pqFan).catch(()=>{});
+}
+
+/* Funds */
+const F=[['Liquid funds',1,0,1,'Park spare cash or an emergency fund. Invests in very short-term loans to banks and companies. Withdraw in a day.','Under 1 year'],
+['Short duration debt',2,1,3,'Lends money for 1–3 years. Steadier than equity, usually beats a savings account, but can dip when interest rates rise.','1 to 3 years'],
+['Hybrid funds',4,3,5,'Mix shares and bonds in one fund. Balanced advantage funds shift the mix as markets get cheap or expensive.','3 to 5 years'],
+['Nifty 50 index funds',5,5,99,'Buys India\'s 50 biggest companies automatically. Very low cost, nothing to pick. A common first equity fund.','5+ years'],
+['Flexi cap funds',5,5,99,'A manager picks shares across large, mid and small companies. You pay more than an index fund for that judgement.','5+ years'],
+['Mid and small cap funds',5,7,99,'Smaller, faster-growing companies. Can fall 40% or more in bad years. Only for money you can leave alone.','7+ years'],
+['ELSS (tax saver)',5,3,99,'Equity fund that cuts tax under the old regime (Section 80C). Each SIP instalment is locked in for 3 years.','3-year lock-in, 5+ ideal']];
+const rl=['Low','Low to moderate','Moderate','Moderately high','High','Very high'];
+$('fundGrid').innerHTML=F.map((f,i)=>`<div class="fund sticker" data-f="${i}"><h3>${esc(f[0])}</h3><div class="risk" aria-label="Typical risk ${rl[f[1]]}">${[0,1,2,3,4,5].map(k=>`<i class="${k<=f[1]?'on':''}"></i>`).join('')}<span style="margin-left:6px">${rl[f[1]]}</span></div><div class="tags"><span>Hold: ${esc(f[5])}</span></div><p style="margin:0;font-size:15px">${esc(f[4])}</p></div>`).join('');
+const HZ=[['All',-1],['Under 1 year',0.5],['1 to 3 years',2],['3 to 5 years',4],['5+ years',8]];
+$('horizons').innerHTML=HZ.map((h,i)=>`<button class="chip" data-z="${i}" aria-pressed="${i===0}">${esc(h[0])}</button>`).join('');
+$('horizons').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const y=HZ[+b.dataset.z][1];document.querySelectorAll('[data-z]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+document.querySelectorAll('[data-f]').forEach(c=>{const f=F[+c.dataset.f];c.classList.toggle('dim',y>=0&&!(y>=f[2]&&y<=f[3]+0.99))});if(y>=0)clear('funds')});
+
+/* Story */
+const flows=[['Domestic institutions',8.5,'var(--grow)','+₹8.5 lakh cr'],['of which mutual funds',6.4,'color-mix(in srgb,var(--grow) 55%,transparent)','+₹6.4 lakh cr'],['Foreign investors',1.8,'#ff9933','−₹1.8 lakh cr']];
+$('flowBars').innerHTML=flows.map(f=>`<div class="bar"><span>${f[0]}</span><div class="t" data-w="${f[1]/8.5*100}" style="background:${f[2]}"></div><span class="v">${f[3]}</span></div>`).join('');
+const sips=[['Jan',31002],['Jul',31961],['Aug',32297],['Sep',32490],['Oct',32160]];
+$('sipBars').innerHTML=sips.map(x=>`<div class="bar"><span>${x[0]} 2026</span><div class="t" data-w="${x[1]/32490*100}" style="background:${x[0]==='Sep'?'#ff9933':'var(--mute)'}"></div><span class="v">${x[1].toLocaleString('en-IN')}${x[0]==='Sep'?' record':''}</span></div>`).join('');
+const grow=()=>document.querySelectorAll('.bar .t').forEach(t=>t.style.width=t.dataset.w+'%');
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){grow();clear('story');io.disconnect()}},{threshold:.4});io.observe($('story'));
+setTimeout(grow,1500);
+
+/* Fact slider */
+{const sl=$('slides'),n=sl.children.length;let cur=0,auto;
+$('sDots').innerHTML=[...sl.children].map((_,i)=>`<button aria-label="Fact ${i+1}" aria-current="${i===0}"></button>`).join('');
+const dots=[...$('sDots').children];
+const go=i=>{cur=(i+n)%n;sl.scrollTo({left:sl.clientWidth*cur,behavior:reduce?'auto':'smooth'})};
+sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/Math.max(1,sl.clientWidth));if(i!==cur)cur=i;dots.forEach((d,k)=>d.setAttribute('aria-current',String(k===cur)))});
+dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);stop()}));
+$('sPrev').addEventListener('click',()=>{go(cur-1);stop()});$('sNext').addEventListener('click',()=>{go(cur+1);stop()});
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);stop()}if(e.key==='ArrowLeft'){go(cur-1);stop()}});
+const stop=()=>clearInterval(auto);
+if(!reduce){auto=setInterval(()=>go(cur+1),6000);sl.addEventListener('pointerdown',stop);sl.parentElement.addEventListener('mouseenter',stop)}}
+
+/* Intro bars */
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.ibt i').forEach(x=>x.style.width=x.dataset.w+'%')));
+
+/* India vs world */
+const CMP=[['United States',124],['Canada',85],['France',81],['World average',74],['Brazil',73],['India',21]];
+$('cmp').innerHTML=CMP.map(c=>`<div class="crow ${c[0]==='India'?'me':''}"><span>${c[0]}</span><div class="t" data-w="${c[1]/124*100}"></div><span class="v">${c[1]}%</span></div>`).join('');
+const ST=[['Property',47.6,'var(--mute)'],['Gold',24.2,'color-mix(in srgb,var(--mute) 55%,var(--bg))'],['Bank deposits',11.2,'var(--hair)'],['Shares and funds',5.7,'var(--grow)'],['Other',11.3,'var(--panel)']];
+$('stack').innerHTML=ST.map(x=>`<div style="width:${x[1]}%;background:${x[2]};${x[0]==='Shares and funds'?'color:#fff':''}" title="${x[0]} ${x[1]}%">${x[1]>=10?x[1]+'%':''}</div>`).join('');
+$('legend').innerHTML=ST.map(x=>`<span><i style="background:${x[2]};border:1px solid var(--line)"></i>${x[0]} ${x[1]}%</span>`).join('');
+const io2=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){document.querySelectorAll('.crow .t').forEach(t=>t.style.width=t.dataset.w+'%');io2.disconnect()}},{threshold:.3});io2.observe($('cmp'));
+setTimeout(()=>document.querySelectorAll('.crow .t').forEach(t=>t.style.width=t.dataset.w+'%'),1800);
+const SP=[['Impulse online shopping',1500],['Extra food delivery',1200],['Party and birthday splurges',800],['Upgrading your phone every year',1700],['Cabs you could have skipped',800],['Subscriptions you forgot about',400]];
+const spOn=new Set([0,1,5]);
+$('spl').innerHTML=SP.map((x,i)=>`<button class="chip" data-s="${i}" aria-pressed="${spOn.has(i)}">${esc(x[0])} · ₹${x[1].toLocaleString('en-IN')}/mo</button>`).join('');
+let splM=0;
+function splUpdate(){splM=[...spOn].reduce((a,i)=>a+SP[i][1],0);document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',String(spOn.has(+b.dataset.s))));
+$('splBig').textContent='₹'+splM.toLocaleString('en-IN')+'/mo';
+if(!splM){$('splLine').textContent='Tick a few to see the total';$('splFigs').innerHTML='';return}
+const sy=+$('splYrs').value,yl=sy+(sy===1?' year':' years');$('splYrsO').textContent=yl;
+$('splLine').textContent='Redirected into a SIP for '+yl+' at an assumed 12% a year, this could become';
+const last=sim(splM,0,sy,12).at(-1);
+$('splFigs').innerHTML=`<div><b style="color:var(--acc)">${inr(last.v)}</b><span>after ${yl}</span></div><div><b>${inr(last.i)}</b><span>you put in</span></div><div><b style="color:var(--grow)">${inr(last.v-last.i)}</b><span>growth on top</span></div>`}
+$('splYrs').addEventListener('input',splUpdate);
+$('spl').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.s;spOn.has(i)?spOn.delete(i):spOn.add(i);splUpdate()});
+$('splGo').addEventListener('click',()=>{if(!splM)return;if(mode!=='sip')setMode('sip');$('amt').value=Math.min(25000,Math.max(100,Math.round(splM/100)*100));$('yrs').value=+$('splYrs').value;habit=null;setHabit();update();$('calc').scrollIntoView({behavior:reduce?'auto':'smooth'});toast('Calculator set to ₹'+splM.toLocaleString('en-IN')+'/mo')});
+splUpdate();
+
+/* Jargon */
+const J=[['SIP','A fixed amount goes from your bank to a fund on the same date every month. You buy more units when prices are low.'],
+['Direct vs regular','Same fund, different cost. Regular plans pay a distributor commission from your money every year. Direct plans skip it.'],
+['Expense ratio','The yearly fee a fund charges, as a % of your money. Lower is better, especially for index funds.'],
+['NAV','The price of one unit. A low NAV doesn\'t make a fund cheap; only returns matter.'],
+['Exit load','A small fee, often 1%, if you withdraw within a set time, commonly a year.'],
+['ELSS lock-in','Tax-saver funds lock each SIP instalment for 3 years.'],
+['KYC','A one-time identity check with PAN, Aadhaar and a bank account, done online in minutes.'],
+['Can I stop a SIP?','Yes. Pause, change or stop any time. It isn\'t a loan.']];
+$('deck').innerHTML=J.map((j,i)=>`<button class="card" data-j="${i}" aria-label="Flip card: ${esc(j[0])}"><div class="inner"><div class="face front"><span>Tap to flip</span><b>${esc(j[0])}</b></div><div class="face back"><b style="font-family:Unbounded;font-size:15px">${esc(j[0])}</b><span>${esc(j[1])}</span></div></div></button>`).join('');
+const flipped=new Set();
+$('deck').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;c.classList.toggle('flip');flipped.add(c.dataset.j);if(flipped.size>=4)clear('jargon')});
+
+/* Fund explorer: facts from the Nivesho research engine, no ratings */
+fetch('funddata.json?v='+Math.floor(Date.now()/36e5),{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
+const C=D.cats,RW=D.rows;
+const COLS=[['1-year return',3,1,0.02],['3-year return',4,1,0.01],['5-year return',5,1,0.01],['SIP return (3y)',6,1,0.01],['Worst fall (3y)',7,1,0.015],['Expense ratio',8,-1,0.1]];
+const med=a=>{const v=a.filter(x=>x!=null).sort((p,q)=>p-q);if(!v.length)return null;const m=v.length>>1;return v.length%2?v[m]:(v[m-1]+v[m])/2};
+const typ=C.map((_,ci)=>{const rs=RW.filter(r=>r[2]===ci);return COLS.map(c=>med(rs.map(r=>r[c[1]])))});
+const pct=v=>v==null?'<span class="na">n/a</span>':(v*100).toFixed(1)+'%';
+const ter=v=>v==null?'<span class="na">n/a</span>':v.toFixed(2)+'%';
+const fmt=(k,v)=>k===8?ter(v):pct(v);
+let groups={};C.forEach((c,i)=>{(groups[c[1]]=groups[c[1]]||[]).push(i)});
+$('fxCat').innerHTML='<option value="-1">All fund types</option>'+Object.entries(groups).map(([g,ids])=>`<optgroup label="${esc(g)}">${ids.map(i=>`<option value="${i}">${esc(C[i][0])}</option>`).join('')}</optgroup>`).join('');
+const fc=C.findIndex(c=>c[0]==='Flexi Cap');$('fxCat').value=String(fc>=0?fc:0);
+$('fxNote').textContent=`Returns are yearly (CAGR) up to ${D.asof}, from AMFI's daily NAVs for direct growth plans. SIP return is the yearly return on a monthly SIP over the last 3 years. Worst fall is the biggest drop from a peak in the last 3 years. Expense ratios are from AMFI's latest monthly disclosure. "Typical" is the middle fund of its type. Past performance doesn't predict future returns, and this is information, not a recommendation to buy any fund.`;
+let shown=30;
+function mark(r,k,ci){const c=COLS.find(x=>x[1]===k),t=typ[ci][COLS.indexOf(c)],v=r[k];if(v==null||t==null)return'';const d=(v-t)*c[2];return d>=c[3]?'up':d<=-c[3]?'dn':''}
+function render(){const q=$('fxQ').value.trim().toLowerCase(),cat=+$('fxCat').value,sk=+$('fxSort').value;
+let list=RW.filter(r=>q?(r[0]+' '+r[1]+' '+C[r[2]][0]).toLowerCase().includes(q):(cat<0||r[2]===cat));
+const dir=sk===8?1:-1;
+list.sort((a,b)=>{if(!sk)return a[0].localeCompare(b[0]);const x=a[sk],y=b[sk];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x-y)*dir||a[0].localeCompare(b[0])});
+const oneCat=!q&&cat>=0;
+$('fxHint').textContent=!q&&cat<0&&sk?'Tip: comparing different fund types side by side is misleading. Pick one type to compare like with like.':(q&&!list.length?'No fund matches that search.':'');
+let h='';
+if(oneCat){h+=`<tr class="typ"><td>Typical ${esc(C[cat][0])} fund<small>The middle fund of this type, for comparison</small></td>${COLS.map((c,i)=>`<td data-l="${c[0]}">${fmt(c[1],typ[cat][i])}</td>`).join('')}</tr>`}
+h+=list.slice(0,shown).map(r=>`<tr><td>${esc(r[0])}<small>${esc(C[r[2]][0])}${r[9]<5?' · '+r[9]+' years of data':''}</small></td>${COLS.map(c=>`${(m=>`<td data-l="${c[0]}" class="${m}">${m?`<span class="ar" aria-label="${m==='up'?'better than typical':'worse than typical'}">${m==='up'?'▲':'▼'}</span> `:''}${fmt(c[1],r[c[1]])}</td>`)(mark(r,c[1],r[2]))}`).join('')}</tr>`).join('');
+$('fxB').innerHTML=h;
+$('fxMore').hidden=list.length<=shown;
+$('fxCount').textContent=list.length?`Showing ${Math.min(shown,list.length)} of ${list.length} funds`:'';}
+$('fxQ').addEventListener('input',()=>{shown=30;render()});
+$('fxCat').addEventListener('change',()=>{shown=30;$('fxQ').value='';render()});
+$('fxSort').addEventListener('change',()=>{shown=30;render()});
+$('fxMore').addEventListener('click',()=>{shown+=30;render()});
+$('fxLede').textContent=`All ${RW.length} direct-plan funds we track, with numbers our research engine works out from official AMFI data. No ratings, no tips: see how each fund has done next to the typical fund of the same type.`;
+render();
+}).catch(()=>{$('fxHint').textContent='The fund data could not load. Please refresh the page.'});
+
+/* Index ticker: total-return figures from NSE Indices data, as of 25 Nov 2026 */
+{
+const TK=[['Nifty 50',0.8,9.3],['Nifty Next 50',7.8,11.8],['Nifty 100',-0.4,9.2],['Nifty 500',2.4,10.8],['Nifty LargeMidcap 250',2.5,12.4],['Nifty Midcap 150',2.4,15.0],['Nifty Midcap 100',2.8,15.5],['Nifty Smallcap 250',6.6,13.6]];
+const FACTS=[['SIP money in Oct 2026','₹32,160 cr'],['SIP accounts paying in','~10 crore'],['Domestic institutions put in, FY26','+₹8.5 lakh cr']];
+const sg=v=>`<span class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(1)}%</span>`;
+let set=TK.map(t=>`<div class="ti"><b>${esc(t[0])}</b><small>1Y</small>${sg(t[1])}<small>5Y</small><span>${t[2].toFixed(1)}% a yr</span></div>`).join('');
+set+=FACTS.map(f=>`<div class="ti fact"><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join('');
+set+='<div class="ti"><small>Index returns include dividends, to 25 Nov 2026 · Source: NSE Indices, AMFI</small></div>';
+$('tickTrack').innerHTML=`<div style="display:flex">${set}</div><div style="display:flex" aria-hidden="true">${set}</div>`;
+}
+/* Scroll reveal */
+if(!reduce&&'IntersectionObserver' in window){const els=document.querySelectorAll('section.band > .wrap > *');const ior=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ior.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});els.forEach(el=>{const i=[...el.parentNode.children].indexOf(el);el.style.transitionDelay=Math.min(i,4)*90+'ms';el.classList.add('rv');ior.observe(el)});setTimeout(()=>els.forEach(el=>el.classList.add('in')),8000)}
+
+/* Click ripple */
+if(!reduce)document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chip,.play,.go,.sbtn,.tabs button,.answers button,.linkbtn');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),650)});
+
+update();
+}
+</script>
+</body>
+</html>
