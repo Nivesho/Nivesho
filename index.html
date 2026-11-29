@@ -539,6 +539,121 @@ footer{background:#111;color:#ccc;border-top:3px solid #111;border-image:none}
 .scam-res b.ok{color:#0a8a4a}.scam-res b.no{color:#c62828}
 @media(max-width:900px){.lt-grid,.sf-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.lt-card .row{grid-template-columns:minmax(0,1fr)}}
+/* ===== MINIMAL PROFESSIONAL THEME (30 Nov 2026): overrides the sticker look above ===== */
+:root{--bg:#fff;--ink:#0f172a;--soft:#475569;--line:#e2e8f0;--card:#fff;--tint:#f8fafc;--acc:#047857;--acct:#ecfdf5;--grow:#047857;--growt:#ecfdf5;--mute:#cbd5e1;--hair:#eef2f6;--panel:#fff;--dark:#fff;--dk2:#fff;--dkline:#e2e8f0;--dktext:#0f172a;--dksoft:#475569;--saffink:#047857;--sh:0 1px 2px rgba(15,23,42,.04),0 6px 20px -8px rgba(15,23,42,.08);--bd:1px solid #e2e8f0}
+body{font-family:Inter,system-ui,sans-serif!important;color:var(--ink);background:#fff}
+h1,h2,h3,.big,.sbig,.qtext,.pq-title,.sh,.front b,.wstat b,.stats b,.score b,.figs b,.loop div b,.vcard .v,.apphead b,.logo,.hc-r b,.hc-score b,.bproj b,.bfund h4,.bfund .amt2,.hc-ring{font-family:"Instrument Sans",Inter,sans-serif!important;font-stretch:100%!important;font-weight:600!important;letter-spacing:-.022em}
+h1{font-size:clamp(36px,4.6vw,58px)!important;line-height:1.06!important}
+h2{font-size:clamp(26px,3vw,38px)!important;line-height:1.15!important}
+h3{font-weight:600!important}
+h1 em,h2 em,.intro h1 em{background:none!important;color:var(--acc)!important;padding:0!important}
+p,.lede{color:var(--soft)}
+.lede{font-size:clamp(16px,1.3vw,18px)}
+/* bands */
+section.band,.band+.band{border-top:1px solid var(--line)!important}
+.intro{background:linear-gradient(180deg,#f8fafc 0%,#fff 100%)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important}
+.intro .lede{color:var(--soft)!important;font-weight:400!important}
+#wait,#explorer,#bot,#safe,#jargon{background:var(--tint)!important}
+#quiz,#health,#later,#funds,#calc,#crash,#world{background:#fff!important}
+.soon{background:var(--tint)!important;color:var(--ink)!important}.soon p{color:var(--soft)!important}
+.story{background:#0f172a!important;color:#e2e8f0!important;border-color:#0f172a!important}
+.story h2 em{color:#6ee7b7!important}
+.stats div{background:#1e293b!important;border:1px solid #334155!important;box-shadow:none!important;border-radius:12px!important}
+footer{background:#0f172a!important;color:#94a3b8!important}
+/* nav + ticker */
+nav{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(10px)!important;border-bottom:1px solid var(--line)!important}
+.logo{font-size:21px!important}
+.logo::before{background:var(--acc)!important;border:0!important;box-shadow:none!important;border-radius:6px!important;width:20px;height:20px}
+.links a{color:var(--soft)!important;font-weight:500!important}.links a:hover{color:var(--ink)!important}
+.links a::after{background:var(--acc)!important;height:2px!important}
+.xp{border:1px solid var(--line)!important;box-shadow:none!important;border-radius:999px!important;color:var(--soft)!important}
+.xpbar{border:0!important;background:#e2e8f0!important}.xpbar i{background:var(--acc)!important}
+.tick{background:#0f172a!important;border-bottom:0!important}
+.tick::before{background:linear-gradient(90deg,#0f172a,transparent)!important}.tick::after{background:linear-gradient(270deg,#0f172a,transparent)!important}
+.ti{border-right:1px solid #1e293b!important}.ti .up{color:#34d399!important}.ti .dn{color:#f87171!important}.ti.fact b{color:#fbbf24!important}
+/* labels, buttons, chips */
+.motto{background:var(--acct)!important;color:var(--acc)!important;transform:none!important;border:0!important;border-radius:999px!important;font-weight:600!important;font-size:13px!important}
+.lvl{background:none!important;color:var(--soft)!important;transform:none!important;border-radius:0!important;padding:0!important;font:600 12px Inter,sans-serif!important;letter-spacing:.08em;text-transform:uppercase}
+.lvl::before{width:8px!important;height:8px!important;border:0!important;background:#cbd5e1!important;box-shadow:none!important}
+.lvl.done::before{background:var(--acc)!important}
+.story .lvl{color:#94a3b8!important}
+.btn{border:1px solid transparent!important;border-radius:10px!important;box-shadow:none!important;font-weight:600!important}
+.btn.pri{background:var(--ink)!important;color:#fff!important}
+.btn.ghost{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.play{background:var(--ink)!important;color:#fff!important;border:0!important;border-radius:10px!important;box-shadow:none!important;font-weight:600!important}
+.chip,.go,.opt span,.sbtn{border:1px solid var(--line)!important;border-radius:999px!important;background:#fff!important;color:var(--ink)!important;font-weight:500!important;box-shadow:none!important}
+.chip[aria-pressed=true],.opt input:checked+span{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.tabs{border:1px solid var(--line)!important;background:var(--tint)!important;border-radius:12px!important}
+.tabs button[aria-selected=true]{background:#fff!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(15,23,42,.1)!important}
+input[type=range]{accent-color:var(--acc)!important}
+input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt-card label.f input{border:1px solid #cbd5e1!important;border-radius:10px!important}
+/* cards */
+.sticker,.slider,.fx-wrap,.wstat,.score,.loop div,.front,.bfund,.hc-r,.track,.scam-msg,.honest,.fund{border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:var(--sh)!important;transform:none!important}
+.answers button,.hc-steps li,.steps li{border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:none!important;background:#fff!important;color:var(--ink)!important}
+.answers button.sel{background:var(--ink)!important;color:#fff!important}
+.phonewrap{transform:none!important}
+.phone{box-shadow:0 30px 60px -30px rgba(15,23,42,.4)!important;border:0!important}
+.vcard{background:#0f172a!important}
+.pill{background:var(--acct)!important;color:var(--acc)!important;border:0!important}
+.streak{background:var(--acct)!important;color:var(--acc)!important}
+.preview{color:var(--soft)!important;font-weight:500!important}
+.pq-fan canvas,#pq-card{border:0!important;box-shadow:0 18px 40px rgba(15,23,42,.18)!important}
+.slide .note{background:var(--acct)!important;color:var(--acc)!important;border:0!important;border-radius:999px!important;font-weight:600!important}
+.ib span,.ib b{color:var(--ink)!important}
+.ibt,.split,.stack,.ovl-t,.crow .t,.dots i,.risk i,.sdots button{border:0!important}
+.ibt{background:#e2e8f0!important;height:10px!important}.ibt i{background:#cbd5e1!important}.ib.me .ibt i{background:var(--acc)!important}
+.sdots button{background:#cbd5e1!important}.sdots button[aria-current=true]{background:var(--ink)!important}
+.more{color:var(--acc)!important;text-decoration:none!important}
+.callout{border:1px solid var(--line)!important;background:var(--tint)!important;border-radius:12px!important}
+.habit{background:none!important;color:var(--acc)!important}
+.note a,.callout a{color:var(--acc)!important}
+.figs div{border-left:2px solid var(--line)!important}
+.fill{background:#cbd5e1!important}.lane.first .fill{background:var(--acc)!important}
+.amt{border:0!important;background:rgba(255,255,255,.92)!important}
+.lost{color:#b45309!important}
+.wstat b{color:var(--ink)!important}
+.score.win{background:var(--acct)!important;color:var(--ink)!important;border-color:#a7f3d0!important}.score.win span{color:var(--soft)!important}
+.dots i{background:#e2e8f0!important;height:4px!important}.dots i.on{background:var(--acc)!important}
+.risk i{background:#e2e8f0!important;height:6px!important}.risk i.on{background:var(--acc)!important}
+.tags span{background:var(--tint)!important;color:var(--soft)!important;border:1px solid var(--line)!important;border-radius:999px!important}
+.fx th{background:var(--tint)!important;color:var(--soft)!important;border-bottom:1px solid var(--line)!important}
+.fx td{border-bottom:1px solid var(--hair)!important}
+.fx .up,.fx-key .up{color:#047857!important}.fx .dn,.fx-key .dn{color:#b45309!important}
+.crow .t{background:#cbd5e1!important}.crow.me .t{background:var(--acc)!important}
+.stack div{border-right:2px solid #fff!important}
+.loop div::before{background:var(--acct)!important;color:var(--acc)!important;border-radius:50%!important}
+.loop div:last-child{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}.loop div:last-child span{color:#d1fae5!important}.loop div:last-child::before{background:rgba(255,255,255,.18)!important;color:#fff!important}
+.splurge{border-top:1px solid var(--line)!important}.sbig{color:var(--ink)!important}
+.front span{background:var(--acct)!important;border:0!important;color:var(--acc)!important;border-radius:999px!important}
+.back{background:#0f172a!important;border:0!important;border-top:3px solid var(--acc)!important}
+.toast{background:#0f172a!important;border:0!important;border-radius:10px!important}.toast::before{background:#34d399!important}
+.steps li{font-weight:500!important}
+/* health check, bot, plan for later, stay safe */
+.hc-ring{border:0!important;background:conic-gradient(var(--acc) var(--p),#e2e8f0 0)!important}.hc-ring span{border:0!important}
+.hc-r::after{border:0!important;border-radius:999px!important;background:var(--tint)!important}
+.hc-r[data-c=good]::after{background:#ecfdf5!important;color:#047857}.hc-r[data-c=warn]::after{background:#fffbeb!important;color:#b45309}.hc-r[data-c=bad]::after{background:#fef2f2!important;color:#b91c1c}
+.hc-steps li::before{border:0!important;background:#fef2f2!important;color:#b91c1c!important;border-radius:50%!important}
+.hc-steps li.ok::before{background:#ecfdf5!important;color:var(--acc)!important}
+.badge{transform:none!important;background:var(--acct)!important;border:0!important;color:var(--acc)!important;border-radius:999px!important}
+.split div{border-right:2px solid #fff!important}
+.checks li::before{background:var(--acct)!important;color:var(--acc)!important;border:0!important;border-radius:50%!important}
+.bfund .facts span{background:var(--tint)!important;border:1px solid var(--line)!important;border-radius:999px!important}
+.bfund .facts span.lock{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.bfund .sw{border:0!important;border-radius:50%!important}
+.ovl-t{background:#e2e8f0!important}.ovl-t i{background:var(--acc)!important}.ovl-t b{background:#b45309!important}
+.bproj div,.lt-out{border-color:var(--line)!important}.lt-out{border-top:1px solid var(--line)!important}
+.scam-msg{border-radius:14px 14px 14px 4px!important}
+/* calm hover and press */
+@media(hover:hover){
+.btn:hover,.play:hover,.chip:hover,.go:hover,.sbtn:hover,.opt span:hover,.fund:not(.dim):hover,.wstat:hover,.score:hover,.loop div:hover,.stats div:hover{transform:translateY(-1px)!important;box-shadow:0 8px 22px -10px rgba(15,23,42,.28)!important}
+.btn.ghost:hover{background:var(--tint)!important;color:var(--ink)!important}
+.answers button:hover{transform:none!important;box-shadow:none!important;background:var(--tint)!important;border-color:#cbd5e1!important}
+.card:hover{transform:translateY(-2px)!important}
+.chip:hover,.go:hover{border-color:#cbd5e1!important}
+}
+.btn:active,.play:active,.chip:active,.go:active,.sbtn:active,.answers button:active{transform:scale(.98)!important;box-shadow:none!important}
+.rip{opacity:.12!important}
+@media(max-width:600px){.sticker{box-shadow:var(--sh)!important}h1{font-size:clamp(32px,9vw,44px)!important}}
 </style>
 </head>
 <body>
@@ -859,7 +974,7 @@ footer{background:#111;color:#ccc;border-top:3px solid #111;border-image:none}
 <div class="scam">
 <h3 style="font-size:22px;margin-bottom:12px">Scam or safe? <span class="note" id="scN"></span></h3>
 <div class="scam-msg" id="scMsg"></div>
-<div class="scam-btns"><button class="play" type="button" id="scBad">🚩 Scam</button><button class="chip" type="button" id="scOk">✓ Looks safe</button></div>
+<div class="scam-btns"><button class="play" type="button" id="scBad">Scam</button><button class="chip" type="button" id="scOk">Looks safe</button></div>
 <div class="scam-res" id="scRes" aria-live="polite"></div>
 <button class="go" type="button" id="scNext" hidden>Next message →</button>
 </div>
