@@ -514,12 +514,37 @@ footer{background:#111;color:#ccc;border-top:3px solid #111;border-image:none}
 .hc-steps li b{display:block}
 @media(max-width:900px){.hc-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.hc-in .row{grid-template-columns:minmax(0,1fr)}}
+/* ===== Retirement + life cover calculators ===== */
+#later{background:#fff6c2}
+.lt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start;margin-top:26px}
+.lt-card h3{font-size:clamp(20px,2.2vw,26px);margin-bottom:6px}
+.lt-card .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lt-card label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;margin:10px 0}
+.lt-card label.f input{margin-top:0;min-height:44px;border:2px solid #111;border-radius:10px;font:16px "Instrument Sans",Inter,sans-serif;padding:8px 12px}
+.lt-out{margin-top:14px;border-top:3px solid #111;padding-top:14px}
+.lt-out .big{font-size:clamp(30px,4vw,46px)}
+.lt-out p{font-size:14.5px;margin:8px 0 0}
+/* ===== Stay safe ===== */
+#safe{background:#ffd9d2}
+.sf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.sf-grid ul,.sf-grid ol{margin:8px 0 0;padding-left:20px}
+.sf-grid li{margin:6px 0;font-size:15px}
+.sf-grid h3{font-size:20px}
+.ladder li{font-weight:600}.ladder li span{display:block;font-weight:400;font-size:14px;color:#333}
+.scam{margin-top:28px}
+.scam-msg{background:#fff;border:2.5px solid #111;border-radius:14px 14px 14px 4px;padding:16px 18px;font-size:17px;box-shadow:4px 4px 0 #111;max-width:640px}
+.scam-msg small{display:block;font-size:12.5px;color:#555;margin-bottom:6px;font-weight:600}
+.scam-btns{display:flex;gap:10px;margin:14px 0}
+.scam-res{min-height:3em;font-size:15.5px;max-width:640px}
+.scam-res b.ok{color:#0a8a4a}.scam-res b.no{color:#c62828}
+@media(max-width:900px){.lt-grid,.sf-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.lt-card .row{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#top">Nivesho</a>
-<div class="links"><a href="#calc">Calculator</a><a href="#wait">Cost of waiting</a><a href="#quiz">Money personality</a><a href="#explorer">Fund explorer</a><a href="#health">Health check</a><a href="#bot">The bot</a><a href="#story">SIP story</a><a href="#jargon">Jargon</a></div>
+<div class="links"><a href="#calc">Calculator</a><a href="#quiz">Money personality</a><a href="#explorer">Fund explorer</a><a href="#health">Health check</a><a href="#bot">The bot</a><a href="#later">Retirement</a><a href="#safe">Stay safe</a></div>
 <div class="xp" title="Clear levels to fill the bar"><span id="xpText">Level 0/7</span><div class="xpbar"><i id="xpFill"></i></div></div>
 </div></nav>
 <div class="tick" aria-label="Index returns including dividends, to 25 November 2026"><div class="tick-track" id="tickTrack"></div></div>
@@ -764,6 +789,80 @@ footer{background:#111;color:#ccc;border-top:3px solid #111;border-image:none}
 </div>
 </div>
 <p class="note" style="margin-top:18px;max-width:none">A sample for learning, not a recommendation. It shows fund types and a typical split, not specific schemes; growth figures use the assumed returns shown and aren't promises. Personal picks with real fund names come after SEBI registration in 2027.</p>
+</div></section>
+
+<section class="band" id="later"><div class="wrap">
+<span class="lvl">New · Plan for later</span>
+<h2>How much for retirement? <em>And how much cover?</em></h2>
+<p class="lede">The two numbers most people guess. These use the methods from the NISM Investment Adviser workbook: retirement from your real living costs, life cover from your Human Life Value.</p>
+<div class="lt-grid">
+<form class="sticker lt-card" onsubmit="return false">
+<h3>Retirement number</h3>
+<p class="note" style="margin:0">Your living costs today, rising with prices, paid every month from retirement to age 85.</p>
+<div class="row"><label class="f">Your age<input type="number" id="rtAge" min="18" max="60" value="25" inputmode="numeric"></label>
+<label class="f">Retire at<input type="number" id="rtRet" min="35" max="75" value="60" inputmode="numeric"></label></div>
+<div class="row"><label class="f">Living costs a month, today<input type="number" id="rtExp" min="0" step="1000" value="30000" inputmode="numeric"></label>
+<label class="f">Already saved for it<input type="number" id="rtHave" min="0" step="10000" value="0" inputmode="numeric"></label></div>
+<div class="field"><label for="rtRtn">Assumed return until retirement <output id="rtRtnO"></output></label><input type="range" id="rtRtn" min="6" max="13" step="0.5" value="11"></div>
+<div class="field" style="margin-bottom:0"><label for="rtInf">Yearly price rise (inflation) <output id="rtInfO"></output></label><input type="range" id="rtInf" min="4" max="8" step="0.5" value="6"></div>
+<div class="lt-out" aria-live="polite">
+<span class="note" style="font-weight:700" id="rtLab"></span>
+<div class="big" id="rtBig">₹0</div>
+<div class="figs" id="rtFigs"></div>
+<p class="note" id="rtNote"></p>
+</div>
+</form>
+<form class="sticker lt-card" onsubmit="return false">
+<h3>Life cover you need</h3>
+<p class="note" style="margin:0">Only if someone depends on your income. Human Life Value: the income your family would lose until 60, after your own expenses, plus loans to clear.</p>
+<div class="row"><label class="f">Your age<input type="number" id="lcAge" min="18" max="59" value="25" inputmode="numeric"></label>
+<label class="f">Take-home a month<input type="number" id="lcInc" min="0" step="1000" value="50000" inputmode="numeric"></label></div>
+<div class="row"><label class="f">Loans outstanding<input type="number" id="lcLoan" min="0" step="10000" value="0" inputmode="numeric"></label>
+<label class="f">Cover you already have<input type="number" id="lcHave" min="0" step="100000" value="0" inputmode="numeric"></label></div>
+<div class="field" style="margin-bottom:0"><label for="lcSelf">Share of income you spend on yourself <output id="lcSelfO"></output></label><input type="range" id="lcSelf" min="10" max="60" step="5" value="30"></div>
+<div class="lt-out" aria-live="polite">
+<span class="note" style="font-weight:700">Suggested term cover</span>
+<div class="big" id="lcBig">₹0</div>
+<div class="figs" id="lcFigs"></div>
+<p class="note">Assumes income rises 6% a year and the payout earns 8%. A plain term plan is the cheapest way to buy this. Insurance is regulated by IRDAI, outside SEBI's purview; compare plans with a licensed insurance adviser.</p>
+</div>
+</form>
+</div>
+<p class="note" style="margin-top:18px;max-width:none">Illustrations using the assumptions shown, not promises or advice. Returns can be lower; review the numbers every year.</p>
+</div></section>
+
+<section class="band" id="safe"><div class="wrap">
+<span class="lvl">New · Stay safe</span>
+<h2>Spot a money scam <em>before it costs you.</em></h2>
+<p class="lede">Fraudsters target first-time investors. These checks come from SEBI's Investor Awareness Booklet.</p>
+<div class="sf-grid">
+<div class="sticker"><h3>Red flags</h3><ul>
+<li>"Guaranteed" or "assured" returns, especially weekly or monthly ones</li>
+<li>Pressure to act today, "only for a few people"</li>
+<li>Tips on Telegram, WhatsApp or Instagram from people who aren't SEBI-registered</li>
+<li>Anyone asking for your OTP, password or UPI PIN</li>
+<li>Paying into a person's own account instead of the company's</li>
+</ul></div>
+<div class="sticker"><h3>Check before you trust</h3><ul>
+<li>Investment advisers must be SEBI-registered (number starts with <b>INA</b>). Check it on sebi.gov.in.</li>
+<li>Mutual fund distributors carry an <b>ARN</b> from AMFI.</li>
+<li>A real adviser profiles your risk before advising, and takes fees only through banking channels.</li>
+<li>Your money goes to the fund house or exchange, never to the adviser.</li>
+</ul></div>
+<div class="sticker"><h3>If something goes wrong</h3><ol class="ladder">
+<li>Write to the company<span>Its grievance officer. Keep the acknowledgement.</span></li>
+<li>SEBI SCORES<span>scores.sebi.gov.in, if it isn't solved.</span></li>
+<li>Smart ODR<span>Online conciliation and arbitration.</span></li>
+<li>Lost money to fraud?<span>Within hours: call your bank and 1930, report on cybercrime.gov.in, file a police FIR.</span></li>
+</ol></div>
+</div>
+<div class="scam">
+<h3 style="font-size:22px;margin-bottom:12px">Scam or safe? <span class="note" id="scN"></span></h3>
+<div class="scam-msg" id="scMsg"></div>
+<div class="scam-btns"><button class="play" type="button" id="scBad">🚩 Scam</button><button class="chip" type="button" id="scOk">✓ Looks safe</button></div>
+<div class="scam-res" id="scRes" aria-live="polite"></div>
+<button class="go" type="button" id="scNext" hidden>Next message →</button>
+</div>
 </div></section>
 
 <section class="band story" id="story"><div class="wrap sec">
@@ -1209,6 +1308,55 @@ $('hcDep').addEventListener('change',e=>{dep=+e.target.value;hcRun()});
 $('hcHealth').addEventListener('change',e=>{hl=e.target.value==='0'?1:0;hcRun()});
 $('hcGo').addEventListener('click',()=>{const a=$('botAmt');if(a&&free>0){a.value=$('hcGo').dataset.amt;a.dispatchEvent(new Event('input'))}$('bot').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 hcRun();
+}
+
+/* Retirement (expense protection method) and life cover (Human Life Value), NISM X-B */
+{
+const n=id=>Math.max(0,+$(id).value||0);
+function rt(){
+ const age=Math.min(n('rtAge')||25,74),ret=Math.max(age+1,n('rtRet')||60),exp=n('rtExp'),have=n('rtHave');
+ const r=+$('rtRtn').value/100,i=+$('rtInf').value/100,post=0.07,life=85;
+ $('rtRtnO').textContent=(r*100).toFixed(1)+'%';$('rtInfO').textContent=(i*100).toFixed(1)+'%';
+ const yrs=ret-age,yIn=Math.max(5,life-ret),first=exp*12*Math.pow(1+i,yrs),real=(1+post)/(1+i)-1;
+ const corpus=first*(Math.abs(real)<1e-9?yIn:(1-Math.pow(1+real,-yIn))/real*(1+real));
+ const need=Math.max(0,corpus-have*Math.pow(1+r,yrs));
+ const rm=Math.pow(1+r,1/12)-1,N=yrs*12;
+ const flat=need&&N?need*rm/((Math.pow(1+rm,N)-1)*(1+rm)):0;
+ let unit=0;for(let m=0;m<N;m++)unit+=Math.pow(1.1,Math.floor(m/12))*Math.pow(1+rm,N-m);
+ const step=unit?need/unit:0;
+ $('rtLab').textContent=`You'll need at ${ret}`;$('rtBig').textContent=inr(corpus);
+ $('rtFigs').innerHTML=`<div><b>${inr(flat)}/mo</b><span>SIP needed from now</span></div><div><b>${inr(step)}/mo</b><span>or start here and raise it 10% a year</span></div><div><b>${inr(corpus/Math.pow(1+i,yrs))}</b><span>the same corpus in today's money</span></div>`;
+ $('rtNote').textContent=`₹${exp.toLocaleString('en-IN')} a month today becomes ${inr(first/12)} a month at ${ret}, and keeps rising every year until ${life}. The corpus is assumed to earn 7% a year during retirement.`;
+}
+['rtAge','rtRet','rtExp','rtHave','rtRtn','rtInf'].forEach(id=>$(id).addEventListener('input',rt));rt();
+function lc(){
+ const age=Math.min(n('lcAge')||25,59),inc=n('lcInc'),loan=n('lcLoan'),have=n('lcHave'),self=+$('lcSelf').value/100;
+ $('lcSelfO').textContent=Math.round(self*100)+'%';
+ const yrs=Math.max(1,60-age),yearly=inc*12*(1-self);let hlv=0;
+ for(let t=0;t<yrs;t++)hlv+=yearly*Math.pow(1.06,t)/Math.pow(1.08,t);
+ const need=hlv+loan,gap=Math.max(0,need-have);
+ $('lcBig').textContent=inr(Math.ceil(need/500000)*500000);
+ $('lcFigs').innerHTML=`<div><b>${inr(hlv)}</b><span>Human Life Value (income lost until 60)</span></div><div><b>${inr(loan)}</b><span>loans to clear</span></div><div><b style="color:${gap?'#c62828':'#0a8a4a'}">${gap?inr(gap):'Covered'}</b><span>${gap?'more cover needed':'your cover is enough'}</span></div>`;
+}
+['lcAge','lcInc','lcLoan','lcHave','lcSelf'].forEach(id=>$(id).addEventListener('input',lc));lc();
+}
+
+/* Scam or safe? */
+{
+const S=[
+ ['WhatsApp from an unknown number','Join our VIP Telegram group. Our expert gives stock tips with GUARANTEED 5% returns every week! Only 20 seats left.',1,'Guaranteed returns, urgency and tips from someone not SEBI-registered: three red flags at once.'],
+ ['Email from your fund house\'s official address','Your SIP of ₹2,000 in Flexi Cap Fund (Direct) was processed on 5 Dec at a NAV of ₹45.21. No action needed.',0,'A routine SIP confirmation with no request for money or details. Still, check it matches your statement.'],
+ ['SMS','Dear customer, your KYC will be BLOCKED today. Share the OTP we just sent you to keep your account active.',1,'No bank, fund house or SEBI will ever ask for an OTP. Sharing it hands over your account.'],
+ ['Message from an adviser','After your risk profile, here is my invoice. My SEBI registration number is INA000012345; please pay the fee by bank transfer to our company account.',0,'Registered number, risk profile first, fee to a company account by bank: all correct. Still verify the INA number on sebi.gov.in before paying.'],
+ ['Instagram DM','Send the money to my personal UPI and I\'ll invest it in a special fund that only I can access. Doubles in a year.',1,'Never send investment money to a person. Real investments go to the fund house or exchange in your own name.'],
+ ['Call from "IPO desk"','Pay ₹5,000 extra processing fee and your IPO allotment is guaranteed.',1,'IPO allotment is by lottery when oversubscribed; nobody can guarantee it for a fee.']
+];
+let k=0,score=0;
+function show(){const s=S[k];$('scN').textContent=`${k+1} of ${S.length}`;$('scMsg').innerHTML=`<small>${esc(s[0])}</small>${esc(s[1])}`;$('scRes').innerHTML='';$('scNext').hidden=true;$('scBad').disabled=$('scOk').disabled=false}
+function ans(saysScam){const s=S[k],right=(saysScam?1:0)===s[2];score+=right;$('scRes').innerHTML=`<b class="${right?'ok':'no'}">${right?'Right.':'Not quite.'}</b> ${s[2]?'This is a scam. ':'This looks safe. '}${esc(s[3])}`;$('scBad').disabled=$('scOk').disabled=true;
+ if(k<S.length-1){$('scNext').hidden=false}else{$('scRes').innerHTML+=`<br><b>You spotted ${score} of ${S.length}.</b> ${score===S.length?'Scammers will struggle with you.':'Read the red flags above once more.'}`}}
+$('scBad').addEventListener('click',()=>ans(true));$('scOk').addEventListener('click',()=>ans(false));
+$('scNext').addEventListener('click',()=>{k++;show()});show();
 }
 
 /* Funds */
