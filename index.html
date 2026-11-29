@@ -487,12 +487,39 @@ footer{background:#111;color:#ccc;border-top:3px solid #111;border-image:none}
 .bproj span{font-size:13px;color:#333}
 @media(max-width:900px){.bot-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.bfund{grid-template-columns:auto minmax(0,1fr)}.bfund .amt2{grid-column:2;text-align:left}}
+/* ===== Money health check ===== */
+#health{background:#c6f6dc}
+.hc-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:26px}
+.hc-in .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hc-in label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;margin-bottom:14px}
+.hc-in label.f small{font-weight:500;color:#444;font-size:12.5px}
+.hc-in input[type=number]{margin-top:0;min-height:44px;border:2px solid #111;border-radius:10px;font:16px "Instrument Sans",Inter,sans-serif;padding:8px 12px}
+.hc-in fieldset{border:0;margin:4px 0 14px;padding:0}.hc-in legend{font-weight:700;font-size:14px;margin-bottom:8px;padding:0}
+.hc-out{display:flex;flex-direction:column;gap:16px}
+.hc-score{display:flex;align-items:center;gap:16px}
+.hc-ring{flex:none;width:92px;height:92px;border-radius:50%;border:3px solid #111;display:grid;place-items:center;font:900 30px Archivo,sans-serif;font-stretch:115%;background:conic-gradient(#13b26b var(--p),#fff 0)}
+.hc-ring span{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#fff;border:2px solid #111}
+.hc-score b{display:block;font:900 22px Archivo,sans-serif;font-stretch:115%}
+.hc-ratios{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr));gap:10px}
+.hc-r{border:2px solid #111;border-radius:12px;padding:12px 14px;background:#fff;position:relative}
+.hc-r b{display:block;font:900 24px Archivo,sans-serif;font-stretch:115%;white-space:nowrap}
+.hc-r .lab{font-size:13px;font-weight:700}
+.hc-r p{margin:4px 0 0;font-size:13px;color:#333}
+.hc-r::after{content:attr(data-s);position:absolute;top:10px;right:10px;font:700 11px Inter,sans-serif;border:1.5px solid #111;border-radius:5px;padding:1px 6px;background:#fff}
+.hc-r[data-c=good]::after{background:#13b26b}.hc-r[data-c=warn]::after{background:#ffe14d}.hc-r[data-c=bad]::after{background:#ff8a7a}
+.hc-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:hs}
+.hc-steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;border:2px solid #111;border-radius:12px;background:#fff;padding:12px 14px;counter-increment:hs;font-size:15px}
+.hc-steps li::before{content:counter(hs);display:grid;place-items:center;width:28px;height:28px;border-radius:7px;border:2px solid #111;background:#ffb4a8;font-weight:800}
+.hc-steps li.ok::before{content:"✓";background:#13b26b}
+.hc-steps li b{display:block}
+@media(max-width:900px){.hc-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.hc-in .row{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#top">Nivesho</a>
-<div class="links"><a href="#calc">Calculator</a><a href="#wait">Cost of waiting</a><a href="#crash">Crash test</a><a href="#quiz">Money personality</a><a href="#funds">Funds</a><a href="#explorer">Fund explorer</a><a href="#bot">The bot</a><a href="#story">SIP story</a><a href="#world">India vs world</a><a href="#jargon">Jargon</a></div>
+<div class="links"><a href="#calc">Calculator</a><a href="#wait">Cost of waiting</a><a href="#quiz">Money personality</a><a href="#explorer">Fund explorer</a><a href="#health">Health check</a><a href="#bot">The bot</a><a href="#story">SIP story</a><a href="#jargon">Jargon</a></div>
 <div class="xp" title="Clear levels to fill the bar"><span id="xpText">Level 0/7</span><div class="xpbar"><i id="xpFill"></i></div></div>
 </div></nav>
 <div class="tick" aria-label="Index returns including dividends, to 25 November 2026"><div class="tick-track" id="tickTrack"></div></div>
@@ -683,6 +710,34 @@ footer{background:#111;color:#ccc;border-top:3px solid #111;border-image:none}
 <div class="fx-key"><span><i class="up">▲</i> clearly better than the typical fund of its type</span><span><i class="dn">▼</i> clearly worse</span></div>
 <p class="note" id="fxNote" style="max-width:none;margin-top:14px"></p>
 <div class="callout" style="margin-top:18px"><b>The full Nivesho Score is coming in 2027.</b> Our engine also rates every fund on consistency, protection in falls, skill, cost and the SIP experience. We'll show those scores and personal picks once we're SEBI-registered.</div>
+</div></section>
+
+<section class="band" id="health"><div class="wrap">
+<span class="lvl">New · Money health check</span>
+<h2>Is your money <em>ready to invest?</em></h2>
+<p class="lede">The same checks a SEBI-registered adviser runs before any advice: how much you save, how long your cash would last, how heavy your EMIs are, and what to fix first. Two minutes, plain numbers.</p>
+<div class="hc-grid">
+<form class="sticker hc-in" id="hcForm" onsubmit="return false">
+<div class="row"><label class="f">Your age<input type="number" id="hcAge" min="16" max="90" value="25" inputmode="numeric"></label>
+<label class="f">Take-home pay a month<input type="number" id="hcInc" min="0" step="1000" value="50000" inputmode="numeric"></label></div>
+<div class="row"><label class="f">Living expenses a month<small>rent, food, bills, fun; not EMIs</small><input type="number" id="hcExp" min="0" step="1000" value="30000" inputmode="numeric"></label>
+<label class="f">Loan EMIs a month<small>all loans together</small><input type="number" id="hcEmi" min="0" step="500" value="0" inputmode="numeric"></label></div>
+<div class="row"><label class="f">Cash you can reach fast<small>savings account, short FDs, liquid funds</small><input type="number" id="hcCash" min="0" step="5000" value="60000" inputmode="numeric"></label>
+<label class="f">Other investments<small>funds, shares, PF, PPF, gold</small><input type="number" id="hcInv" min="0" step="5000" value="40000" inputmode="numeric"></label></div>
+<div class="row"><label class="f">Costly debt owed<small>credit cards, personal loans</small><input type="number" id="hcHi" min="0" step="1000" value="0" inputmode="numeric"></label>
+<label class="f">Other loans owed<small>home, car, education</small><input type="number" id="hcLo" min="0" step="10000" value="0" inputmode="numeric"></label></div>
+<fieldset><legend>People who depend on your income</legend><div class="opts" id="hcDep"></div></fieldset>
+<fieldset><legend>Your own health insurance?</legend><div class="opts" id="hcHealth"></div></fieldset>
+<p class="note" style="margin:0">Nothing you type leaves your browser.</p>
+</form>
+<div class="sticker hc-out" aria-live="polite">
+<div class="hc-score"><div class="hc-ring" id="hcRing" style="--p:0%"><span id="hcPts">0</span></div><div><b id="hcHead">Your money health</b><span class="note" id="hcSub"></span></div></div>
+<div class="hc-ratios" id="hcRatios"></div>
+<div><h3 style="font-size:19px;margin-bottom:10px">Your order of steps</h3><ol class="hc-steps" id="hcSteps"></ol></div>
+<div><button class="play" id="hcGo" type="button">See a sample plan for ₹0/month ↓</button></div>
+</div>
+</div>
+<p class="note" style="margin-top:18px;max-width:none">Education, not advice. Healthy levels follow the NISM Investment Adviser (Level 1) workbook: 4–6 months of cash, EMIs under 35–40% of income, savings about 3× yearly income by the early 40s. Insurance is outside SEBI's purview; compare it with a licensed insurance adviser.</p>
 </div></section>
 
 <section class="band" id="bot"><div class="wrap">
@@ -1106,6 +1161,52 @@ $('botGoal').addEventListener('change',e=>{gi=+e.target.value;$('botYrs').value=
 $('botRisk').addEventListener('change',e=>{ri=+e.target.value;botRun()});
 ['botYrs','botAmt'].forEach(id=>$(id).addEventListener('input',botRun));
 botRun();
+}
+
+/* Money health check: ratios and order of steps from the NISM IA Level 1 framework */
+{
+let dep=0,hl=1;
+$('hcDep').innerHTML=['None','1 or 2','3 or more'].map((t,i)=>`<label class="opt"><input type="radio" name="hcD" value="${i}" ${i===dep?'checked':''}><span>${t}</span></label>`).join('');
+$('hcHealth').innerHTML=['Yes','No / only through work'].map((t,i)=>`<label class="opt"><input type="radio" name="hcH" value="${i}" ${i===(hl?0:1)?'checked':''}><span>${t}</span></label>`).join('');
+const v=id=>Math.max(0,+$(id).value||0);
+let free=0;
+function hcRun(){
+ const age=v('hcAge')||25,inc=v('hcInc'),exp=v('hcExp'),emi=v('hcEmi'),cash=v('hcCash'),inv=v('hcInv'),hi=v('hcHi'),lo=v('hcLo');
+ const out=exp+emi;free=inc-out;
+ const sr=inc?free/inc:0,months=out?cash/out:99,dti=inc?emi/inc:0,nw=cash+inv-hi-lo,built=inc?(cash+inv-hi)/(inc*12):0;
+ const tgt=age<=25?0:age<=42?(age-25)/17*3:3+(age-42)*.25;
+ const efMonths=6,efNeed=efMonths*out,efGap=Math.max(0,efNeed-cash);
+ let pts=0;pts+=sr>=.2?25:sr>=.1?15:sr>0?5:0;pts+=months>=6?25:months>=3?15:months>=1?5:0;pts+=dti<=.25?20:dti<=.35?12:dti<=.45?5:0;pts+=hi?0:15;pts+=hl?15:0;
+ $('hcRing').style.setProperty('--p',pts+'%');$('hcPts').textContent=pts;
+ $('hcHead').textContent=pts>=80?'In good shape':pts>=55?'Getting there':'Fix the basics first';
+ $('hcSub').textContent=free>0?`${inr(free)} a month is left after expenses and EMIs.`:'You spend more than you earn right now. Start there.';
+ const card=(lab,val,c,s,txt)=>`<div class="hc-r" data-c="${c}" data-s="${s}"><span class="lab">${lab}</span><b>${val}</b><p>${txt}</p></div>`;
+ const g=(ok,mid)=>ok?['good','Healthy']:mid?['warn','Watch']:['bad','Fix'];
+ let r='';
+ let x=g(sr>=.2,sr>0);r+=card('Savings rate',Math.round(sr*100)+'%',x[0],x[1],'Share of take-home left each month. Aim for 20% or more.');
+ x=g(months>=6,months>=3);r+=card('Emergency cash',(months>=99?'—':months.toFixed(1))+' months',x[0],x[1],'How long your fast cash covers expenses and EMIs. 4–6 months is comfortable.');
+ x=g(dti<=.25,dti<=.35);r+=card('EMI load',Math.round(dti*100)+'%',x[0],x[1],'EMIs ÷ take-home. Above 35–40% is too heavy.');
+ x=g(built>=tgt,built>=tgt*.5);r+=card('Savings built up',built.toFixed(1)+'× yearly pay',x[0],x[1],`Aim for about ${tgt.toFixed(1)}× at ${age}, and 3× by the early 40s.`);
+ x=g(nw>0,nw===0);r+=card('Net worth',inr(nw),x[0],x[1],'What you own minus what you owe (not counting your home). Check it once a year.');
+ $('hcRatios').innerHTML=r;
+ const st=[];
+ if(free<=0)st.push(['','Spend less than you earn',`Expenses and EMIs are ${inr(-free)} more than your pay. List every expense and cut the ones you won't miss.`]);
+ st.push([efGap?'':'ok','Emergency fund',efGap?`Build ${efMonths} months of outgoings (${inr(efNeed)}) in a savings account or liquid fund. You're ${inr(efGap)} short.${free>0?` At ${inr(free)} a month that's about ${Math.ceil(efGap/free)} months.`:''}`:'Done. Refill it whenever you use it.']);
+ if(hi)st.push(['','Clear costly debt',`${inr(hi)} of credit-card or personal-loan debt usually costs 15–40% a year, more than any fund earns. Pay it off before investing, highest interest rate first.`]);
+ if(dti>.35)st.push(['','No new loans',`EMIs already take ${Math.round(dti*100)}% of your pay. Hold off on new borrowing until it's under 35%.`]);
+ st.push([hl?'ok':'','Health cover',hl?'In place. Check it still covers your whole family.':'A cover of your own matters; work cover ends with the job. One hospital stay can wipe out years of SIPs.']);
+ if(dep)st.push(['','Life cover',`People depend on your income. A plain term plan is the usual protection; a common rule of thumb is about 10× yearly pay (${inr(inc*120)}) plus any loans.`]);
+ st.push([efGap||hi?'':'ok','Start your SIPs',efGap||hi?'Once the steps above are done, put the monthly surplus into SIPs for your goals.':`You're ready. ${inr(free)} a month can go into SIPs for your goals.`]);
+ $('hcSteps').innerHTML=st.map(s=>`<li class="${s[0]}"><span><b>${esc(s[1])}</b>${esc(s[2])}</span></li>`).join('');
+ const amt=Math.min(50000,Math.max(500,Math.round(Math.max(free,0)/500)*500));
+ $('hcGo').textContent=free>0?`See a sample plan for ₹${amt.toLocaleString('en-IN')}/month ↓`:'See how the sample plan works ↓';
+ $('hcGo').dataset.amt=amt;
+}
+['hcAge','hcInc','hcExp','hcEmi','hcCash','hcInv','hcHi','hcLo'].forEach(id=>$(id).addEventListener('input',hcRun));
+$('hcDep').addEventListener('change',e=>{dep=+e.target.value;hcRun()});
+$('hcHealth').addEventListener('change',e=>{hl=e.target.value==='0'?1:0;hcRun()});
+$('hcGo').addEventListener('click',()=>{const a=$('botAmt');if(a&&free>0){a.value=$('hcGo').dataset.amt;a.dispatchEvent(new Event('input'))}$('bot').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+hcRun();
 }
 
 /* Funds */
