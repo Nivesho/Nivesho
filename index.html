@@ -758,7 +758,7 @@ footer{background:#111;color:#ccc;border-top:3px solid #111;border-image:none}
 <div class="split" id="botSplit" role="img" aria-label="How the monthly SIP is split"></div>
 <ul class="bfunds" id="botFunds"></ul>
 <div><h4 style="margin:0 0 10px;font:800 16px Archivo,sans-serif">Every fund the bot picks must pass</h4>
-<ul class="checks"><li>5+ years of history</li><li>₹500 crore+ in the fund</li><li>Direct plan, no commission</li><li>Nivesho Score of 60 or more</li><li>Under 20% overlap with the other funds</li><li>No sector or theme bets</li></ul></div>
+<ul class="checks"><li>5+ years of history</li><li>₹500 crore+ in the fund</li><li>Direct plan, no commission</li><li>Nivesho Score of 60 or more</li><li>Under 20% overlap with the other funds</li><li>No sector or theme bets</li><li>One multi asset fund as a cushion (goals 3+ years)</li></ul></div>
 <div class="ovl" id="botOvl"></div>
 <div class="bproj" id="botProj"></div>
 </div>
@@ -1118,12 +1118,13 @@ const T={
  liq:{n:'Liquid fund',cat:'Liquid',r:6.5,c:'#c6f6dc',why:'Money you may need soon. Very low risk, and you can withdraw in a day.'},
  sd:{n:'Short duration debt fund',cat:'Short Duration',r:7,c:'#fff6c2',why:'Steadier than shares. Holds the part of the money that must not swing much.'},
  ch:{n:'Conservative hybrid fund',cat:'Conservative Hybrid',r:8,c:'#ffd9c2',why:'Mostly bonds with a small slice of shares, for a little growth without big falls.'},
+ mul:{n:'Multi asset allocation fund',cat:'Multi Asset Allocation',r:9.5,c:'#ffe14d',why:'The cushion: shares, bonds and gold in one fund (at least 10% in each of 3+ asset classes). Every plan for 3+ years holds one, so a fall in any one asset hurts less.'},
  baf:{n:'Balanced advantage fund',cat:'Balanced Advantage',r:10,c:'#ffc2e0',why:'Moves between shares and bonds as markets get cheap or expensive, so falls hurt less.'},
  n50:{n:'Nifty 50 index fund',cat:'Index funds · Nifty 50',r:12,c:'#ff7a1a',why:'The core: India\'s 50 biggest companies, at very low cost, with no manager risk.'},
  flx:{n:'Flexi cap fund',cat:'Flexi Cap',r:12,c:'#8fd8ff',why:'A manager picks across company sizes. The bot picks one that shares few companies with the index fund.'},
  mid:{n:'Mid cap fund',cat:'Mid Cap',r:13,c:'#b9a6ff',why:'Faster-growing companies. Capped at 20% of the plan because they can fall 40% in bad years.'}
 };
-const OV={'n50|flx':17,'n50|mid':3,'flx|mid':11,'n50|baf':14,'baf|flx':12,'baf|mid':4};
+const OV={'n50|flx':17,'n50|mid':3,'flx|mid':11,'n50|baf':14,'baf|flx':12,'baf|mid':4,'n50|mul':12,'flx|mul':10,'mid|mul':3,'baf|mul':9};
 const GOALS=[['Emergency fund',1],['Trip or bike',2],['Car',5],['House down payment',10],['Freedom by 40',15],['Retirement',25]];
 const RISK=[['Sell to stop the pain',0],['Wait it out',1],['Invest more, it\'s a sale',2]];
 let gi=3,ri=1;
@@ -1144,7 +1145,8 @@ function botRun(){
  $('botYrsO').textContent=h===1?'within 1 year':'in '+h+' years';$('botAmtO').textContent='₹'+amt.toLocaleString('en-IN')+'/mo';
  let m=mix(h,ri);
  if(amt<1000&&m.length>1)m=[m[0]];else if(amt<2000&&m.length>2)m=m.slice(0,2);
- const tot=m.reduce((a,x)=>a+x[1],0);m=m.map(x=>[x[0],Math.round(x[1]/tot*100)]);
+ let tot=m.reduce((a,x)=>a+x[1],0);m=m.map(x=>[x[0],Math.round(x[1]/tot*100)]);
+ if(h>3){const cw=[25,20,15][ri];m=m.map(x=>[x[0],Math.round(x[1]*(100-cw)/100)]);m[0][1]+=100-cw-m.reduce((a,x)=>a+x[1],0);m.push(['mul',cw])}
  const goal=GOALS[gi][0];
  $('botTitle').textContent='Sample plan: '+goal;
  $('botSum').textContent=`${m.length} fund${m.length>1?'s':''} for ₹${amt.toLocaleString('en-IN')} a month, money needed ${h===1?'within a year':'in '+h+' years'}, ${['careful','steady','bold'][ri]} with ups and downs.`;
