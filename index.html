@@ -254,7 +254,7 @@ footer p{max-width:90ch}
 .tick{position:relative;background:#0b1437;color:#eef1fb;overflow:hidden;border-bottom:1px solid #1f2a55;font:600 14px Inter,sans-serif}
 .tick::before,.tick::after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:1;pointer-events:none}
 .tick::before{left:0;background:linear-gradient(90deg,#0b1437,transparent)}.tick::after{right:0;background:linear-gradient(270deg,#0b1437,transparent)}
-.tick-track{display:flex;width:max-content;animation:tick 55s linear infinite}
+.tick-track{display:flex;width:max-content;animation:tick 40s linear infinite}
 .tick:hover .tick-track{animation-play-state:paused}
 .ti{display:flex;align-items:center;gap:9px;padding:11px 24px;white-space:nowrap;border-right:1px solid #1f2a55}
 .ti b{color:#fff;font-weight:700}.ti small{color:#a3add0;font-weight:500;font-size:13px}
@@ -662,7 +662,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 <div class="links"><a href="#calc">Calculator</a><a href="#quiz">Money personality</a><a href="#explorer">Fund explorer</a><a href="#health">Health check</a><a href="#bot">The bot</a><a href="#later">Retirement</a><a href="#safe">Stay safe</a></div>
 <div class="xp" title="Clear levels to fill the bar"><span id="xpText">Level 0/7</span><div class="xpbar"><i id="xpFill"></i></div></div>
 </div></nav>
-<div class="tick" aria-label="Index returns including dividends, to 25 November 2026"><div class="tick-track" id="tickTrack"></div></div>
+<div class="tick" aria-label="Sensex and Nifty 50 closing points, 27 November 2026"><div class="tick-track" id="tickTrack"></div></div>
 
 <header class="band intro" id="top"><div class="wrap">
 <div class="hgrid">
@@ -1585,14 +1585,15 @@ $('fxLede').textContent=`All ${RW.length} direct-plan funds we track, with numbe
 render();
 }).catch(()=>{$('fxHint').textContent='The fund data could not load. Please refresh the page.'});
 
-/* Index ticker: total-return figures from NSE Indices data, as of 25 Nov 2026 */
+/* Index ticker: closing points, Friday 27 Nov 2026 (BSE, NSE via IANS/Business Standard) */
 {
-const TK=[['Nifty 50',0.8,9.3],['Nifty Next 50',7.8,11.8],['Nifty 100',-0.4,9.2],['Nifty 500',2.4,10.8],['Nifty LargeMidcap 250',2.5,12.4],['Nifty Midcap 150',2.4,15.0],['Nifty Midcap 100',2.8,15.5],['Nifty Smallcap 250',6.6,13.6]];
+const TK=[['Sensex',83339.26,-989.33,-1.17],['Nifty 50',25607.20,-277.30,-1.07]];
 const FACTS=[['SIP money in Oct 2026','₹32,160 cr'],['SIP accounts paying in','~10 crore'],['Domestic institutions put in, FY26','+₹8.5 lakh cr']];
-const sg=v=>`<span class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(1)}%</span>`;
-let set=TK.map(t=>`<div class="ti"><b>${esc(t[0])}</b><small>1Y</small>${sg(t[1])}<small>5Y</small><span>${t[2].toFixed(1)}% a yr</span></div>`).join('');
-set+=FACTS.map(f=>`<div class="ti fact"><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join('');
-set+='<div class="ti"><small>Index returns include dividends, to 25 Nov 2026 · Source: NSE Indices, AMFI</small></div>';
+const nf=v=>v.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sg=(p,c)=>`<span class="${p>=0?'up':'dn'}">${p>=0?'▲':'▼'} ${nf(Math.abs(p))} (${Math.abs(c).toFixed(2)}%)</span>`;
+let one=TK.map(t=>`<div class="ti"><b>${esc(t[0])}</b><span>${nf(t[1])}</span>${sg(t[2],t[3])}</div>`).join('');
+let set=one+FACTS.map(f=>`<div class="ti fact"><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join('')+one;
+set+='<div class="ti"><small>Closing points, 27 Nov 2026 · Source: BSE, NSE, AMFI</small></div>';
 $('tickTrack').innerHTML=`<div style="display:flex">${set}</div><div style="display:flex" aria-hidden="true">${set}</div>`;
 }
 /* Scroll reveal */
