@@ -441,12 +441,58 @@ footer{background:#111;color:#ccc;border-top:3px solid #111;border-image:none}
 }
 .btn:active,.play:active,.chip:active,.go:active,.sbtn:active,.answers button:active{transform:translate(4px,4px);box-shadow:0 0 0 #111}
 @media(max-width:600px){.phonewrap{transform:rotate(2deg)}.sticker{box-shadow:4px 4px 0 #111}h1{font-size:clamp(36px,10vw,52px)}}
+/* ===== Meet the bot (sample plan) ===== */
+#bot{background:#d9ceff}
+.bot-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:26px}
+.bot-in fieldset{border:0;margin:0 0 18px;padding:0}
+.bot-in legend{font-weight:700;font-size:15px;margin-bottom:10px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:2px solid #111;border-radius:10px;background:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.opt input:checked+span{background:#111;color:#ffe14d}
+.opt input:focus-visible+span{outline:3px solid #ff7a1a;outline-offset:2px}
+@media(hover:hover){.opt span:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #111}}
+.bot-out{display:flex;flex-direction:column;gap:16px}
+.bot-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.bot-head h3{font-size:clamp(22px,2.4vw,28px)}
+.badge{font:700 12px Inter,sans-serif;letter-spacing:.04em;background:#ffe14d;border:2px solid #111;border-radius:6px;padding:3px 9px;transform:rotate(-2deg);white-space:nowrap}
+.bot-sum{margin:0;font-size:16px}
+.split{display:flex;height:40px;border:2.5px solid #111;border-radius:10px;overflow:hidden}
+.split div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;border-right:2px solid #111;white-space:nowrap;overflow:hidden;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.split div:last-child{border-right:0}
+.bfunds{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.bfund{border:2px solid #111;border-radius:12px;padding:14px 16px;background:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.bfund .sw{width:16px;height:16px;border:2px solid #111;border-radius:4px;margin-top:4px}
+.bfund h4{margin:0;font:800 17px/1.25 Archivo,"Plus Jakarta Sans",sans-serif;font-stretch:115%}
+.bfund .hid{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#444;margin-top:2px}
+.bfund .hid::before{content:"";width:10px;height:12px;border:2px solid #444;border-radius:2px 2px 3px 3px;box-shadow:inset 0 5px 0 -3px #fff}
+.bfund .amt2{text-align:right;font:800 18px Archivo,sans-serif;white-space:nowrap}
+.bfund .amt2 small{display:block;font:600 13px "Instrument Sans",sans-serif;color:#444}
+.bfund p{grid-column:2/-1;margin:4px 0 0;font-size:14.5px;color:#333;max-width:none}
+.bfund .facts{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bfund .facts span{font-size:12.5px;font-weight:600;background:#f3f0ff;border:1.5px solid #111;border-radius:6px;padding:2px 8px}
+.bfund .facts span.lock{background:#111;color:#fff}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.checks li{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600}
+.checks li::before{content:"✓";display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:5px;background:#13b26b;border:2px solid #111;font-size:12px;color:#111}
+.ovl{display:grid;gap:6px}
+.ovl-t{position:relative;height:16px;border:2px solid #111;border-radius:8px;background:#fff;overflow:hidden}
+.ovl-t i{position:absolute;inset:0 auto 0 0;background:#13b26b;transition:width .6s}
+.ovl-t b{position:absolute;top:-2px;bottom:-2px;left:50%;width:3px;background:#d14000}
+.ovl-l{display:flex;justify-content:space-between;font-size:13px;color:#333}
+.bproj{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.bproj div{border-left:4px solid #111;padding:2px 0 2px 12px}
+.bproj b{display:block;font:900 20px Archivo,sans-serif;font-stretch:115%;white-space:nowrap}
+.bproj span{font-size:13px;color:#333}
+@media(max-width:900px){.bot-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.bfund{grid-template-columns:auto minmax(0,1fr)}.bfund .amt2{grid-column:2;text-align:left}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#top">Nivesho</a>
-<div class="links"><a href="#calc">Calculator</a><a href="#wait">Cost of waiting</a><a href="#crash">Crash test</a><a href="#quiz">Money personality</a><a href="#funds">Funds</a><a href="#explorer">Fund explorer</a><a href="#story">SIP story</a><a href="#world">India vs world</a><a href="#jargon">Jargon</a></div>
+<div class="links"><a href="#calc">Calculator</a><a href="#wait">Cost of waiting</a><a href="#crash">Crash test</a><a href="#quiz">Money personality</a><a href="#funds">Funds</a><a href="#explorer">Fund explorer</a><a href="#bot">The bot</a><a href="#story">SIP story</a><a href="#world">India vs world</a><a href="#jargon">Jargon</a></div>
 <div class="xp" title="Clear levels to fill the bar"><span id="xpText">Level 0/7</span><div class="xpbar"><i id="xpFill"></i></div></div>
 </div></nav>
 <div class="tick" aria-label="Index returns including dividends, to 25 November 2026"><div class="tick-track" id="tickTrack"></div></div>
@@ -457,7 +503,7 @@ footer{background:#111;color:#ccc;border-top:3px solid #111;border-image:none}
 <span class="motto">No tips. No gurus. Just maths.</span>
 <h1>Investing was never boring. It was just <em>explained badly.</em></h1>
 <p class="lede">Nivesho explains mutual funds the way they should have been explained all along: real numbers, plain words and games that make the maths click. Find your money personality, see what a SIP can become and look up any fund.</p>
-<div class="cta"><a class="btn pri" href="#quiz">Find my money personality</a><a class="btn ghost" href="#calc">Try the SIP calculator</a></div>
+<div class="cta"><a class="btn pri" href="#quiz">Find my money personality</a><a class="btn ghost" href="#bot">Meet the bot</a><a class="btn ghost" href="#calc">Try the SIP calculator</a></div>
 <div class="trust"><span>No commissions, ever</span><span>Direct plans only</span><span>SEBI registration in progress</span></div>
 </div>
 <div class="phonewrap" aria-hidden="true">
@@ -637,6 +683,32 @@ footer{background:#111;color:#ccc;border-top:3px solid #111;border-image:none}
 <div class="fx-key"><span><i class="up">▲</i> clearly better than the typical fund of its type</span><span><i class="dn">▼</i> clearly worse</span></div>
 <p class="note" id="fxNote" style="max-width:none;margin-top:14px"></p>
 <div class="callout" style="margin-top:18px"><b>The full Nivesho Score is coming in 2027.</b> Our engine also rates every fund on consistency, protection in falls, skill, cost and the SIP experience. We'll show those scores and personal picks once we're SEBI-registered.</div>
+</div></section>
+
+<section class="band" id="bot"><div class="wrap">
+<span class="lvl">Preview · The Nivesho bot</span>
+<h2>Meet the bot. <em>Your fund mix in 30 seconds.</em></h2>
+<p class="lede">Tell it your goal. It builds a mix of funds that don't hold the same companies, picked only from funds with a long track record and low costs. This is exactly how it will look. Fund names stay hidden until we're SEBI-registered.</p>
+<div class="bot-grid">
+<form class="sticker bot-in" id="botForm" onsubmit="return false">
+<fieldset><legend>What are you investing for?</legend><div class="opts" id="botGoal"></div></fieldset>
+<div class="field" style="margin-top:0"><label for="botYrs">When you'll need the money <output id="botYrsO"></output></label><input type="range" id="botYrs" min="1" max="30" step="1" value="10"></div>
+<div class="field"><label for="botAmt">Monthly SIP <output id="botAmtO"></output></label><input type="range" id="botAmt" min="500" max="50000" step="500" value="3000"></div>
+<fieldset><legend>Your investments fall 20% in a month. You…</legend><div class="opts" id="botRisk"></div></fieldset>
+<p class="note" style="margin:0">Nothing you pick here leaves your browser.</p>
+</form>
+<div class="sticker bot-out" aria-live="polite">
+<div class="bot-head"><h3 id="botTitle">Your sample plan</h3><span class="badge">SAMPLE · NAMES HIDDEN</span></div>
+<p class="bot-sum" id="botSum"></p>
+<div class="split" id="botSplit" role="img" aria-label="How the monthly SIP is split"></div>
+<ul class="bfunds" id="botFunds"></ul>
+<div><h4 style="margin:0 0 10px;font:800 16px Archivo,sans-serif">Every fund the bot picks must pass</h4>
+<ul class="checks"><li>5+ years of history</li><li>₹500 crore+ in the fund</li><li>Direct plan, no commission</li><li>Nivesho Score of 60 or more</li><li>Under 20% overlap with the other funds</li><li>No sector or theme bets</li></ul></div>
+<div class="ovl" id="botOvl"></div>
+<div class="bproj" id="botProj"></div>
+</div>
+</div>
+<p class="note" style="margin-top:18px;max-width:none">A sample for learning, not a recommendation. It shows fund types and a typical split, not specific schemes; growth figures use the assumed returns shown and aren't promises. Personal picks with real fund names come after SEBI registration in 2027.</p>
 </div></section>
 
 <section class="band story" id="story"><div class="wrap sec">
@@ -983,6 +1055,57 @@ if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{pqD
 function pqFan(){$('pq-fan').innerHTML='<canvas></canvas><canvas></canvas><canvas></canvas>';const fc=$('pq-fan').querySelectorAll('canvas');['visionary','curious','chill'].forEach((k,i)=>drawCard(fc[i],k,sampleTraits(k),.42));if(cur)redraw()}
 pqFan();
 Promise.race([Promise.all(['800 60px Unbounded','700 40px Manrope','800 40px Manrope'].map(f=>document.fonts?document.fonts.load(f):Promise.resolve())),new Promise(r=>setTimeout(r,2500))]).then(pqFan).catch(()=>{});
+}
+
+/* Meet the bot: sample plan by fund type, names hidden until SEBI registration */
+{
+const T={
+ liq:{n:'Liquid fund',cat:'Liquid',r:6.5,c:'#c6f6dc',why:'Money you may need soon. Very low risk, and you can withdraw in a day.'},
+ sd:{n:'Short duration debt fund',cat:'Short Duration',r:7,c:'#fff6c2',why:'Steadier than shares. Holds the part of the money that must not swing much.'},
+ ch:{n:'Conservative hybrid fund',cat:'Conservative Hybrid',r:8,c:'#ffd9c2',why:'Mostly bonds with a small slice of shares, for a little growth without big falls.'},
+ baf:{n:'Balanced advantage fund',cat:'Balanced Advantage',r:10,c:'#ffc2e0',why:'Moves between shares and bonds as markets get cheap or expensive, so falls hurt less.'},
+ n50:{n:'Nifty 50 index fund',cat:'Index funds · Nifty 50',r:12,c:'#ff7a1a',why:'The core: India\'s 50 biggest companies, at very low cost, with no manager risk.'},
+ flx:{n:'Flexi cap fund',cat:'Flexi Cap',r:12,c:'#8fd8ff',why:'A manager picks across company sizes. The bot picks one that shares few companies with the index fund.'},
+ mid:{n:'Mid cap fund',cat:'Mid Cap',r:13,c:'#b9a6ff',why:'Faster-growing companies. Capped at 20% of the plan because they can fall 40% in bad years.'}
+};
+const OV={'n50|flx':17,'n50|mid':3,'flx|mid':11,'n50|baf':14,'baf|flx':12,'baf|mid':4};
+const GOALS=[['Emergency fund',1],['Trip or bike',2],['Car',5],['House down payment',10],['Freedom by 40',15],['Retirement',25]];
+const RISK=[['Sell to stop the pain',0],['Wait it out',1],['Invest more, it\'s a sale',2]];
+let gi=3,ri=1;
+$('botGoal').innerHTML=GOALS.map((g,i)=>`<label class="opt"><input type="radio" name="botG" value="${i}" ${i===gi?'checked':''}><span>${esc(g[0])}</span></label>`).join('');
+$('botRisk').innerHTML=RISK.map((r,i)=>`<label class="opt"><input type="radio" name="botR" value="${i}" ${i===ri?'checked':''}><span>${esc(r[0])}</span></label>`).join('');
+$('botYrs').value=GOALS[gi][1];
+function mix(h,r){
+ if(h<=1)return[['liq',100]];
+ if(h<=3)return r?[['sd',60],['liq',40]]:[['liq',60],['sd',40]];
+ if(h<=5)return[[['sd',50],['ch',50]],[['baf',50],['sd',30],['n50',20]],[['baf',40],['n50',40],['sd',20]]][r];
+ if(h<=7)return[[['baf',50],['n50',30],['sd',20]],[['n50',45],['flx',35],['sd',20]],[['n50',45],['flx',40],['mid',15]]][r];
+ return[[['n50',45],['baf',35],['sd',20]],[['n50',45],['flx',35],['mid',20]],[['n50',40],['flx',40],['mid',20]]][r];
+}
+let F=null;
+fetch('funddata.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(D=>{if(!D)return;F={};D.cats.forEach((c,ci)=>{const rs=D.rows.filter(x=>x[2]===ci),t=rs.map(x=>x[8]).filter(v=>v!=null).sort((a,b)=>a-b);F[c[0]]={n:rs.length,ter:t.length?t[t.length>>1]:null}});botRun()}).catch(()=>{});
+function botRun(){
+ const h=+$('botYrs').value,amt=+$('botAmt').value;
+ $('botYrsO').textContent=h===1?'within 1 year':'in '+h+' years';$('botAmtO').textContent='₹'+amt.toLocaleString('en-IN')+'/mo';
+ let m=mix(h,ri);
+ if(amt<1000&&m.length>1)m=[m[0]];else if(amt<2000&&m.length>2)m=m.slice(0,2);
+ const tot=m.reduce((a,x)=>a+x[1],0);m=m.map(x=>[x[0],Math.round(x[1]/tot*100)]);
+ const goal=GOALS[gi][0];
+ $('botTitle').textContent='Sample plan: '+goal;
+ $('botSum').textContent=`${m.length} fund${m.length>1?'s':''} for ₹${amt.toLocaleString('en-IN')} a month, money needed ${h===1?'within a year':'in '+h+' years'}, ${['careful','steady','bold'][ri]} with ups and downs.`;
+ $('botSplit').innerHTML=m.map(([k,p])=>`<div style="width:${p}%;background:${T[k].c}" title="${esc(T[k].n)} ${p}%">${p>=12?p+'%':''}</div>`).join('');
+ $('botSplit').setAttribute('aria-label','Split: '+m.map(([k,p])=>T[k].n+' '+p+'%').join(', '));
+ $('botFunds').innerHTML=m.map(([k,p],i)=>{const t=T[k],f=F&&F[t.cat],a=Math.round(amt*p/100/50)*50;
+  return `<li class="bfund"><span class="sw" style="background:${t.c}"></span><div><h4>${esc(t.n)}</h4><span class="hid">Fund ${String.fromCharCode(65+i)} · name hidden until registration</span></div><div class="amt2">₹${a.toLocaleString('en-IN')}<small>${p}% a month</small></div><p>${esc(t.why)}</p><div class="facts">${f?`<span>${f.n} funds of this type tracked</span>`:''}${f&&f.ter!=null?`<span>Typical yearly cost ${f.ter.toFixed(2)}%</span>`:''}<span class="lock">Nivesho Score: after registration</span></div></li>`}).join('');
+ const ks=m.map(x=>x[0]);let hi=0;for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const v=OV[ks[i]+'|'+ks[j]]??OV[ks[j]+'|'+ks[i]]??1;hi=Math.max(hi,v)}
+ $('botOvl').innerHTML=m.length>1?`<b style="font-size:15px">Most companies any two funds share: ${hi}% <span class="note">(sample)</span></b><div class="ovl-t" aria-hidden="true"><i style="width:${hi*2.5}%"></i><b></b></div><div class="ovl-l"><span>0%, nothing shared</span><span>20% limit</span><span>40%</span></div>`:`<b style="font-size:15px">One fund is enough for this amount.</b><span class="note">The bot adds more funds once your SIP is big enough to split.</span>`;
+ const ret=m.reduce((a,[k,p])=>a+T[k].r*p/100,0),last=sim(amt,0,h,ret).at(-1);
+ $('botProj').innerHTML=`<div><b>${inr(last.i)}</b><span>you put in over ${h===1?'1 year':h+' years'}</span></div><div><b style="color:#0a8a4a">${inr(last.v)}</b><span>could become, at an assumed ${ret.toFixed(1)}% a year</span></div>`;
+}
+$('botGoal').addEventListener('change',e=>{gi=+e.target.value;$('botYrs').value=GOALS[gi][1];botRun()});
+$('botRisk').addEventListener('change',e=>{ri=+e.target.value;botRun()});
+['botYrs','botAmt'].forEach(id=>$(id).addEventListener('input',botRun));
+botRun();
 }
 
 /* Funds */
