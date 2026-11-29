@@ -681,7 +681,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 <div class="vcard"><small>Your SIPs are worth</small><div class="v">₹1,24,560</div><span class="g">▲ ₹18,420 (17.4%) all time</span>
 <svg viewBox="0 0 240 60" preserveAspectRatio="none"><path d="M0 52 L20 49 L40 50 L60 44 L80 46 L100 38 L120 40 L140 31 L160 34 L180 24 L200 26 L220 15 L240 10 L240 60 L0 60Z" fill="#138808" opacity=".45"/><path d="M0 52 L20 49 L40 50 L60 44 L80 46 L100 38 L120 40 L140 31 L160 34 L180 24 L200 26 L220 15 L240 10" fill="none" stroke="#5fd46f" stroke-width="2"/></svg></div>
 <div class="streak"><i><span></span><span></span><span></span><span></span><span></span><span class="o"></span></i>14-month SIP streak</div>
-<div class="arow"><div><b>Nifty 50 index</b><small>₹2,000 / month</small></div><span class="pill">5 Dec</span></div>
+<div class="arow"><div><b>Large cap fund</b><small>₹2,000 / month</small></div><span class="pill">5 Dec</span></div>
 <div class="arow"><div><b>Flexi cap</b><small>₹1,500 / month</small></div><span class="pill">12 Dec</span></div>
 <div class="goal"><div class="gt"><b>Goal: Bike</b><small>₹93,000 of ₹1.5 L</small></div><div class="gbar"><i></i></div></div>
 </div>
@@ -1334,11 +1334,11 @@ const T={
  ch:{n:'Conservative hybrid fund',cat:'Conservative Hybrid',r:8,c:'#ffd9c2',why:'Mostly bonds with a small slice of shares, for a little growth without big falls.'},
  mul:{n:'Multi asset allocation fund',cat:'Multi Asset Allocation',r:9.5,c:'#ffe14d',why:'The cushion: shares, bonds and gold in one fund (at least 10% in each of 3+ asset classes). Every plan for 3+ years holds one, so a fall in any one asset hurts less.'},
  baf:{n:'Balanced advantage fund',cat:'Balanced Advantage',r:10,c:'#ffc2e0',why:'Moves between shares and bonds as markets get cheap or expensive, so falls hurt less.'},
- n50:{n:'Nifty 50 index fund',cat:'Index funds · Nifty 50',r:12,c:'#ff7a1a',why:'The core: India\'s 50 biggest companies, at very low cost, with no manager risk.'},
- flx:{n:'Flexi cap fund',cat:'Flexi Cap',r:12,c:'#8fd8ff',why:'A manager picks across company sizes. The bot picks one that shares few companies with the index fund.'},
+ lc:{n:'Large cap fund',cat:'Large Cap',r:12,c:'#ff7a1a',why:'The core: a manager picks among India\'s 100 biggest companies, the steadiest part of the share market.'},
+ flx:{n:'Flexi cap fund',cat:'Flexi Cap',r:12,c:'#8fd8ff',why:'A manager picks across company sizes. The bot picks one that shares few companies with the large cap fund.'},
  mid:{n:'Mid cap fund',cat:'Mid Cap',r:13,c:'#b9a6ff',why:'Faster-growing companies. Capped at 20% of the plan because they can fall 40% in bad years.'}
 };
-const OV={'n50|flx':17,'n50|mid':3,'flx|mid':11,'n50|baf':14,'baf|flx':12,'baf|mid':4,'n50|mul':12,'flx|mul':10,'mid|mul':3,'baf|mul':9};
+const OV={'lc|flx':19,'lc|mid':4,'flx|mid':11,'lc|baf':15,'baf|flx':12,'baf|mid':4,'lc|mul':12,'flx|mul':10,'mid|mul':3,'baf|mul':9};
 const GOALS=[['Emergency fund',1],['Trip or bike',2],['Car',5],['House down payment',10],['Freedom by 40',15],['Retirement',25]];
 const RISK=[['Sell to stop the pain',0],['Wait it out',1],['Invest more, it\'s a sale',2]];
 let gi=3,ri=1;
@@ -1348,9 +1348,9 @@ $('botYrs').value=GOALS[gi][1];
 function mix(h,r){
  if(h<=1)return[['liq',100]];
  if(h<=3)return r?[['sd',60],['liq',40]]:[['liq',60],['sd',40]];
- if(h<=5)return[[['sd',50],['ch',50]],[['baf',50],['sd',30],['n50',20]],[['baf',40],['n50',40],['sd',20]]][r];
- if(h<=7)return[[['baf',50],['n50',30],['sd',20]],[['n50',45],['flx',35],['sd',20]],[['n50',45],['flx',40],['mid',15]]][r];
- return[[['n50',45],['baf',35],['sd',20]],[['n50',45],['flx',35],['mid',20]],[['n50',40],['flx',40],['mid',20]]][r];
+ if(h<=5)return[[['sd',50],['ch',50]],[['baf',50],['sd',30],['lc',20]],[['baf',40],['lc',40],['sd',20]]][r];
+ if(h<=7)return[[['baf',50],['lc',30],['sd',20]],[['lc',45],['flx',35],['sd',20]],[['lc',45],['flx',40],['mid',15]]][r];
+ return[[['lc',45],['baf',35],['sd',20]],[['lc',45],['flx',35],['mid',20]],[['lc',40],['flx',40],['mid',20]]][r];
 }
 let F=null;
 fetch('funddata.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(D=>{if(!D)return;F={};D.cats.forEach((c,ci)=>{const rs=D.rows.filter(x=>x[2]===ci),t=rs.map(x=>x[8]).filter(v=>v!=null).sort((a,b)=>a-b);F[c[0]]={n:rs.length,ter:t.length?t[t.length>>1]:null}});botRun()}).catch(()=>{});
