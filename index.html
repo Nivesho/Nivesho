@@ -690,6 +690,9 @@ section.band,header.band{scroll-margin-top:76px}
 .gz-pages a span{color:var(--soft);font-size:14.5px}
 @media(hover:hover){.gz-pages a:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(15,23,42,.3)}}
 .gz-sign{margin-top:28px;color:var(--soft);font-style:italic}
+.gz-rules2{display:flex;flex-wrap:wrap;gap:8px}.gz-rules2 span{padding:8px 12px;border-radius:999px;background:var(--acct);color:var(--acc);font-weight:600;font-size:14px}
+.gz-card p{color:var(--soft)}
+@media(max-width:600px){.gz-grid{grid-template-columns:1fr 1fr;gap:10px}.gz-card{padding:14px}.gz-card b{font-size:15px}.gz-card p{font-size:13.5px}.gz-pages{grid-template-columns:1fr 1fr;gap:10px}.gz-pages a{padding:14px}.gz-pages a b{font-size:15.5px}.gz-pages a span{font-size:13px;line-height:1.4;display:block}.gz-h{margin:32px 0 12px}}
 .hapt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
 @media(max-width:900px){.links{display:none!important}}
 @media(max-width:600px){nav .xp{display:none!important}.gz-h{margin-top:40px}}
@@ -707,44 +710,36 @@ section.band,header.band{scroll-margin-top:76px}
 <div class="tick" aria-label="Sensex and Nifty 50 closing points, 27 November 2026"><div class="tick-track" id="tickTrack"></div></div>
 
 <section class="band gz" id="intro" data-page="home"><div class="wrap">
-<span class="motto">For the generation that tracks its screen time but not its SIP</span>
-<h1>Your salary arrives like a guest and leaves like it owes rent. <em>Let's fix the guest list.</em></h1>
-<p class="lede">Nivesho is a money app for people who would rather understand compounding than be lectured about it. No stock tips, no gurus, no "bro, trust me" screenshots. Just the maths, explained like you're smart, because you are.</p>
-<div class="cta"><a class="btn pri" href="#/you" data-go="you">Start with the 2-minute quiz</a><a class="btn ghost" href="#/grow" data-go="grow">Play with the calculator</a></div>
+<span class="motto">Investing, explained like you're smart</span>
+<h1>Your salary arrives like a guest and leaves like it owes rent. <em>Let's fix that.</em></h1>
+<p class="lede">No tips. No gurus. No "bro, trust me". Just the maths.</p>
+<div class="cta"><a class="btn pri" href="#/you" data-go="you">Take the 2-min quiz</a><a class="btn ghost" href="#/grow" data-go="grow">Try the calculator</a></div>
 
-<h2 class="gz-h">The problem <span>(spoiler: it isn't you)</span></h2>
+<h2 class="gz-h">The problem</h2>
 <div class="gz-grid">
-<div class="gz-card"><b>Finance is taught like a terms-and-conditions page.</b><p>Everyone scrolls, nobody reads, and somehow at 23 you've "agreed" to an insurance plan that is secretly a very slow investment.</p></div>
-<div class="gz-card"><b>Advice comes from the loudest people in the room.</b><p>A finfluencer with a rented Lamborghini, an uncle with a "sure-shot" stock, and a bank manager whose favourite fund happens to pay him the best commission. Vibes are not a strategy.</p></div>
-<div class="gz-card"><b>The most expensive habit isn't your coffee.</b><p>It's waiting. Starting a ₹2,000 SIP at 27 instead of 22 could leave you about ₹68 lakh poorer at 60 (at an assumed 12% a year). That's a lot of cold coffee.</p></div>
-<div class="gz-card"><b>Markets fall. People panic. Panic has a perfect record.</b><p>Of turning a temporary dip into a permanent loss. Panic-selling is the only diet where your wealth loses weight and your stress gains it.</p></div>
+<div class="gz-card"><b>Finance is explained like T&amp;Cs.</b><p>Everyone scrolls. Nobody reads.</p></div>
+<div class="gz-card"><b>Advice comes from the wrong people.</b><p>Finfluencers, uncles, commission-hungry RMs.</p></div>
+<div class="gz-card"><b>Waiting is the costliest habit.</b><p>Starting 5 years late can cost ₹68 lakh.*</p></div>
+<div class="gz-card"><b>Panic-selling.</b><p>The only diet where wealth loses weight.</p></div>
 </div>
 
-<h2 class="gz-h">Why we're building this</h2>
-<div class="gz-why">
-<p>We're young investors too. We got tired of choosing between a 300-page offer document and a 30-second reel. So we built the bit in the middle: honest numbers, plain words, games that make the maths click, and a bot that will very often tell you to do nothing. Annoyingly, doing nothing is what compounding likes best.</p>
-<p>India puts about 21% of its economy into mutual funds. The US puts in 124%. We don't think that gap is about money. We think it's about explanation.</p>
-<ul class="gz-rules">
-<li><b>No commissions.</b> Direct plans only, so the fees stay in your pocket.</li>
-<li><b>No tips.</b> If we ever say "guaranteed returns", report us. Anyone who says it is either lying or selling an FD.</li>
-<li><b>No dark patterns.</b> Nothing you type on this site leaves your browser.</li>
-<li><b>No pretending.</b> We're getting registered with SEBI as an investment adviser (2027). Until then, we teach. We don't tell you what to buy.</li>
-</ul>
-</div>
+<h2 class="gz-h">Our rules</h2>
+<div class="gz-rules2"><span>No commissions</span><span>No stock tips</span><span>No data leaves your phone</span><span>SEBI registration: 2027</span></div>
 
-<h2 class="gz-h">Things to do here <span>(pick your side quest)</span></h2>
+<h2 class="gz-h">Pick a side quest</h2>
 <div class="gz-pages">
-<a href="#/grow" data-go="grow"><b>Calculators</b><span>See what ₹500 a month becomes. Then see what waiting does to it. Then feel a market crash without losing a rupee.</span></a>
-<a href="#/you" data-go="you"><b>Know yourself</b><span>Find your money personality (shareable card included) and get a health check that's kinder than your doctor's.</span></a>
-<a href="#/bot" data-go="bot"><b>The bot</b><span>Tell it your goal. It builds a mix of funds that don't secretly own the same companies.</span></a>
-<a href="#/learn" data-go="learn"><b>Learn funds</b><span>Large cap, flexi cap, "balanced advantage": the jargon, translated into human.</span></a>
-<a href="#/india" data-go="india"><b>Why India invests</b><span>How monthly SIPs from people like you started moving the whole market.</span></a>
-<a href="#/safe" data-go="safe"><b>Stay safe</b><span>Spot the WhatsApp "stock tip" group before it spots you.</span></a>
+<a href="#/grow" data-go="grow"><b>Calculators</b><span>₹500 a month → ?</span></a>
+<a href="#/you" data-go="you"><b>Know yourself</b><span>Money personality + health check</span></a>
+<a href="#/bot" data-go="bot"><b>The bot</b><span>Your fund mix in 30 sec</span></a>
+<a href="#/learn" data-go="learn"><b>Learn funds</b><span>Jargon, translated</span></a>
+<a href="#/india" data-go="india"><b>Why India invests</b><span>The SIP story</span></a>
+<a href="#/safe" data-go="safe"><b>Stay safe</b><span>Spot the scam</span></a>
 </div>
-<p class="gz-sign">Compounding is the only relationship where staying longer actually pays off. Education, not advice.</p>
+<p class="gz-sign">Compounding: the only relationship where staying longer pays off.</p>
+<p class="note" style="font-size:12px;margin-top:6px">*₹2,000/month from 22 vs 27, at an assumed 12% a year, by age 60. Education, not advice.</p>
 </div></section>
 
-<header class="band intro" id="top" data-page="home"><div class="wrap">
+<header class="band intro" id="top" data-page="india"><div class="wrap">
 <div class="hgrid">
 <div>
 <span class="motto">No tips. No gurus. Just maths.</span>
@@ -1688,7 +1683,7 @@ update();
 
 /* ===== Pages, menu and haptics (1 Dec 2026) ===== */
 {
-const PG=[["home", "Home"], ["grow", "Calculators"], ["you", "Know yourself"], ["bot", "The bot"], ["learn", "Learn funds"], ["india", "Why India invests"], ["safe", "Stay safe"]];const S2P={"intro": "home", "top": "home", "soon": "home", "calc": "grow", "wait": "grow", "crash": "grow", "quiz": "you", "health": "you", "market": "bot", "bot": "bot", "later": "bot", "funds": "learn", "explorer": "learn", "jargon": "learn", "story": "india", "world": "india", "safe": "safe"};
+const PG=[["home", "Home"], ["grow", "Calculators"], ["you", "Know yourself"], ["bot", "The bot"], ["learn", "Learn funds"], ["india", "Why India invests"], ["safe", "Stay safe"]];const S2P={"intro": "home", "top": "india", "soon": "home", "calc": "grow", "wait": "grow", "crash": "grow", "quiz": "you", "health": "you", "market": "bot", "bot": "bot", "later": "bot", "funds": "learn", "explorer": "learn", "jargon": "learn", "story": "india", "world": "india", "safe": "safe"};
 const $=id=>document.getElementById(id);
 const order=PG.map(p=>p[0]);
 let curPg=null;
