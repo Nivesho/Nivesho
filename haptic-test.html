@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nivesho haptic test</title>
+<style>
+body{font:16px/1.5 -apple-system,system-ui,sans-serif;margin:0;padding:20px;color:#0f172a;max-width:520px}
+h1{font-size:22px;margin:0 0 6px}p{color:#475569;margin:0 0 16px}
+.t{border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin:0 0 12px}
+.t b{display:block;margin-bottom:8px}
+button{font:600 16px -apple-system,system-ui,sans-serif;padding:14px 18px;border-radius:12px;border:0;background:#0f172a;color:#fff;width:100%}
+label.big{display:flex;align-items:center;gap:12px;font-size:17px}
+input[switch]{transform:scale(1.4);transform-origin:left center}
+#info{font:12px ui-monospace,monospace;background:#f8fafc;border-radius:10px;padding:10px;word-break:break-all}
+small{color:#475569}
+</style></head><body>
+<h1>Haptic test</h1>
+<p>Tap each test and note which ones you <b>feel</b>. Then tell Claude the numbers.</p>
+
+<div class="t"><b>Test 1 · Apple's own switch</b><label class="big"><input type="checkbox" switch id="real"> Flip this switch with your finger</label><small>If you don't feel this one, your iPhone can't do website haptics at all (needs iOS 18+, System Haptics on, Low Power Mode off).</small></div>
+
+<div class="t"><b>Test 2 · Hidden switch (what the site uses now)</b><button id="b2">Tap me</button></div>
+<div class="t"><b>Test 3 · Hidden switch inside the page</b><button id="b3">Tap me</button></div>
+<div class="t"><b>Test 4 · Switch under the button</b><label id="l4" style="display:block;position:relative"><button type="button" id="b4" style="pointer-events:none">Tap me</button><input type="checkbox" switch style="position:absolute;inset:0;opacity:0.01;width:100%;height:100%;margin:0"></label></div>
+<div class="t"><b>Test 5 · Vibrate (Android)</b><button id="b5">Tap me</button></div>
+
+<div id="info"></div>
+<script>
+const ua=navigator.userAgent,m=ua.match(/OS (\d+)_(\d+)/);
+const sw=document.createElement('input');sw.type='checkbox';sw.setAttribute('switch','');
+document.getElementById('info').textContent=`iOS: ${m?m[1]+'.'+m[2]:'not iOS'} · vibrate(): ${'vibrate' in navigator} · switch attr: ${sw.hasAttribute('switch')} · ${ua}`;
+document.getElementById('b2').onclick=()=>{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();document.head.removeChild(l)};
+const keep=document.createElement('label');keep.style.cssText='position:fixed;left:-9999px;top:0';const ki=document.createElement('input');ki.type='checkbox';ki.setAttribute('switch','');keep.appendChild(ki);document.body.appendChild(keep);
+document.getElementById('b3').onclick=()=>keep.click();
+document.getElementById('b5').onclick=()=>{try{navigator.vibrate(30)}catch(e){}};
+</script>
+</body></html>
