@@ -693,6 +693,7 @@ section.band,header.band{scroll-margin-top:76px}
 .gz-rules2{display:flex;flex-wrap:wrap;gap:8px}.gz-rules2 span{padding:8px 12px;border-radius:999px;background:var(--acct);color:var(--acc);font-weight:600;font-size:14px}
 .gz-card p{color:var(--soft)}
 @media(max-width:600px){.gz-grid{grid-template-columns:1fr 1fr;gap:10px}.gz-card{padding:14px}.gz-card b{font-size:15px}.gz-card p{font-size:13.5px}.gz-pages{grid-template-columns:1fr 1fr;gap:10px}.gz-pages a{padding:14px}.gz-pages a b{font-size:15.5px}.gz-pages a span{font-size:13px;line-height:1.4;display:block}.gz-h{margin:32px 0 12px}}
+a:active,button:active,.opt:active span,.gz-pages a:active,.dlinks a:active,.gz-card:active{transform:scale(.97);transition:transform .08s}
 .hapt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
 @media(max-width:900px){.links{display:none!important}}
 @media(max-width:600px){nav .xp{display:none!important}.gz-h{margin-top:40px}}
@@ -1717,12 +1718,10 @@ btn.addEventListener('click',()=>openM(btn.getAttribute('aria-expanded')!=='true
 $('menuClose').addEventListener('click',()=>openM(false));sc.addEventListener('click',()=>openM(false));
 dr.addEventListener('click',e=>{if(e.target.closest('a'))openM(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){openM(false);btn.focus()}});
-/* haptics: Android uses vibrate(); iPhone (iOS 18+) has no vibrate, but toggling a native <input switch>
-   through its label plays the system tap. A fresh hidden switch per tap, inside the user's own tap. */
-const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* haptics: Android only. iPhones (tested 1 Dec 2026 on iOS 18+) give a haptic only when a finger
+   flips a visible native switch; every hidden-switch workaround failed, so iPhones get a visual press instead. */
 let last=0,lab=null;
-const tapIOS=()=>{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);lab=l;l.click();document.head.removeChild(l);lab=null};
-const tap=()=>{const now=Date.now();if(now-last<40)return;last=now;try{if(isIOS)tapIOS();else if(navigator.vibrate)navigator.vibrate(8)}catch(e){}};
+const tap=()=>{const now=Date.now();if(now-last<40)return;last=now;try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}};
 document.addEventListener('click',e=>{if(lab&&(e.target===lab||lab.contains(e.target)))return;if(e.target.closest('a,button,label,input,select,summary,[role=button],.chip,.opt,.answers button'))tap()},true);
 document.addEventListener('input',e=>{if(e.target.type==='range'){const st=+e.target.step||1,v=+e.target.value;if(Math.round(v/st)%5===0)tap()}},true);
 document.addEventListener('pointerup',e=>{if(e.target.type==='range')tap()},true);
