@@ -643,6 +643,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 .ovl-t{background:#e2e8f0!important}.ovl-t i{background:var(--acc)!important}.ovl-t b{background:#b45309!important}
 .bproj div,.lt-out{border-color:var(--line)!important}.lt-out{border-top:1px solid var(--line)!important}
 .scam-msg{border-radius:14px 14px 14px 4px!important}
+.hc-ring span{flex-direction:column;line-height:1}.hc-ring small{font:500 11px Inter,sans-serif;color:var(--soft);margin-top:2px;letter-spacing:0}
 /* calm hover and press */
 @media(hover:hover){
 .btn:hover,.play:hover,.chip:hover,.go:hover,.sbtn:hover,.opt span:hover,.fund:not(.dim):hover,.wstat:hover,.score:hover,.loop div:hover,.stats div:hover{transform:translateY(-1px)!important;box-shadow:0 8px 22px -10px rgba(15,23,42,.28)!important}
@@ -859,19 +860,19 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 <div class="hc-grid">
 <form class="sticker hc-in" id="hcForm" onsubmit="return false">
 <div class="row"><label class="f">Your age<input type="number" id="hcAge" min="16" max="90" value="25" inputmode="numeric"></label>
-<label class="f">Take-home pay a month<input type="number" id="hcInc" min="0" step="1000" value="50000" inputmode="numeric"></label></div>
-<div class="row"><label class="f">Living expenses a month<small>rent, food, bills, fun; not EMIs</small><input type="number" id="hcExp" min="0" step="1000" value="30000" inputmode="numeric"></label>
-<label class="f">Loan EMIs a month<small>all loans together</small><input type="number" id="hcEmi" min="0" step="500" value="0" inputmode="numeric"></label></div>
-<div class="row"><label class="f">Cash you can reach fast<small>savings account, short FDs, liquid funds</small><input type="number" id="hcCash" min="0" step="5000" value="60000" inputmode="numeric"></label>
-<label class="f">Other investments<small>funds, shares, PF, PPF, gold</small><input type="number" id="hcInv" min="0" step="5000" value="40000" inputmode="numeric"></label></div>
-<div class="row"><label class="f">Costly debt owed<small>credit cards, personal loans</small><input type="number" id="hcHi" min="0" step="1000" value="0" inputmode="numeric"></label>
-<label class="f">Other loans owed<small>home, car, education</small><input type="number" id="hcLo" min="0" step="10000" value="0" inputmode="numeric"></label></div>
+<label class="f">Take-home pay a month<input type="number" id="hcInc" min="0" max="10000000000" step="1000" value="50000" inputmode="numeric"></label></div>
+<div class="row"><label class="f">Living expenses a month<small>rent, food, bills, fun; not EMIs</small><input type="number" id="hcExp" min="0" max="10000000000" step="1000" value="30000" inputmode="numeric"></label>
+<label class="f">Loan EMIs a month<small>all loans together</small><input type="number" id="hcEmi" min="0" max="10000000000" step="500" value="0" inputmode="numeric"></label></div>
+<div class="row"><label class="f">Cash you can reach fast<small>savings account, short FDs, liquid funds</small><input type="number" id="hcCash" min="0" max="10000000000" step="5000" value="60000" inputmode="numeric"></label>
+<label class="f">Other investments<small>funds, shares, PF, PPF, gold</small><input type="number" id="hcInv" min="0" max="10000000000" step="5000" value="40000" inputmode="numeric"></label></div>
+<div class="row"><label class="f">Costly debt owed<small>credit cards, personal loans</small><input type="number" id="hcHi" min="0" max="10000000000" step="1000" value="0" inputmode="numeric"></label>
+<label class="f">Other loans owed<small>home, car, education</small><input type="number" id="hcLo" min="0" max="10000000000" step="10000" value="0" inputmode="numeric"></label></div>
 <fieldset><legend>People who depend on your income</legend><div class="opts" id="hcDep"></div></fieldset>
 <fieldset><legend>Your own health insurance?</legend><div class="opts" id="hcHealth"></div></fieldset>
 <p class="note" style="margin:0">Nothing you type leaves your browser.</p>
 </form>
 <div class="sticker hc-out" aria-live="polite">
-<div class="hc-score"><div class="hc-ring" id="hcRing" style="--p:0%"><span id="hcPts">0</span></div><div><b id="hcHead">Your money health</b><span class="note" id="hcSub"></span></div></div>
+<div class="hc-score"><div class="hc-ring" id="hcRing" style="--p:0%"><span id="hcPts">0</span></div><div><b id="hcHead">Your money health</b><span class="note" id="hcSub"></span><span class="note" id="hcBreak" style="display:block;font-size:12.5px;margin-top:4px"></span></div></div>
 <div class="hc-ratios" id="hcRatios"></div>
 <div><h3 style="font-size:19px;margin-bottom:10px">Your order of steps</h3><ol class="hc-steps" id="hcSteps"></ol></div>
 <div><button class="play" id="hcGo" type="button">See a sample plan for ₹0/month ↓</button></div>
@@ -1384,25 +1385,25 @@ botRun();
 let dep=0,hl=1;
 $('hcDep').innerHTML=['None','1 or 2','3 or more'].map((t,i)=>`<label class="opt"><input type="radio" name="hcD" value="${i}" ${i===dep?'checked':''}><span>${t}</span></label>`).join('');
 $('hcHealth').innerHTML=['Yes','No / only through work'].map((t,i)=>`<label class="opt"><input type="radio" name="hcH" value="${i}" ${i===(hl?0:1)?'checked':''}><span>${t}</span></label>`).join('');
-const v=id=>Math.max(0,+$(id).value||0);
+const v=id=>Math.min(1e10,Math.max(0,+$(id).value||0));
 let free=0;
 function hcRun(){
- const age=v('hcAge')||25,inc=v('hcInc'),exp=v('hcExp'),emi=v('hcEmi'),cash=v('hcCash'),inv=v('hcInv'),hi=v('hcHi'),lo=v('hcLo');
+ const age=Math.min(90,Math.max(16,v('hcAge')||25)),inc=v('hcInc'),exp=v('hcExp'),emi=v('hcEmi'),cash=v('hcCash'),inv=v('hcInv'),hi=v('hcHi'),lo=v('hcLo');
  const out=exp+emi;free=inc-out;
  const sr=inc?free/inc:0,months=out?cash/out:99,dti=inc?emi/inc:0,nw=cash+inv-hi-lo,built=inc?(cash+inv-hi)/(inc*12):0;
  const tgt=age<=25?0:age<=42?(age-25)/17*3:3+(age-42)*.25;
  const efMonths=6,efNeed=efMonths*out,efGap=Math.max(0,efNeed-cash);
  let pts=0;pts+=sr>=.2?25:sr>=.1?15:sr>0?5:0;pts+=months>=6?25:months>=3?15:months>=1?5:0;pts+=dti<=.25?20:dti<=.35?12:dti<=.45?5:0;pts+=hi?0:15;pts+=hl?15:0;
- $('hcRing').style.setProperty('--p',pts+'%');$('hcPts').textContent=pts;
+ $('hcRing').style.setProperty('--p',pts+'%');$('hcPts').innerHTML=pts+'<small>/100</small>';$('hcRing').title=`Money health score ${pts} out of 100: savings ${sr>=.2?25:sr>=.1?15:sr>0?5:0}/25, emergency cash ${months>=6?25:months>=3?15:months>=1?5:0}/25, EMIs ${dti<=.25?20:dti<=.35?12:dti<=.45?5:0}/20, costly debt ${hi?0:15}/15, health cover ${hl?15:0}/15`;$('hcBreak').textContent=$('hcRing').title.replace(/^Money health score \d+ out of 100: /,'Score out of 100 · ');
  $('hcHead').textContent=pts>=80?'In good shape':pts>=55?'Getting there':'Fix the basics first';
  $('hcSub').textContent=free>0?`${inr(free)} a month is left after expenses and EMIs.`:'You spend more than you earn right now. Start there.';
  const card=(lab,val,c,s,txt)=>`<div class="hc-r" data-c="${c}" data-s="${s}"><span class="lab">${lab}</span><b>${val}</b><p>${txt}</p></div>`;
  const g=(ok,mid)=>ok?['good','Healthy']:mid?['warn','Watch']:['bad','Fix'];
  let r='';
- let x=g(sr>=.2,sr>0);r+=card('Savings rate',Math.round(sr*100)+'%',x[0],x[1],'Share of take-home left each month. Aim for 20% or more.');
+ let x=g(sr>=.2,sr>0);r+=card('Savings rate',sr<-1?'Below −100%':Math.round(sr*100)+'%',x[0],x[1],'Share of take-home left each month. Aim for 20% or more.');
  x=g(months>=6,months>=3);r+=card('Emergency cash',(months>=99?'—':months.toFixed(1))+' months',x[0],x[1],'How long your fast cash covers expenses and EMIs. 4–6 months is comfortable.');
- x=g(dti<=.25,dti<=.35);r+=card('EMI load',Math.round(dti*100)+'%',x[0],x[1],'EMIs ÷ take-home. Above 35–40% is too heavy.');
- x=g(built>=tgt,built>=tgt*.5);r+=card('Savings built up',built.toFixed(1)+'× yearly pay',x[0],x[1],`Aim for about ${tgt.toFixed(1)}× at ${age}, and 3× by the early 40s.`);
+ x=g(dti<=.25,dti<=.35);r+=card('EMI load',dti>2?'Over 200%':Math.round(dti*100)+'%',x[0],x[1],'EMIs ÷ take-home. Above 35–40% is too heavy.');
+ x=g(built>=tgt,built>=tgt*.5);r+=card('Savings built up',built.toFixed(1)+'× yearly pay',x[0],x[1],tgt<.1?`At ${age}, any savings is a good start. Aim for about 1× by 30 and 3× by the early 40s.`:`Aim for about ${tgt.toFixed(1)}× at ${age}, and 3× by the early 40s.`);
  x=g(nw>0,nw===0);r+=card('Net worth',inr(nw),x[0],x[1],'What you own minus what you owe (not counting your home). Check it once a year.');
  $('hcRatios').innerHTML=r;
  const st=[];
