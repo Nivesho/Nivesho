@@ -20,6 +20,7 @@ small{color:#475569}
 <div class="t"><b>Test 2 · Hidden switch (what the site uses now)</b><button id="b2">Tap me</button></div>
 <div class="t"><b>Test 3 · Hidden switch inside the page</b><button id="b3">Tap me</button></div>
 <div class="t"><b>Test 4 · Switch under the button</b><label id="l4" style="display:block;position:relative"><button type="button" id="b4" style="pointer-events:none">Tap me</button><input type="checkbox" switch style="position:absolute;inset:0;opacity:0.01;width:100%;height:100%;margin:0"></label></div>
+<div class="t"><b>Test 6 · New method (normal button + link)</b><button id="b6">Tap me</button><p style="margin:10px 0 0"><a href="#done" id="a6">Or tap this link</a> <span id="o6"></span></p></div>
 <div class="t"><b>Test 5 · Vibrate (Android)</b><button id="b5">Tap me</button></div>
 
 <div id="info"></div>
@@ -31,5 +32,19 @@ document.getElementById('b2').onclick=()=>{const l=document.createElement('label
 const keep=document.createElement('label');keep.style.cssText='position:fixed;left:-9999px;top:0';const ki=document.createElement('input');ki.type='checkbox';ki.setAttribute('switch','');keep.appendChild(ki);document.body.appendChild(keep);
 document.getElementById('b3').onclick=()=>keep.click();
 document.getElementById('b5').onclick=()=>{try{navigator.vibrate(30)}catch(e){}};
+
+/* Test 6: on touchstart, put a transparent native switch under the finger; the tap lands on it
+   (real user toggle = system haptic), then the tap is passed on to the element underneath. */
+let n6=0;
+document.getElementById('b6').onclick=()=>{n6++;document.getElementById('o6').textContent='button worked ×'+n6};
+document.getElementById('a6').addEventListener('click',()=>{document.getElementById('o6').textContent='link worked'});
+(function(){
+ const box=document.createElement('label');box.style.cssText='position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;opacity:0.011;z-index:2147483647;display:none;overflow:hidden';
+ const sw=document.createElement('input');sw.type='checkbox';sw.setAttribute('switch','');sw.style.cssText='position:absolute;inset:0;width:100%;height:100%;margin:0';box.appendChild(sw);document.body.appendChild(box);
+ let target=null,hide=null;
+ document.addEventListener('touchstart',e=>{const t=e.target.closest('#b6,#a6');if(!t)return;target=t;const p=e.touches[0];box.style.left=p.clientX+'px';box.style.top=p.clientY+'px';box.style.display='block';clearTimeout(hide);hide=setTimeout(()=>{box.style.display='none'},800)},{passive:true,capture:true});
+ document.addEventListener('touchmove',()=>{box.style.display='none'},{passive:true,capture:true});
+ sw.addEventListener('click',e=>{e.stopPropagation();box.style.display='none';const t=target;target=null;if(t)t.click()});
+})();
 </script>
 </body></html>
