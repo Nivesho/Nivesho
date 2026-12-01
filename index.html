@@ -774,17 +774,43 @@ img,svg,canvas,video{max-width:100%}
 .bs-done .bs-q{font-size:16px;font-weight:500;color:var(--soft)}
 .bs-done .bs-q b{color:var(--ink);font-weight:600}
 @media(max-width:900px){.bot-grid:not(.bs-finished) .bot-out{display:none}}
+
+/* ===== MY FUNDS (1 Dec 2026) ===== */
+.mf-priv{display:inline-block;margin:4px 0 18px;padding:8px 12px;border-radius:999px;background:var(--acct);color:var(--acc);font-weight:600;font-size:13.5px}
+.mf-card{padding:20px!important;margin-top:14px}.mf-card h3{margin:0 0 10px;font-size:19px}
+.mf-steps{margin:0 0 14px;padding-left:20px;color:var(--soft);font-size:14.5px}.mf-steps li{margin:4px 0}.mf-steps a{color:var(--acc)}
+.mf-file{display:block;border:1.5px dashed #cbd5e1;border-radius:12px;padding:16px;text-align:center;cursor:pointer;color:var(--soft);font-weight:600;margin-bottom:12px;background:var(--tint)}
+.mf-file input{position:absolute;opacity:0;width:1px;height:1px}.mf-file.has{border-color:var(--acc);color:var(--acc);background:var(--acct)}
+.mf-card .fx-f{display:block;margin-bottom:12px;font-weight:600;font-size:14px}.mf-card .fx-f input{display:block;width:100%;margin-top:6px;padding:12px;font:16px Inter,sans-serif;box-sizing:border-box}
+.mf-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mfRead{width:100%}
+.mf-or{text-align:center;margin:14px 0;color:var(--soft);font-size:13px}
+#mfAddOpen{width:100%}
+.mf-hero{padding:22px!important;margin-top:6px}.mf-hero .big{margin:4px 0 14px}
+.mf-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mf-kpis div{border-left:2px solid var(--line);padding-left:10px}
+.mf-kpis b{display:block;font:600 17px "Instrument Sans",Inter,sans-serif}.mf-kpis span{font-size:12px;color:var(--soft)}
+.mf-up{color:#047857!important}.mf-dn{color:#b91c1c!important}
+.mf-proj-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mf-proj-h b{font:700 24px "Instrument Sans",Inter,sans-serif;color:var(--acc)}
+.mf-list-h{display:flex;justify-content:space-between;align-items:center;margin:26px 0 8px}.mf-list-h h3{margin:0}
+.mf-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.mf-list li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;box-shadow:var(--sh)}
+.mf-list .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.mf-list .t b{font-weight:600;font-size:15px;line-height:1.35}
+.mf-list .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--soft);margin-top:4px}
+.mf-list .tag.reg{background:#fffbeb;color:#b45309}
+.mf-list .x{border:0;background:none;color:#94a3b8;font-size:18px;cursor:pointer;padding:0 2px;line-height:1}
+.mf-list .n{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:12px;color:var(--soft)}.mf-list .n b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.mf-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#/home" data-go="home">Nivesho</a>
-<div class="links"><a href="#/grow" data-go="grow">Calculators</a><a href="#/you" data-go="you">Know yourself</a><a href="#/bot" data-go="bot">The bot</a><a href="#/learn" data-go="learn">Learn funds</a><a href="#/india" data-go="india">Why India invests</a><a href="#/safe" data-go="safe">Stay safe</a></div>
+<div class="links"><a href="#/grow" data-go="grow">Calculators</a><a href="#/you" data-go="you">Know yourself</a><a href="#/bot" data-go="bot">The bot</a><a href="#/me" data-go="me">My funds</a><a href="#/learn" data-go="learn">Learn funds</a><a href="#/india" data-go="india">Why India invests</a><a href="#/safe" data-go="safe">Stay safe</a></div>
 <button class="menubtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
 <div class="xp" title="Clear levels to fill the bar"><span id="xpText">Level 0/7</span><div class="xpbar"><i id="xpFill"></i></div></div>
 </div></nav>
 <div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="Menu" hidden><div class="dhead"><b>Menu</b><button type="button" id="menuClose" aria-label="Close menu">✕</button></div><div class="dlinks" role="navigation"><a href="#/home" data-go="home"><b>Home</b><small>Why Nivesho exists</small></a><a href="#/grow" data-go="grow"><b>Calculators</b><small>What a SIP becomes, what waiting costs, how crashes feel</small></a><a href="#/you" data-go="you"><b>Know yourself</b><small>Money personality quiz and a money health check</small></a><a href="#/bot" data-go="bot"><b>The bot</b><small>Your fund mix in 30 seconds, plus retirement and life cover</small></a><a href="#/learn" data-go="learn"><b>Learn funds</b><small>Fund types, a facts-only explorer and the jargon deck</small></a><a href="#/india" data-go="india"><b>Why India invests</b><small>The SIP story and India vs the world</small></a><a href="#/safe" data-go="safe"><b>Stay safe</b><small>Spot the scam before it spots you</small></a></div><p class="dnote">Education, not advice. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p></aside>
+<aside class="drawer" id="drawer" aria-label="Menu" hidden><div class="dhead"><b>Menu</b><button type="button" id="menuClose" aria-label="Close menu">✕</button></div><div class="dlinks" role="navigation"><a href="#/home" data-go="home"><b>Home</b><small>Why Nivesho exists</small></a><a href="#/grow" data-go="grow"><b>Calculators</b><small>What a SIP becomes, what waiting costs, how crashes feel</small></a><a href="#/you" data-go="you"><b>Know yourself</b><small>Money personality quiz and a money health check</small></a><a href="#/bot" data-go="bot"><b>The bot</b><small>Your fund mix in 30 seconds, plus retirement and life cover</small></a><a href="#/me" data-go="me"><b>My funds</b><small>Load your CAS: invested, value, gain, future corpus</small></a><a href="#/learn" data-go="learn"><b>Learn funds</b><small>Fund types, a facts-only explorer and the jargon deck</small></a><a href="#/india" data-go="india"><b>Why India invests</b><small>The SIP story and India vs the world</small></a><a href="#/safe" data-go="safe"><b>Stay safe</b><small>Spot the scam before it spots you</small></a></div><p class="dnote">Education, not advice. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p></aside>
 <div class="tick" aria-label="Sensex and Nifty 50 closing points, 27 November 2026"><div class="tick-track" id="tickTrack"></div></div>
 
 <section class="band gz" id="intro" data-page="home"><div class="wrap">
@@ -1213,13 +1239,62 @@ img,svg,canvas,video{max-width:100%}
 <ol class="steps"><li>1 · Learn the basics here</li><li>2 · Finish KYC on any fund platform</li><li>3 · Start small, in a direct plan</li><li>4 · Keep the SIP going through bad months</li></ol>
 </div></section>
 
+<section class="band" id="me" data-page="me"><div class="wrap">
+<span class="lvl">Your money</span>
+<h2>All your funds. <em>One screen.</em></h2>
+<p class="lede">See what you've put in, what it's worth and where it could be in a few years.</p>
+<p class="mf-priv">🔒 Read on this phone only. Nothing is uploaded or saved by us.</p>
+
+<div class="mf-empty" id="mfEmpty">
+<div class="sticker mf-card">
+<h3>Load your statement (CAS)</h3>
+<ol class="mf-steps"><li>Ask <a href="https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement" target="_blank" rel="noopener">CAMS</a> or <a href="https://www.mfcentral.com" target="_blank" rel="noopener">MF Central</a> for a <b>Detailed</b> CAS. It lands in your email in minutes.</li><li>Pick the PDF here and type the password you set.</li></ol>
+<label class="mf-file"><input type="file" id="mfFile" accept="application/pdf,.pdf"><span id="mfFileName">Choose CAS PDF</span></label>
+<label class="fx-f">PDF password<input type="password" id="mfPw" autocomplete="off" placeholder="The password you chose"></label>
+<button class="btn pri" id="mfRead" type="button">Show my funds</button>
+<p class="note" id="mfMsg"></p>
+</div>
+<div class="mf-or"><span>or</span></div>
+<button class="btn ghost" id="mfAddOpen" type="button">Add a fund by hand</button>
+</div>
+
+<div class="sticker mf-card" id="mfAdd" hidden>
+<h3>Add a fund</h3>
+<label class="fx-f">Fund name<input id="mfName" list="mfNames" placeholder="e.g. HDFC Flexi Cap Fund" autocomplete="off"></label><datalist id="mfNames"></datalist>
+<div class="row"><label class="fx-f">Invested so far (₹)<input type="number" id="mfInv" min="0" inputmode="numeric" placeholder="60000"></label>
+<label class="fx-f">Worth today (₹)<input type="number" id="mfVal" min="0" inputmode="numeric" placeholder="optional"></label></div>
+<label class="fx-f">Monthly SIP (₹)<input type="number" id="mfSip" min="0" inputmode="numeric" placeholder="optional"></label>
+<div class="bs-nav"><button class="btn ghost" id="mfAddCancel" type="button">Cancel</button><button class="btn pri" id="mfAddSave" type="button">Add fund</button></div>
+</div>
+
+<div id="mfDash" hidden>
+<div class="mf-hero sticker">
+<span class="note" id="mfAsOf">Worth today</span>
+<div class="big" id="mfValue">₹0</div>
+<div class="mf-kpis"><div><b id="mfInvested">₹0</b><span>Invested</span></div><div><b id="mfGain">₹0</b><span>Gain</span></div><div><b id="mfXirr">–</b><span>Yearly return (XIRR)</span></div></div>
+</div>
+
+<div class="sticker mf-card">
+<div class="mf-proj-h"><h3>Where it could be</h3><b id="mfFuture">₹0</b></div>
+<div class="field"><label for="mfYrs">In <output id="mfYrsO">10 years</output></label><input type="range" id="mfYrs" min="1" max="30" value="10"></div>
+<div class="field"><label for="mfSipAll">Keep investing every month <output id="mfSipO"></output></label><input type="range" id="mfSipAll" min="0" max="100000" step="500" value="0"></div>
+<details class="adv"><summary><span>Assumptions</span><b id="mfRetSum">12% a year</b></summary><div class="field"><label for="mfRet">Assumed yearly return <output id="mfRetO"></output></label><input type="range" id="mfRet" min="4" max="15" step="0.5" value="12"></div><p class="note">An assumption, not a promise. Markets can fall 20–30% in a bad year.</p></details>
+<p class="note" id="mfSplit"></p>
+</div>
+
+<div class="mf-list-h"><h3>Your funds</h3><button class="linkbtn" id="mfAddMore" type="button">+ Add</button></div>
+<ul class="mf-list" id="mfList"></ul>
+<div class="mf-actions"><button class="btn ghost" id="mfReload" type="button">Load a newer statement</button><button class="linkbtn" id="mfClear" type="button">Delete my data from this phone</button></div>
+<p class="note">For your information only, not advice. Values come from your statement or what you typed. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+</div>
+</div></section>
 <div class="pgnext" id="pgNext"></div>
 <footer class="band"><div class="wrap">
 <p><b>Nivesho</b> is an education website for first-time investors in India. It is not yet a SEBI-registered investment adviser and does not recommend any specific scheme. Calculator and crash-test results use the assumptions shown and are illustrations, not predictions. Habit prices are rough examples.</p>
 <p>Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
 <p>Prototype site, November 2026. Market figures as of their stated dates. Fund explorer data refreshes automatically every morning.</p>
 </div></footer>
-<div class="tabbar" id="tabbar" role="navigation" aria-label="Main"><a href="#/home" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span>Home</span></a><a href="#/grow" data-go="grow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M6 16l4-5 3.5 3L19 7"/><path d="M15 7h4v4"/></svg><span>Calculate</span></a><a href="#/you" data-go="you"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg><span>You</span></a><a href="#/bot" data-go="bot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/></svg><span>Bot</span></a><button type="button" id="tabMore" aria-label="More pages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg><span>More</span></button></div>
+<div class="tabbar" id="tabbar" role="navigation" aria-label="Main"><a href="#/home" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span>Home</span></a><a href="#/grow" data-go="grow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M6 16l4-5 3.5 3L19 7"/><path d="M15 7h4v4"/></svg><span>Calculate</span></a><a href="#/bot" data-go="bot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/></svg><span>Bot</span></a><a href="#/me" data-go="me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M8 15h4"/></svg><span>My funds</span></a><button type="button" id="tabMore" aria-label="More pages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg><span>More</span></button></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -1761,7 +1836,7 @@ update();
 
 /* ===== Pages, menu and haptics (1 Dec 2026) ===== */
 {
-const PG=[["home", "Home"], ["grow", "Calculators"], ["you", "Know yourself"], ["bot", "The bot"], ["learn", "Learn funds"], ["india", "Why India invests"], ["safe", "Stay safe"]];const S2P={"intro": "home", "top": "india", "soon": "home", "calc": "grow", "wait": "grow", "crash": "grow", "quiz": "you", "health": "you", "market": "bot", "bot": "bot", "later": "bot", "funds": "learn", "explorer": "learn", "jargon": "learn", "story": "india", "world": "india", "safe": "safe"};
+const PG=[["home", "Home"], ["grow", "Calculators"], ["you", "Know yourself"], ["bot", "The bot"], ["me", "My funds"], ["learn", "Learn funds"], ["india", "Why India invests"], ["safe", "Stay safe"]];const S2P={"intro": "home", "top": "india", "soon": "home", "calc": "grow", "wait": "grow", "crash": "grow", "quiz": "you", "health": "you", "market": "bot", "bot": "bot", "later": "bot", "funds": "learn", "explorer": "learn", "jargon": "learn", "story": "india", "world": "india", "safe": "safe", "me": "me"};
 const $=id=>document.getElementById(id);
 const order=PG.map(p=>p[0]);
 let curPg=null;
@@ -1840,6 +1915,109 @@ const st=$('botStepper');if(st){
  $('hcGo')?.addEventListener('click',()=>go('done'));
  let was='';try{was=localStorage.getItem('nv-bot-done')||''}catch(e){}
  go(was?'done':1);
+}
+}
+
+/* ===== My funds: CAS reader + manual funds + projection. Everything stays in this browser. ===== */
+{
+const $=id=>document.getElementById(id);
+if($('me')){
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='nv-portfolio';
+const inr=v=>{const a=Math.abs(v),sg=v<0?'−':'';if(a>=1e7)return sg+'₹'+(a/1e7).toFixed(2)+' cr';if(a>=1e5)return sg+'₹'+(a/1e5).toFixed(2)+' L';return sg+'₹'+Math.round(a).toLocaleString('en-IN')};
+const num=x=>{if(x==null)return NaN;let t=String(x).replace(/,/g,'').replace('INR','').trim();const neg=/^\(.*\)$/.test(t);t=t.replace(/[()]/g,'');const v=parseFloat(t);return isNaN(v)?NaN:(neg?-v:v)};
+const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+const day=t=>{const m=/(\d{2})-([A-Za-z]{3})-(\d{4})/.exec(t);return m?new Date(+m[3],MON[m[2].toLowerCase()],+m[1]):null};
+let P={funds:[],asof:null,investor:''};
+try{P=JSON.parse(localStorage.getItem(KEY))||P}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+
+/* --- CAS text parser (CAMS / KFintech detailed statement), same rules as the laptop X-ray --- */
+const NUMR='\\(?-?[\\d,]+\\.\\d+\\)?';
+const TX=new RegExp(`^(\\d{2}-[A-Za-z]{3}-\\d{4})\\s+(.+?)\\s+(${NUMR})\\s+(${NUMR})\\s+(${NUMR})\\s+(${NUMR})\\s*$`);
+const HEAD=/^(?:[A-Z0-9]{2,8}\s*-\s*)?(.+?)\s*-\s*ISIN\s*:\s*(IN[A-Z0-9]{10})/i;
+function parseCAS(lines){
+ const funds=[];let cur=null,folio='',amc='',asof=null;
+ for(let l of lines){l=l.replace(/\s+/g,' ').trim();if(!l)continue;
+  let m=/Folio No\s*:\s*([\w\/ ]+?)(?:\s+PAN|$)/i.exec(l);if(m){folio=m[1].trim();continue}
+  if(/mutual fund$/i.test(l)&&l.length<60&&!/ISIN/.test(l))amc=l;
+  m=HEAD.exec(l);if(m){cur={name:m[1].replace(/\((non-demat|demat|advisor[^)]*)\)/ig,'').trim().replace(/[ -]+$/,''),isin:m[2],folio,amc,units:NaN,nav:NaN,value:NaN,cost:NaN,tx:[],src:'cas'};funds.push(cur);continue}
+  if(!cur)continue;
+  m=TX.exec(l);if(m){const d=day(m[1]),u=num(m[4]);if(d&&u)cur.tx.push({d:+d,u,a:num(m[3]),desc:m[2].slice(0,60)});continue}
+  if((m=/Closing Unit Balance\s*:\s*([\d,]+\.\d+)/i.exec(l)))cur.units=num(m[1]);
+  if((m=/NAV on (\d{2}-[A-Za-z]{3}-\d{4})\s*:\s*INR\s*([\d,]+\.\d+)/i.exec(l))){cur.nav=num(m[2]);asof=m[1]}
+  if((m=/(?:Total )?Cost Value\s*:\s*([\d,]+\.\d+)/i.exec(l)))cur.cost=num(m[1]);
+  if((m=/Market Value on \d{2}-[A-Za-z]{3}-\d{4}\s*:\s*INR\s*([\d,]+\.\d+)/i.exec(l)))cur.value=num(m[1]);
+ }
+ funds.forEach(f=>{if(isNaN(f.value)&&f.units>0&&f.nav>0)f.value=f.units*f.nav;
+  const buys=f.tx.filter(t=>t.u>0&&t.a>0).map(t=>t.d);f.sip=sipGuess(f.tx);if(isNaN(f.cost))f.cost=f.tx.reduce((s,t)=>s+(t.a||0),0)});
+ return {funds:funds.filter(f=>(f.value||0)>0||(f.units||0)>0),asof};
+}
+function sipGuess(tx){const recent=tx.filter(t=>/sip|systematic/i.test(t.desc)&&t.a>0&&t.d>Date.now()-100*864e5);return recent.length?Math.round(recent[recent.length-1].a):0}
+window.nvParseCAS=parseCAS;
+
+async function readPDF(file,pw){
+ const pdfjs=await import('./lib/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',location.href).href;
+ const doc=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),password:pw||''}).promise;
+ const lines=[];
+ for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),tc=await pg.getTextContent();const rows=new Map();
+  tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const y=Math.round(it.transform[5]/2);if(!rows.has(y))rows.set(y,[]);rows.get(y).push([it.transform[4],it.str])});
+  [...rows.entries()].sort((a,b)=>b[0]-a[0]).forEach(([,r])=>lines.push(r.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(' ')))}
+ return lines;
+}
+
+/* --- maths --- */
+function xirr(cfs){if(cfs.length<2)return NaN;const t0=cfs[0][0];const f=r=>cfs.reduce((s,[d,v])=>s+v/Math.pow(1+r,(d-t0)/31557600000),0);
+ let lo=-0.99,hi=5,flo=f(lo),fhi=f(hi);if(flo*fhi>0)return NaN;for(let k=0;k<100;k++){const mid=(lo+hi)/2,fm=f(mid);if(Math.abs(fm)<1e-6)return mid;if(flo*fm<0){hi=mid;fhi=fm}else{lo=mid;flo=fm}}return (lo+hi)/2}
+function fv(value,sip,yrs,ret){const r=ret/100,i=Math.pow(1+r,1/12)-1,n=yrs*12;return value*Math.pow(1+r,yrs)+(i?sip*((Math.pow(1+i,n)-1)/i)*(1+i):sip*n)}
+
+/* --- render --- */
+const plan=n=>/direct/i.test(n)?'Direct':/regular/i.test(n)?'Regular':'';
+function render(){
+ const has=P.funds.length>0;$('mfEmpty').hidden=has;$('mfDash').hidden=!has;if(!has)return;
+ const val=P.funds.reduce((s,f)=>s+(f.value||0),0),inv=P.funds.reduce((s,f)=>s+(f.cost||0),0),g=val-inv;
+ (window.nvCount?nvCount($('mfValue'),val,inr):($('mfValue').textContent=inr(val)));
+ $('mfAsOf').textContent='Worth today'+(P.asof?` · statement of ${P.asof}`:'');
+ $('mfInvested').textContent=inr(inv);$('mfGain').textContent=(g>=0?'+':'')+inr(g)+(inv?` (${(g/inv*100).toFixed(1)}%)`:'');$('mfGain').className=g>=0?'mf-up':'mf-dn';
+ const cfs=[];P.funds.forEach(f=>(f.tx||[]).forEach(t=>{if(t.a)cfs.push([t.d,-t.a])}));
+ if(cfs.length){cfs.sort((a,b)=>a[0]-b[0]);cfs.push([P.asofT||Date.now(),val]);const x=xirr(cfs);$('mfXirr').textContent=isFinite(x)?(x*100).toFixed(1)+'%':'–';$('mfXirr').className=x>=0?'mf-up':'mf-dn'}else{$('mfXirr').textContent='–';$('mfXirr').className=''}
+ const sipNow=P.funds.reduce((s,f)=>s+(f.sip||0),0);
+ if(P.sipAll==null){P.sipAll=sipNow;}
+ $('mfSipAll').value=P.sipAll;
+ $('mfList').innerHTML=P.funds.map((f,i)=>{const gg=(f.value||0)-(f.cost||0),pc=f.cost?gg/f.cost*100:0,pl=plan(f.name);
+  return `<li><div class="t"><div><b>${esc(f.name)}</b><br>${pl?`<span class="tag${pl==='Regular'?' reg':''}">${pl} plan</span>`:''}${f.sip?` <span class="tag">SIP ${inr(f.sip)}/mo</span>`:''}</div>${f.src==='hand'?`<button class="x" data-i="${i}" aria-label="Remove ${esc(f.name)}">×</button>`:''}</div>
+  <div class="n"><div><b>${inr(f.value||0)}</b>Worth</div><div><b>${inr(f.cost||0)}</b>Invested</div><div><b class="${gg>=0?'mf-up':'mf-dn'}">${gg>=0?'+':''}${pc.toFixed(1)}%</b>Gain</div></div></li>`}).join('');
+ const regs=P.funds.filter(f=>plan(f.name)==='Regular').length;
+ $('mfSplit').textContent=regs?`${regs} of your funds ${regs>1?'are':'is a'} Regular plan${regs>1?'s':''}. Regular plans include a distributor commission, so they cost more each year than the Direct plan of the same fund.`:'';
+ proj();
+}
+function proj(){const val=P.funds.reduce((s,f)=>s+(f.value||0),0),y=+$('mfYrs').value,sip=+$('mfSipAll').value,r=+$('mfRet').value;
+ $('mfYrsO').textContent=y+(y===1?' year':' years');$('mfSipO').textContent=sip?inr(sip)+'/mo':'Stop';$('mfRetO').textContent=r+'%';$('mfRetSum').textContent=r+'% a year';
+ const f=fv(val,sip,y,r);(window.nvCount?nvCount($('mfFuture'),f,inr):($('mfFuture').textContent=inr(f)))}
+['mfYrs','mfRet'].forEach(id=>$(id).addEventListener('input',proj));
+$('mfSipAll').addEventListener('input',()=>{P.sipAll=+$('mfSipAll').value;save();proj()});
+
+/* --- actions --- */
+$('mfFile').addEventListener('change',()=>{const f=$('mfFile').files[0];$('mfFileName').textContent=f?f.name:'Choose CAS PDF';$('mfFile').parentElement.classList.toggle('has',!!f)});
+$('mfRead').addEventListener('click',async()=>{const f=$('mfFile').files[0],msg=$('mfMsg');if(!f){msg.textContent='Choose your CAS PDF first.';return}
+ msg.textContent='Reading your statement on this phone…';$('mfRead').disabled=true;
+ try{const lines=await readPDF(f,$('mfPw').value);const r=parseCAS(lines);
+  if(!r.funds.length){msg.textContent="Couldn't find funds in this PDF. Use a Detailed CAS from CAMS, KFintech or MF Central (not a demat or NSDL/CDSL statement).";return}
+  P.funds=P.funds.filter(x=>x.src==='hand').concat(r.funds);P.asof=r.asof;P.asofT=r.asof?+day(r.asof):Date.now();P.sipAll=null;save();$('mfPw').value='';msg.textContent='';render();
+  $('mfDash').scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(e){msg.textContent=/password/i.test(e&&(e.name+e.message))?'Wrong password. It is the one you set when you requested the CAS.':"Couldn't open this PDF. Try downloading the statement again."}
+ finally{$('mfRead').disabled=false}});
+const openAdd=o=>{$('mfAdd').hidden=!o;if(o){$('mfName').focus();loadNames()}};
+$('mfAddOpen').addEventListener('click',()=>openAdd(true));$('mfAddMore').addEventListener('click',()=>{openAdd(true);$('mfAdd').scrollIntoView({behavior:'smooth',block:'center'})});
+$('mfAddCancel').addEventListener('click',()=>openAdd(false));
+$('mfAddSave').addEventListener('click',()=>{const n=$('mfName').value.trim(),inv=+$('mfInv').value||0,v=+$('mfVal').value||inv,sp=+$('mfSip').value||0;
+ if(!n||!(inv||v)){$('mfName').focus();return}
+ P.funds.push({name:n,cost:inv,value:v,sip:sp,tx:[],src:'hand'});P.sipAll=null;save();['mfName','mfInv','mfVal','mfSip'].forEach(id=>$(id).value='');openAdd(false);render()});
+$('mfList').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;P.funds.splice(+b.dataset.i,1);P.sipAll=null;save();render()});
+$('mfReload').addEventListener('click',()=>{$('mfEmpty').hidden=false;$('mfEmpty').scrollIntoView({behavior:'smooth',block:'start'})});
+$('mfClear').addEventListener('click',()=>{P={funds:[],asof:null};try{localStorage.removeItem(KEY)}catch(e){}render()});
+let namesDone=false;function loadNames(){if(namesDone)return;namesDone=true;fetch('funddata.json').then(r=>r.json()).then(d=>{const rows=d.rows||[];$('mfNames').innerHTML=rows.slice(0,800).map(r=>`<option value="${esc(String(r[0]||r.name||''))}">`).join('')}).catch(()=>{})}
+render();
 }
 }
 </script>
