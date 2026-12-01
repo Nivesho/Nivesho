@@ -742,6 +742,8 @@ footer p b{color:#e2e8f0}
 .btn,.chip,.go,.gz-pages a,.dlinks a,.pgnext a,.answers button{transition:transform .18s var(--ease),box-shadow .18s var(--ease),background-color .18s,border-color .18s,color .18s!important}
 .pgnext a{box-shadow:var(--sh)}
 
+/* calculator first, projection after it (founder, 1 Dec 2026) */
+@media(max-width:900px){.hero .result{order:0!important}}
 /* stop sideways drift on phones (iOS in-app browsers zoom out if anything pokes past the edge) */
 html,body{max-width:100%;overflow-x:clip}
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
