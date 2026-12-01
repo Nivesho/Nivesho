@@ -813,6 +813,39 @@ img,svg,canvas,video{max-width:100%}
 .mf-list .x{border:0;background:none;color:#94a3b8;font-size:18px;cursor:pointer;padding:0 2px;line-height:1}
 .mf-list .n{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:12px;color:var(--soft)}.mf-list .n b{display:block;font-size:15px;color:var(--ink);font-weight:600}
 .mf-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+
+/* ===== ROUND 4: mini calc, health steps, sources, for-you, daily byte (1 Dec 2026) ===== */
+.mini{max-width:520px;margin:20px 0 6px;padding:18px!important}
+.mini-top{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:var(--soft);font-size:14px}.mini-top b{color:var(--ink);font-size:18px}
+.mini input[type=range]{width:100%;margin:12px 0}
+.mini-yrs{display:flex;gap:8px}.mini-yrs button{flex:1;padding:9px 0;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.mini-yrs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mini-out{margin:14px 0 6px}.mini-out span{font-size:13px;color:var(--soft)}.mini-out .big{font-size:clamp(34px,8vw,48px)!important;color:var(--acc);margin:2px 0}.mini-out small{color:var(--soft)}
+.src{width:18px;height:18px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;color:#64748b;font:italic 700 11px Georgia,serif;cursor:pointer;padding:0;line-height:16px;vertical-align:middle;flex:none}
+.why-stats div{position:relative;padding-right:36px!important}.why-stats .src{position:absolute;top:10px;right:10px}
+.sheet{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 48px -16px rgba(15,23,42,.35);padding:18px;z-index:120;animation:pgIn .22s var(--ease,ease) both}
+.sheet p{margin:6px 0 12px;color:var(--soft);font-size:14.5px}
+@media(max-width:760px){.sheet{bottom:calc(80px + env(safe-area-inset-bottom))}}
+.why-ask{margin:0 0 12px;font-size:13.5px}.why-ask summary{cursor:pointer;color:var(--acc);font-weight:600}.why-ask p{margin:8px 0 0;color:var(--soft);background:var(--tint);padding:10px 12px;border-radius:10px}
+.hs-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font:600 12px Inter,sans-serif;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
+.hs{display:none}#hcForm[data-h="1"] .hs[data-h="1"],#hcForm[data-h="2"] .hs[data-h="2"],#hcForm[data-h="3"] .hs[data-h="3"],#hcForm[data-h="4"] .hs[data-h="4"]{display:block;animation:pgIn .28s var(--ease,ease) both}
+#hcForm[data-h="done"] .hs{display:block}
+#hcForm[data-h="1"] .hs-top i:nth-child(-n+1),#hcForm[data-h="2"] .hs-top i:nth-child(-n+2),#hcForm[data-h="3"] .hs-top i:nth-child(-n+3),#hcForm[data-h="4"] .hs-top i,#hcForm[data-h="done"] .hs-top i{background:var(--acc)}
+#hcForm[data-h="1"] #hsBack{visibility:hidden}
+.hs-done{display:none}#hcForm[data-h="done"] .hs-done{display:block;margin-top:14px}#hcForm[data-h="done"] .hs-nav,#hcForm[data-h="done"] #hsCount{visibility:hidden}
+@media(max-width:900px){.hc-grid:not(.hs-finished) .hc-out{display:none}}
+.fy{border:1px solid #a7f3d0;background:linear-gradient(180deg,#ecfdf5,#fff);border-radius:16px;padding:14px 16px;margin:0 0 22px;max-width:640px}
+.fy-h{display:flex;justify-content:space-between;align-items:center}.fy-h b{font:600 16px "Instrument Sans",Inter,sans-serif}
+.fy ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.fy li a{display:flex;justify-content:space-between;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.fy li a span{color:var(--soft);font-size:12.5px;display:block}.fy li a::after{content:"→";color:var(--acc);font-weight:700}
+.byte{max-width:640px;margin:26px 0 0;padding:18px!important}
+.byte-h{display:flex;justify-content:space-between;align-items:center;font:600 12px Inter,sans-serif;color:var(--soft);letter-spacing:.06em;text-transform:uppercase}.byte-h b{color:var(--acc);letter-spacing:0;text-transform:none;font-size:13px}
+.byte-q{font:600 18px/1.4 "Instrument Sans",Inter,sans-serif;color:var(--ink);margin:10px 0 12px}
+.byte-opts{display:grid;gap:8px}.byte-opts button{text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:500 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.byte-opts button.right{border-color:#34d399;background:#ecfdf5}.byte-opts button.wrong{border-color:#fca5a5;background:#fef2f2}
+.byte-opts button:disabled{cursor:default}
+.byte-a{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--tint);color:var(--ink);font-size:14.5px}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}.pop{animation:pop .4s var(--ease,ease)}
 </style>
 </head>
 <body>
@@ -827,20 +860,36 @@ img,svg,canvas,video{max-width:100%}
 <div class="tick" aria-label="Sensex and Nifty 50 closing points, 27 November 2026"><div class="tick-track" id="tickTrack"></div></div>
 
 <section class="band gz" id="intro" data-page="home"><div class="wrap">
+<div class="fy" id="forYou" hidden><div class="fy-h"><b>Welcome back</b><button class="linkbtn" id="fyHide" type="button">Hide</button></div><ul id="fyList"></ul></div>
 <span class="motto">Our why</span>
 <h1>India is growing. Most Indians don't own a piece of it. <em>Let's change that.</em></h1>
 <p class="lede">Indian companies are some of the fastest-growing in the world. Yet only 5.7% of what Indian families own is in shares and funds.</p>
 <div class="why-bar" role="img" aria-label="Indian household wealth: property 47.6%, gold 24.2%, bank deposits 11.2%, shares and funds 5.7%, other 11.3%"><i style="width:47.6%">Property 48%</i><i style="width:24.2%">Gold 24%</i><i style="width:11.2%">FDs 11%</i><i class="me" style="width:5.7%"></i><i style="width:11.3%"></i></div>
-<p class="why-cap"><b>Shares &amp; funds: 5.7%</b> of household wealth. The growth of Indian companies mostly goes to someone else.</p>
+<p class="why-cap"><button class="src" type="button" data-src="Household assets of about $16 trillion, March 2026 estimate (via 5paisa). Property 47.6%, gold 24.2%, bank deposits 11.2%, shares and funds 5.7%." aria-label="Source">i</button> <b>Shares &amp; funds: 5.7%</b> of household wealth. The growth of Indian companies mostly goes to someone else.</p>
 <div class="why-stats">
-<div><b>21% <small>vs</small> 124%</b><span>Mutual fund money as a share of the economy: India vs the US</span></div>
-<div><b>₹8.5 L cr</b><span>Indians put into the market in FY26, almost 5× what foreign investors pulled out</span></div>
-<div><b>₹32,160 cr</b><span>went into SIPs in Oct 2026 alone. The quiet revolution is monthly.</span></div>
+<div><button class="src" type="button" data-src="Mutual fund assets ÷ GDP. India: AMFI Factbook 2026. US and others: Kotak Neo, 2026." aria-label="Source">i</button><b>21% <small>vs</small> 124%</b><span>Mutual fund money as a share of the economy: India vs the US</span></div>
+<div><button class="src" type="button" data-src="Domestic institutions bought about ₹8.5 lakh crore of shares in FY26 while foreign investors sold about ₹1.8 lakh crore (Economic Survey 2026 / exchange data)." aria-label="Source">i</button><b>₹8.5 L cr</b><span>Indians put into the market in FY26, almost 5× what foreign investors pulled out</span></div>
+<div><button class="src" type="button" data-src="AMFI monthly data: SIP inflows were ₹32,160 crore in October 2026." aria-label="Source">i</button><b>₹32,160 cr</b><span>went into SIPs in Oct 2026 alone. The quiet revolution is monthly.</span></div>
+</div>
+<div class="mini sticker" id="miniCalc">
+<div class="mini-top"><span>Try it: invest every month</span><b id="miniAmtO">₹2,000</b></div>
+<input type="range" id="miniAmt" min="500" max="25000" step="500" value="2000" aria-label="Monthly SIP">
+<div class="mini-yrs" role="group" aria-label="For how long"><button type="button" data-y="10">10 yrs</button><button type="button" data-y="20" aria-pressed="true">20 yrs</button><button type="button" data-y="30">30 yrs</button></div>
+<div class="mini-out"><span>could become</span><div class="big" id="miniBig">₹0</div><small id="miniPut">You put in ₹0</small></div>
+<a class="more" href="#/grow" data-go="grow">Open the full calculator →</a>
+<p class="note" style="font-size:11.5px;margin:6px 0 0">At an assumed 12% a year. An illustration, not a promise.</p>
 </div>
 <p class="why-punch">When Indians own Indian companies, India's growth stays home. One SIP at a time.</p>
 <div class="cta"><a class="btn pri" href="#/india" data-go="india">See the full story</a><a class="btn ghost" href="#/grow" data-go="grow">What can ₹500 a month do?</a></div>
 <p class="note" style="font-size:12px;margin-top:8px">Sources (AMFI, Economic Survey 2026, household-asset estimates) are on the Why India invests page. Education, not advice.</p>
 
+<div class="byte sticker" id="byte">
+<div class="byte-h"><span>Daily money byte</span><b id="byteStreak"></b></div>
+<p class="byte-q" id="byteQ"></p>
+<div class="byte-opts" id="byteOpts"></div>
+<p class="byte-a" id="byteA" hidden></p>
+<p class="note" style="font-size:11.5px;margin:8px 0 0" id="byteNote">One a day. Miss a day? You get one free skip a week.</p>
+</div>
 <h2 class="gz-h">What's stopping us</h2>
 <div class="gz-grid">
 <div class="gz-card"><b>Salary arrives like a guest.</b><p>And leaves like it owes rent.</p></div><div class="gz-card"><b>Finance is explained like T&amp;Cs.</b><p>Everyone scrolls. Nobody reads.</p></div>
@@ -1060,17 +1109,28 @@ img,svg,canvas,video{max-width:100%}
 <p class="lede">The checks an adviser runs before any advice. Two minutes.</p>
 <div class="hc-grid">
 <form class="sticker hc-in" id="hcForm" onsubmit="return false">
+<div class="hs-top"><span id="hsCount">Step 1 of 4</span><div class="bs-dots"><i></i><i></i><i></i><i></i></div></div>
+<div class="hs" data-h="1"><p class="bs-q">You and your pay</p>
 <div class="row"><label class="f">Your age<input type="number" id="hcAge" min="16" max="90" value="25" inputmode="numeric"></label>
 <label class="f">Take-home pay a month<input type="number" id="hcInc" min="0" max="10000000000" step="1000" value="50000" inputmode="numeric"></label></div>
+</div>
+<div class="hs" data-h="2"><p class="bs-q">What goes out every month</p>
 <div class="row"><label class="f">Living expenses a month<small>rent, food, bills, fun; not EMIs</small><input type="number" id="hcExp" min="0" max="10000000000" step="1000" value="30000" inputmode="numeric"></label>
 <label class="f">Loan EMIs a month<small>all loans together</small><input type="number" id="hcEmi" min="0" max="10000000000" step="500" value="0" inputmode="numeric"></label></div>
+</div>
+<div class="hs" data-h="3"><p class="bs-q">What you have saved</p>
 <div class="row"><label class="f">Cash you can reach fast<small>savings account, short FDs, liquid funds</small><input type="number" id="hcCash" min="0" max="10000000000" step="5000" value="60000" inputmode="numeric"></label>
 <label class="f">Other investments<small>funds, shares, PF, PPF, gold</small><input type="number" id="hcInv" min="0" max="10000000000" step="5000" value="40000" inputmode="numeric"></label></div>
+</div>
+<div class="hs" data-h="4"><p class="bs-q">Debts and safety nets</p>
 <div class="row"><label class="f">Costly debt owed<small>credit cards, personal loans</small><input type="number" id="hcHi" min="0" max="10000000000" step="1000" value="0" inputmode="numeric"></label>
 <label class="f">Other loans owed<small>home, car, education</small><input type="number" id="hcLo" min="0" max="10000000000" step="10000" value="0" inputmode="numeric"></label></div>
 <fieldset><legend>People who depend on your income</legend><div class="opts" id="hcDep"></div></fieldset>
 <fieldset><legend>Your own health insurance?</legend><div class="opts" id="hcHealth"></div></fieldset>
-<p class="note" style="margin:0">Nothing you type leaves your browser.</p>
+</div>
+<div class="bs-nav hs-nav"><button type="button" class="btn ghost" id="hsBack">Back</button><button type="button" class="btn pri" id="hsNext">Next</button></div>
+<div class="hs-done"><button type="button" class="btn ghost" id="hsEdit">Change answers</button></div>
+<p class="note" style="margin:10px 0 0">Nothing you type leaves your browser.</p>
 </form>
 <div class="sticker hc-out" aria-live="polite">
 <div class="hc-score"><div class="hc-ring" id="hcRing" style="--p:0%"><span id="hcPts">0</span></div><div><b id="hcHead">Your money health</b><span class="note" id="hcSub"></span><span class="note" id="hcBreak" style="display:block;font-size:12.5px;margin-top:4px"></span></div></div>
@@ -1272,6 +1332,7 @@ img,svg,canvas,video{max-width:100%}
 <h3>Load your statement (CAS)</h3>
 <ol class="mf-steps"><li>Ask <a href="https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement" target="_blank" rel="noopener">CAMS</a> or <a href="https://www.mfcentral.com" target="_blank" rel="noopener">MF Central</a> for a <b>Detailed</b> CAS. It lands in your email in minutes.</li><li>Pick the PDF here and type the password you set.</li></ol>
 <label class="mf-file"><input type="file" id="mfFile" accept="application/pdf,.pdf"><span id="mfFileName">Choose CAS PDF</span></label>
+<details class="why-ask"><summary>Why do we ask for the password?</summary><p>Your CAS is locked with a password you chose when you requested it. Your phone uses it to open the file right here, the same way a PDF app would. The password and the file never leave this screen, aren't stored, and nothing is sent to Nivesho or anyone else.</p></details>
 <label class="fx-f">PDF password<input type="password" id="mfPw" autocomplete="off" placeholder="The password you chose"></label>
 <button class="btn pri" id="mfRead" type="button">Show my funds</button>
 <p class="note" id="mfMsg"></p>
@@ -1318,6 +1379,7 @@ img,svg,canvas,video{max-width:100%}
 </div></footer>
 <div class="tabbar" id="tabbar" role="navigation" aria-label="Main"><a href="#/home" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span>Home</span></a><a href="#/grow" data-go="grow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M6 16l4-5 3.5 3L19 7"/><path d="M15 7h4v4"/></svg><span>Calculate</span></a><a href="#/bot" data-go="bot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/></svg><span>Bot</span></a><a href="#/me" data-go="me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M8 15h4"/></svg><span>My funds</span></a><button type="button" id="tabMore" aria-label="More pages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg><span>More</span></button></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="sheet" id="srcSheet" role="dialog" aria-label="Source" hidden><b>Where this comes from</b><p id="srcText"></p><button class="btn ghost" id="srcClose" type="button">Got it</button></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1556,7 +1618,7 @@ $('pq-n').textContent='Question '+(pqStep+1)+' of '+Q.length;$('pq-q').textConte
 $('pq-opts').innerHTML=opts.map((o,i)=>`<button data-i="${i}">${esc(o[0])}</button>`).join('');}
 function extra(){const name=($('pq-nm').value||'').trim().slice(0,16);return {title:cur.title,move:cur.move,v:cur.v,name,code:code(cur.seed+'|'+name.toLowerCase())}}
 function redraw(){if(!cur)return;const x=extra();drawCard($('pq-card'),cur.key,cur.traits,1,x);$('pq-code').textContent=x.code}
-function pqResult(){cur=pick(pqA);const p=P[cur.key];redraw();
+function pqResult(){cur=pick(pqA);const p=P[cur.key];try{localStorage.setItem('nv-pq',JSON.stringify({k:cur.key,n:p.name,t:Date.now()}))}catch(e){}redraw();
 $('pq-name').textContent=p.name.replace('The ','The '+cur.title+' ');$('pq-tag').textContent=p.tag;$('pq-sup').textContent=p.sup;$('pq-move').textContent=cur.move;$('pq-wat').textContent=p.wat;$('pq-mean').textContent=p.mean;
 $('pq-quiz').hidden=true;$('pq-res').hidden=false;$('pq-fan').hidden=true;$('pq-card').hidden=false;
 $('quiz').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});clear('quiz')}
@@ -1664,6 +1726,7 @@ function hcRun(){
  st.push([hl?'ok':'','Health cover',hl?'In place. Check it still covers your whole family.':'A cover of your own matters; work cover ends with the job. One hospital stay can wipe out years of SIPs.']);
  if(dep)st.push(['','Life cover',`People depend on your income. A plain term plan is the usual protection; a common rule of thumb is about 10× yearly pay (${inr(inc*120)}) plus any loans.`]);
  st.push([efGap||hi?'':'ok','Start your SIPs',efGap||hi?'Once the steps above are done, put the monthly surplus into SIPs for your goals.':`You're ready. ${inr(free)} a month can go into SIPs for your goals.`]);
+ try{localStorage.setItem('nv-hc',JSON.stringify({pts,free,efGap,hi,months:Math.min(months,99),top:(st.find(x=>x[0]!=='ok')||[])[1]||'',t:Date.now()}))}catch(e){}
  $('hcSteps').innerHTML=st.map(s=>`<li class="${s[0]}"><span><b>${esc(s[1])}</b>${esc(s[2])}</span></li>`).join('');
  const amt=Math.min(50000,Math.max(500,Math.round(Math.max(free,0)/500)*500));
  $('hcGo').textContent=free>0?`See a sample plan for ₹${amt.toLocaleString('en-IN')}/month ↓`:'See how the sample plan works ↓';
@@ -2041,6 +2104,66 @@ $('mfClear').addEventListener('click',()=>{P={funds:[],asof:null};try{localStora
 let namesDone=false;function loadNames(){if(namesDone)return;namesDone=true;fetch('funddata.json').then(r=>r.json()).then(d=>{const rows=d.rows||[];$('mfNames').innerHTML=rows.slice(0,800).map(r=>`<option value="${esc(String(r[0]||r.name||''))}">`).join('')}).catch(()=>{})}
 render();
 }
+}
+
+/* ===== Round 4 ===== */
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=v=>{const a=Math.abs(v);if(a>=1e7)return '₹'+(a/1e7).toFixed(2)+' crore';if(a>=1e5)return '₹'+(a/1e5).toFixed(2)+' lakh';return '₹'+Math.round(a).toLocaleString('en-IN')};
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+/* 1. mini calculator */
+if($('miniCalc')){let yrs=20;const run=()=>{const m=+$('miniAmt').value,i=Math.pow(1.12,1/12)-1,n=yrs*12,v=m*((Math.pow(1+i,n)-1)/i)*(1+i);
+ $('miniAmtO').textContent='₹'+m.toLocaleString('en-IN')+'/mo';window.nvCount?nvCount($('miniBig'),v,inr):($('miniBig').textContent=inr(v));$('miniPut').textContent=`You put in ${inr(m*n)} · growth on top ${inr(v-m*n)}`};
+ $('miniAmt').addEventListener('input',run);document.querySelectorAll('.mini-yrs button').forEach(b=>b.addEventListener('click',()=>{yrs=+b.dataset.y;document.querySelectorAll('.mini-yrs button').forEach(x=>x.setAttribute('aria-pressed',x===b));run()}));run()}
+/* 3. source sheet */
+document.addEventListener('click',e=>{const b=e.target.closest('.src');if(b){$('srcText').textContent=b.dataset.src;$('srcSheet').hidden=false;e.stopPropagation();return}
+ if(!$('srcSheet').hidden&&!e.target.closest('#srcSheet'))$('srcSheet').hidden=true});
+$('srcClose')?.addEventListener('click',()=>$('srcSheet').hidden=true);
+/* 2. health check steps */
+const hf=$('hcForm');if(hf){const grid=hf.closest('.hc-grid');
+ const go=n=>{hf.dataset.h=n;if(n!=='done'){$('hsCount').textContent=`Step ${n} of 4`;$('hsNext').textContent=n===4?'See my score':'Next'}
+  grid.classList.toggle('hs-finished',n==='done');if(n==='done'&&matchMedia('(max-width:900px)').matches)setTimeout(()=>grid.querySelector('.hc-out').scrollIntoView({behavior:'smooth',block:'start'}),60);put('nv-hc-done',n==='done'?1:0)};
+ $('hsNext').addEventListener('click',()=>{const n=+hf.dataset.h;go(n>=4?'done':n+1)});$('hsBack').addEventListener('click',()=>{const n=+hf.dataset.h;if(n>1)go(n-1)});$('hsEdit').addEventListener('click',()=>go(1));
+ go(get('nv-hc-done')?'done':1)}
+/* 4. for-you card */
+function forYou(){const box=$('forYou');if(!box||get('nv-fy-hide')===new Date().toDateString())return;const items=[];
+ const pf=get('nv-portfolio');if(pf&&pf.funds&&pf.funds.length){const v=pf.funds.reduce((s,f)=>s+(f.value||0),0),c=pf.funds.reduce((s,f)=>s+(f.cost||0),0);items.push(['#/me',`Your funds: ${inr(v)}`,`${v>=c?'+':''}${inr(v-c)} on ${inr(c)} invested`])}
+ const hc=get('nv-hc');if(hc&&get('nv-hc-done')){items.push(['#/you',`Money health: ${hc.pts}/100`,hc.top?`Next step: ${hc.top}`:'All basics done. Time for SIPs.'])}
+ const pq=get('nv-pq');if(pq&&pq.n){items.push(['#/bot',`You're ${pq.n}`,'See a sample plan that fits you'])}
+ if(!pf&&!(hc&&get('nv-hc-done')))items.push(['#/you','2-minute money health check','Find your first fix']);
+ const hcd=hc&&get('nv-hc-done');if(!items.length||(!(pf&&pf.funds&&pf.funds.length)&&!hcd&&!(pq&&pq.n)))return;
+ $('fyList').innerHTML=items.map(x=>`<li><a href="${x[0]}" data-go="${x[0].slice(2)}"><div>${esc(x[1])}<span>${esc(x[2])}</span></div></a></li>`).join('');box.hidden=false}
+$('fyHide')?.addEventListener('click',()=>{put('nv-fy-hide',new Date().toDateString());$('forYou').hidden=true});
+forYou();window.addEventListener('hashchange',()=>{if(location.hash==='#/home'||location.hash==='')forYou()});
+/* 5. daily money byte */
+const BYTES=[
+['What does SIP stand for?',['Systematic Investment Plan','Stock Investment Program','Savings Interest Plan'],0,'A SIP puts a fixed amount into a fund every month, so you buy more units when prices are low.'],
+['Same fund, same return. Which plan leaves you more money?',['Direct plan','Regular plan'],0,'Regular plans pay a distributor commission every year, so they cost more. Over 20 years the gap adds up to lakhs.'],
+['The market falls 20%. What usually helps a SIP investor most?',['Keep the SIP going','Stop the SIP','Sell everything'],0,'Falling prices mean your SIP buys more units. People who kept going through 2020 came out far ahead.'],
+['How many months of expenses should an emergency fund cover?',['4 to 6 months','2 weeks','5 years'],0,'Enough to survive a job loss or a hospital bill without selling your investments at a bad time.'],
+['What is an expense ratio?',['The yearly fee a fund charges','A tax on profits','The fund\'s return'],0,'It is taken from the fund every year. 1% sounds small, but over decades it eats a big slice of your money.'],
+['An ELSS fund locks your money for how long?',['3 years','1 month','10 years'],0,'ELSS is the tax-saving fund. Each SIP instalment is locked for 3 years from the day it is invested.'],
+['What is NAV?',['Price of one unit of a fund','Number of investors','A fund\'s rating'],0,'NAV is the value of one unit. A high NAV does not mean a fund is expensive or better.'],
+['Starting a ₹2,000 SIP at 22 instead of 27 could mean how much more at 60 (at 12%)?',['About ₹68 lakh','About ₹68,000','About ₹6,800'],0,'Five extra years at the start are worth more than five at the end. That is compounding.'],
+['Which usually falls more in a crash?',['Small cap funds','Liquid funds'],0,'Small companies grow faster but swing harder. Liquid funds barely move.'],
+['A WhatsApp group promises 5% a week. What is it?',['Almost certainly a scam','A great fund','A SEBI scheme'],0,'No real investment promises fixed weekly returns. Check SEBI registration before trusting anyone.'],
+['What does a multi asset fund hold?',['Shares, bonds and gold','Only shares','Only cash'],0,'At least three kinds of assets in one fund, so a fall in one hurts less.'],
+['Credit card or personal-loan debt usually costs how much a year?',['Often 15–40%','Around 4%','Nothing'],0,'More than any fund can reliably earn. Paying it off is the best "return" you can get.'],
+['What is a CAS?',['One statement of all your funds','A type of fund','A tax form'],0,'A Consolidated Account Statement lists every fund you hold, across fund houses. CAMS and MF Central email it free.'],
+['A fund returned 40% last year. Should that alone make you buy it?',['No','Yes'],0,'Past returns don\'t predict future ones. Look at cost, consistency and how it held up in falls.']];
+const bx=$('byte');if(bx){const dayN=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);const q=BYTES[dayN%BYTES.length];
+ let st=get('nv-byte')||{last:0,streak:0,skips:[]};
+ const weekOf=d=>Math.floor((d+3)/7);
+ // streak still alive? yesterday answered, or one skip used this week
+ if(st.last&&st.last<dayN-1){const gap=dayN-1-st.last;const usedThisWeek=(st.skips||[]).some(d=>weekOf(d)===weekOf(dayN-1));if(gap===1&&!usedThisWeek){st.skips=(st.skips||[]).concat(dayN-1)}else st.streak=0;put('nv-byte',st)}
+ const showStreak=()=>{$('byteStreak').textContent=st.streak?`${st.streak}-day streak`:''};
+ $('byteQ').textContent=q[0];$('byteOpts').innerHTML=q[1].map((o,i)=>`<button type="button" data-i="${i}">${esc(o)}</button>`).join('');
+ const reveal=pick=>{bx.querySelectorAll('.byte-opts button').forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add('right');else if(i===pick)b.classList.add('wrong')});$('byteA').textContent=(pick===q[2]?'Correct. ':'Not quite. ')+q[3];$('byteA').hidden=false;$('byteNote').textContent='Come back tomorrow for the next one.'};
+ if(st.last===dayN)reveal(st.pick??q[2]);
+ $('byteOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;if(st.last!==dayN){st.streak=(st.last===dayN-1||(st.skips||[]).includes(dayN-1))?st.streak+1:1;st.last=dayN;st.pick=i;put('nv-byte',st)}reveal(i);showStreak();$('byteStreak').classList.remove('pop');void $('byteStreak').offsetWidth;$('byteStreak').classList.add('pop')});
+ showStreak()}
 }
 </script>
 </body>
