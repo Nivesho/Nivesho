@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light">
 <title>Nivesho SIP Guide</title>
 <meta name="description" content="Mutual funds explained for first-time investors in India: SIP calculator, cost of waiting, crash test, money personality quiz and a facts-only fund explorer.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23047857%22/%3E%3Cpath%20d%3D%22M9.5%2022.5V10.5L20.5%2022.5V9%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M17.2%2011.6L20.5%208.3L23.8%2011.6%22%20fill%3D%22none%22%20stroke%3D%22%23a7f3d0%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Unbounded:wght@800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
@@ -739,6 +741,33 @@ footer p b{color:#e2e8f0}
 /* cards and buttons: smoother motion */
 .btn,.chip,.go,.gz-pages a,.dlinks a,.pgnext a,.answers button{transition:transform .18s var(--ease),box-shadow .18s var(--ease),background-color .18s,border-color .18s,color .18s!important}
 .pgnext a{box-shadow:var(--sh)}
+
+/* ===== ROUND 2: logo, calculator, bot steps (1 Dec 2026) ===== */
+.logo{font-weight:700!important;letter-spacing:-.035em!important;text-transform:lowercase;display:inline-flex!important;align-items:center;gap:9px}
+.logo::before{content:""!important;width:28px!important;height:28px!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23047857%22/%3E%3Cpath%20d%3D%22M9.5%2022.5V10.5L20.5%2022.5V9%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M17.2%2011.6L20.5%208.3L23.8%2011.6%22%20fill%3D%22none%22%20stroke%3D%22%23a7f3d0%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center/contain no-repeat!important;flex:none}
+.adv{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--tint)}
+.adv summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 0;cursor:pointer;font-weight:600;color:var(--soft)}
+.adv summary::-webkit-details-marker{display:none}
+.adv summary b{color:var(--ink);font-weight:600}.adv summary b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:10px;border-right:2px solid #94a3b8;border-bottom:2px solid #94a3b8;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.adv[open] summary b::after{transform:translateY(1px) rotate(-135deg)}
+.adv[open]{padding-bottom:12px}
+#resBig{font-variant-numeric:tabular-nums}
+#botStepper .bs-step{display:none}
+#botStepper[data-step="1"] .bs-step[data-s="1"],#botStepper[data-step="2"] .bs-step[data-s="2"],#botStepper[data-step="3"] .bs-step[data-s="3"]{display:block;animation:pgIn .28s var(--ease,ease) both}
+.bs-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font:600 12px Inter,sans-serif;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
+.bs-dots{display:flex;gap:6px}.bs-dots i{width:22px;height:4px;border-radius:4px;background:#e2e8f0;transition:background .2s}
+#botStepper[data-step="1"] .bs-dots i:nth-child(-n+1),#botStepper[data-step="2"] .bs-dots i:nth-child(-n+2),#botStepper[data-step="3"] .bs-dots i,#botStepper[data-step="done"] .bs-dots i{background:var(--acc)}
+.bs-q{font:600 18px/1.35 "Instrument Sans",Inter,sans-serif;color:var(--ink);margin:0 0 12px}
+#botStepper legend{font:600 18px/1.35 "Instrument Sans",Inter,sans-serif!important;color:var(--ink)!important;margin-bottom:10px}
+.bs-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+#botStepper[data-step="1"] #bsBack{visibility:hidden}
+.bs-done{display:none}
+#botStepper[data-step="done"] .bs-done{display:block}
+#botStepper[data-step="done"] .bs-nav,#botStepper[data-step="done"] .bs-top span{display:none}
+#botStepper[data-step="done"] .bs-top{justify-content:flex-end}
+.bs-done .bs-q{font-size:16px;font-weight:500;color:var(--soft)}
+.bs-done .bs-q b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.bot-grid:not(.bs-finished) .bot-out{display:none}}
 </style>
 </head>
 <body>
@@ -859,9 +888,10 @@ footer p b{color:#e2e8f0}
 <div class="chips" id="goals"></div>
 </div>
 <div class="field"><label for="yrs">For how long <output id="yrsO"></output></label><input type="range" id="yrs" min="1" max="40" step="1" value="10"></div>
+<details class="adv" id="calcAdv"><summary><span>Assumptions</span><b id="advSum">12% a year</b></summary>
 <div class="field"><label for="ret">Assumed yearly return <output id="retO"></output></label><input type="range" id="ret" min="4" max="15" step="0.5" value="12"></div>
 <div class="chips" id="rets"></div>
-<p class="note" style="margin-top:10px">Returns are assumptions, not promises. Equity funds can fall 20–30% in a bad year.</p>
+<p class="note" style="margin-top:10px">Returns are assumptions, not promises. Equity funds can fall 20–30% in a bad year.</p></details>
 <button class="linkbtn" id="reset">Reset</button>
 </div>
 </div>
@@ -1001,13 +1031,11 @@ footer p b{color:#e2e8f0}
 <section class="band" id="bot" data-page="bot"><div class="wrap">
 <span class="lvl">Preview · The Nivesho bot</span>
 <h2>Meet the bot. <em>Your fund mix in 30 seconds.</em></h2>
-<p class="lede">Tell it your goal. It builds a mix of funds that don't overlap. This is exactly how it will look. Fund names stay hidden until we're SEBI-registered.</p>
+<p class="lede">Tell it your goal. It builds a mix of funds that don't overlap. </p>
 <div class="bot-grid">
 <form class="sticker bot-in" id="botForm" onsubmit="return false">
-<fieldset><legend>What are you investing for?</legend><div class="opts" id="botGoal"></div></fieldset>
-<div class="field" style="margin-top:0"><label for="botYrs">When you'll need the money <output id="botYrsO"></output></label><input type="range" id="botYrs" min="1" max="30" step="1" value="10"></div>
-<div class="field"><label for="botAmt">Monthly SIP <output id="botAmtO"></output></label><input type="range" id="botAmt" min="500" max="50000" step="500" value="3000"></div>
-<fieldset><legend>Your investments fall 20% in a month. You…</legend><div class="opts" id="botRisk"></div></fieldset>
+<div id="botStepper" data-step="1"><div class="bs-top"><span id="bsCount">Question 1 of 3</span><div class="bs-dots"><i></i><i></i><i></i></div></div><div class="bs-step" data-s="1"><fieldset><legend>What are you investing for?</legend><div class="opts" id="botGoal"></div></fieldset></div><div class="bs-step" data-s="2"><p class="bs-q">When do you need it, and how much a month?</p><div class="field" style="margin-top:0"><label for="botYrs">When you'll need the money <output id="botYrsO"></output></label><input type="range" id="botYrs" min="1" max="30" step="1" value="10"></div>
+<div class="field"><label for="botAmt">Monthly SIP <output id="botAmtO"></output></label><input type="range" id="botAmt" min="500" max="50000" step="500" value="3000"></div></div><div class="bs-step" data-s="3"><fieldset><legend>Your investments fall 20% in a month. You…</legend><div class="opts" id="botRisk"></div></fieldset></div><div class="bs-nav"><button type="button" class="btn ghost" id="bsBack">Back</button><button type="button" class="btn pri" id="bsNext">Next</button></div><div class="bs-done"><p class="bs-q" id="bsRecap"></p><button type="button" class="btn ghost" id="bsEdit">Change answers</button></div></div>
 <p class="note" style="margin:0">Nothing you pick here leaves your browser.</p>
 </form>
 <div class="sticker bot-out" aria-live="polite">
@@ -1231,8 +1259,8 @@ let m,step;
 if(mode==='sip'){m=+$('amt').value;step=+$('step').value;$('amtO').textContent='₹'+m.toLocaleString('en-IN')+'/mo';$('stepO').textContent=step+'%'}
 else{const goal=Math.max(0,+$('goal').value||0);m=Math.ceil(need(goal,yrs,ret)/10)*10;step=0}
 pts=sim(m,step,yrs,ret);const last=pts.at(-1),gain=last.v-last.i;
-if(mode==='sip'){$('resLabel').textContent='Value after '+yrs+(yrs===1?' year':' years');$('resBig').textContent=inr(last.v)}
-else{$('resLabel').textContent='Monthly SIP needed for '+inr(+$('goal').value||0)+' in '+yrs+(yrs===1?' year':' years');$('resBig').textContent='₹'+m.toLocaleString('en-IN')+'/mo'}
+if(mode==='sip'){$('resLabel').textContent='Value after '+yrs+(yrs===1?' year':' years');window.nvCount?nvCount($('resBig'),last.v,inr):$('resBig').textContent=inr(last.v)}
+else{$('resLabel').textContent='Monthly SIP needed for '+inr(+$('goal').value||0)+' in '+yrs+(yrs===1?' year':' years');window.nvCount?nvCount($('resBig'),m,v=>'₹'+Math.round(v).toLocaleString('en-IN')+'/mo'):$('resBig').textContent='₹'+m.toLocaleString('en-IN')+'/mo'}
 $('resFigs').innerHTML=`<div><b>${inr(last.i)}</b><span>You put in</span></div><div><b style="color:var(--grow)">${inr(gain)}</b><span>Growth on top</span></div><div><b>${last.i?(last.v/last.i).toFixed(2):'0'}×</b><span>Money multiplied</span></div>`;
 $('habitLine').textContent=habit!==null&&mode==='sip'&&m===habitAmt?H[habit][2]+' could grow to '+inr(last.v)+' in '+yrs+' years.':'';
 if(yrs>5){const late=sim(m,step,yrs-5,ret).at(-1);$('delay').innerHTML=`<b>Waiting 5 years costs ${esc(inr(last.v-late.v))}.</b> Starting the same SIP 5 years later ends at ${esc(inr(late.v))}. <a href="#wait">See the full cost of waiting ↓</a>`}
@@ -1449,14 +1477,14 @@ Promise.race([Promise.all(['800 60px Unbounded','700 40px Manrope','800 40px Man
 /* Meet the bot: sample plan by fund type, names hidden until SEBI registration */
 {
 const T={
- liq:{n:'Liquid fund',cat:'Liquid',r:6.5,c:'#c6f6dc',why:'Money you may need soon. Very low risk, and you can withdraw in a day.'},
- sd:{n:'Short duration debt fund',cat:'Short Duration',r:7,c:'#fff6c2',why:'Steadier than shares. Holds the part of the money that must not swing much.'},
- ch:{n:'Conservative hybrid fund',cat:'Conservative Hybrid',r:8,c:'#ffd9c2',why:'Mostly bonds with a small slice of shares, for a little growth without big falls.'},
- mul:{n:'Multi asset allocation fund',cat:'Multi Asset Allocation',r:9.5,c:'#ffe14d',why:'The cushion: shares, bonds and gold in one fund (at least 10% in each of 3+ asset classes). Every plan for 3+ years holds one, so a fall in any one asset hurts less.'},
- baf:{n:'Balanced advantage fund',cat:'Balanced Advantage',r:10,c:'#ffc2e0',why:'Moves between shares and bonds as markets get cheap or expensive, so falls hurt less.'},
- lc:{n:'Large cap fund',cat:'Large Cap',r:12,c:'#ff7a1a',why:'The core: a manager picks among India\'s 100 biggest companies, the steadiest part of the share market.'},
- flx:{n:'Flexi cap fund',cat:'Flexi Cap',r:12,c:'#8fd8ff',why:'A manager picks across company sizes. The bot picks one that shares few companies with the large cap fund.'},
- mid:{n:'Mid cap fund',cat:'Mid Cap',r:13,c:'#b9a6ff',why:'Faster-growing companies. Capped at 20% of the plan because they can fall 40% in bad years.'}
+ liq:{n:'Liquid fund',cat:'Liquid',r:6.5,c:'#d9f99d',why:'Money you may need soon. Very low risk, and you can withdraw in a day.'},
+ sd:{n:'Short duration debt fund',cat:'Short Duration',r:7,c:'#e2e8f0',why:'Steadier than shares. Holds the part of the money that must not swing much.'},
+ ch:{n:'Conservative hybrid fund',cat:'Conservative Hybrid',r:8,c:'#cbd5e1',why:'Mostly bonds with a small slice of shares, for a little growth without big falls.'},
+ mul:{n:'Multi asset allocation fund',cat:'Multi Asset Allocation',r:9.5,c:'#fcd34d',why:'The cushion: shares, bonds and gold in one fund (at least 10% in each of 3+ asset classes). Every plan for 3+ years holds one, so a fall in any one asset hurts less.'},
+ baf:{n:'Balanced advantage fund',cat:'Balanced Advantage',r:10,c:'#93c5fd',why:'Moves between shares and bonds as markets get cheap or expensive, so falls hurt less.'},
+ lc:{n:'Large cap fund',cat:'Large Cap',r:12,c:'#34d399',why:'The core: a manager picks among India\'s 100 biggest companies, the steadiest part of the share market.'},
+ flx:{n:'Flexi cap fund',cat:'Flexi Cap',r:12,c:'#5eead4',why:'A manager picks across company sizes. The bot picks one that shares few companies with the large cap fund.'},
+ mid:{n:'Mid cap fund',cat:'Mid Cap',r:13,c:'#a5b4fc',why:'Faster-growing companies. Capped at 20% of the plan because they can fall 40% in bad years.'}
 };
 const OV={'lc|flx':19,'lc|mid':4,'flx|mid':11,'lc|baf':15,'baf|flx':12,'baf|mid':4,'lc|mul':12,'flx|mul':10,'mid|mul':3,'baf|mul':9};
 const GOALS=[['Emergency fund',1],['Trip or bike',2],['Car',5],['House down payment',10],['Freedom by 40',15],['Retirement',25]];
@@ -1777,6 +1805,36 @@ $('tabMore')?.addEventListener('click',()=>$('menuBtn').click());
 const anim=()=>{document.querySelectorAll('[data-page]:not(.pg-off)').forEach(el=>{el.classList.remove('pg-anim');void el.offsetWidth;el.classList.add('pg-anim')})};
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#/'))anim()});
 $('fxB')?.addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr||tr.classList.contains('typ')||!matchMedia('(max-width:760px)').matches)return;tr.classList.toggle('open')});
+}
+
+/* ===== Round 2: count-up numbers, assumptions summary, bot steps ===== */
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cur=new WeakMap();
+window.nvCount=(el,to,fmt)=>{const from=cur.has(el)?cur.get(el):0;cur.set(el,to);if(reduce||!isFinite(from)||Math.abs(to-from)<1){el.textContent=fmt(to);return}
+ if(el._raf)cancelAnimationFrame(el._raf);const t0=performance.now(),d=Math.min(900,350+Math.abs(to-from)/Math.max(1,Math.abs(to))*600);
+ const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)el._raf=requestAnimationFrame(step)};el._raf=requestAnimationFrame(step)};
+const r=$('ret'),as=$('advSum');if(r&&as){const u=()=>{as.textContent=r.value+'% a year'};r.addEventListener('input',u);$('rets')?.addEventListener('click',()=>setTimeout(u,0));u()}
+if($('resBig')){const ev=new Event('input');($('amt')||$('yrs'))?.dispatchEvent(ev)}
+/* bot steps */
+const st=$('botStepper');if(st){
+ const grid=st.closest('.bot-grid');
+ const recap=()=>{const g=document.querySelector('#botGoal input:checked')?.parentElement?.textContent||'';const y=$('botYrsO')?.textContent||'';const a=$('botAmtO')?.textContent||'';const k=document.querySelector('#botRisk input:checked')?.parentElement?.textContent||'';
+  $('bsRecap').innerHTML=`<b>${g}</b> · ${y} · ${a} · if it falls 20%: <b>${k}</b>`};
+ const go=n=>{st.dataset.step=n;if(n!=='done')$('bsCount').textContent=`Question ${n} of 3`;$('bsNext').textContent=n===3?'See my plan':'Next';
+  if(n==='done'){recap();grid.classList.add('bs-finished');const out=grid.querySelector('.bot-out');if(matchMedia('(max-width:900px)').matches&&out)setTimeout(()=>out.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),60)}
+  else grid.classList.remove('bs-finished');try{localStorage.setItem('nv-bot-done',n==='done'?'1':'')}catch(e){}};
+ $('bsNext').addEventListener('click',()=>{const n=+st.dataset.step;go(n>=3?'done':n+1)});
+ $('bsBack').addEventListener('click',()=>{const n=+st.dataset.step;if(n>1)go(n-1)});
+ $('bsEdit').addEventListener('click',()=>go(1));
+ $('botGoal').addEventListener('click',e=>{if(e.target.closest('label')&&st.dataset.step==='1')setTimeout(()=>go(2),240)});
+ $('botRisk').addEventListener('click',e=>{if(!e.target.closest('label'))return;if(st.dataset.step==='3')setTimeout(()=>go('done'),240);else if(st.dataset.step==='done')setTimeout(recap,0)});
+ ['botYrs','botAmt'].forEach(id=>$(id)?.addEventListener('input',()=>{if(st.dataset.step==='done')recap()}));
+ $('hcGo')?.addEventListener('click',()=>go('done'));
+ let was='';try{was=localStorage.getItem('nv-bot-done')||''}catch(e){}
+ go(was?'done':1);
+}
 }
 </script>
 </body>
