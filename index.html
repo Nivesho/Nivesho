@@ -697,6 +697,48 @@ a:active,button:active,.opt:active span,.gz-pages a:active,.dlinks a:active,.gz-
 .hapt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
 @media(max-width:900px){.links{display:none!important}}
 @media(max-width:600px){nav .xp{display:none!important}.gz-h{margin-top:40px}}
+
+/* ===== WORLD-CLASS PASS (1 Dec 2026) ===== */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+html{-webkit-tap-highlight-color:transparent;scroll-behavior:auto}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:#a7f3d0}
+:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}
+.tabbar{display:none}
+@media(max-width:760px){
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.8) blur(16px);-webkit-backdrop-filter:saturate(1.8) blur(16px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border:0;background:none;color:#64748b;font:600 10.5px Inter,sans-serif;text-decoration:none;letter-spacing:.01em;cursor:pointer}
+ .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease)}
+ .tabbar a.on{color:var(--acc)}.tabbar a.on svg{transform:translateY(-1px) scale(1.06);stroke-width:2.2}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+ nav .menubtn{display:none}
+ .tick{display:none}
+ section.band,header.band{padding-top:40px!important;padding-bottom:40px!important}
+ .lvl{font-size:11px!important}
+}
+/* page transitions */
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pg-anim{animation:pgIn .32s var(--ease) both}
+@media(prefers-reduced-motion:reduce){.pg-anim{animation:none}}
+/* compact fund explorer on phones: name, 3-yr return and cost; tap a row for the rest */
+@media(max-width:760px){
+ .fx tbody tr:not(.typ){cursor:pointer;position:relative;padding-right:34px}
+ .fx tbody tr:not(.typ):not(.open) td:nth-child(2),.fx tbody tr:not(.typ):not(.open) td:nth-child(4),.fx tbody tr:not(.typ):not(.open) td:nth-child(5),.fx tbody tr:not(.typ):not(.open) td:nth-child(6){display:none!important}
+ .fx tbody tr:not(.typ)::after{content:"";position:absolute;right:14px;top:22px;width:8px;height:8px;border-right:2px solid #94a3b8;border-bottom:2px solid #94a3b8;transform:rotate(45deg);transition:transform .2s var(--ease)}
+ .fx tbody tr.open::after{transform:rotate(-135deg);top:26px}
+ .fx tbody tr.open{background:var(--tint)}
+ .fx-key,#fxNote{font-size:12px!important}
+}
+/* jargon deck: smaller cards, two per row on phones */
+@media(max-width:760px){.deck{grid-template-columns:1fr 1fr!important;gap:10px!important}.card{min-height:150px!important}.front b,.front h3{font-size:17px!important}}
+/* footer: calmer, readable */
+footer{padding-top:28px!important;padding-bottom:28px!important}
+footer p{font-size:12.5px!important;line-height:1.6!important;color:#94a3b8!important;margin:0 0 10px!important}
+footer p b{color:#e2e8f0}
+/* cards and buttons: smoother motion */
+.btn,.chip,.go,.gz-pages a,.dlinks a,.pgnext a,.answers button{transition:transform .18s var(--ease),box-shadow .18s var(--ease),background-color .18s,border-color .18s,color .18s!important}
+.pgnext a{box-shadow:var(--sh)}
 </style>
 </head>
 <body>
@@ -835,7 +877,7 @@ a:active,button:active,.opt:active span,.gz-pages a:active,.dlinks a:active,.gz-
 <section class="band wait" id="wait" data-page="grow"><div class="wrap">
 <span class="lvl" data-k="wait">Level 2 · Cost of waiting</span>
 <h2 id="waitHead">Wait 5 years and you lose <em>₹0</em></h2>
-<p style="font-size:18px;font-weight:500">Same SIP, same fund, same return. The only difference is the year you start. Compounding rewards the early years most, so every year you wait cuts the most powerful years off the end.</p>
+<p style="font-size:18px;font-weight:500">Same SIP, same return. Only the start year changes.</p>
 <div class="wgrid">
 <div class="sticker">
 <div class="field"><label for="wAge">Your age now <output id="wAgeO"></output></label><input type="range" id="wAge" min="18" max="40" step="1" value="22"></div>
@@ -856,7 +898,7 @@ a:active,button:active,.opt:active span,.gz-pages a:active,.dlinks a:active,.gz-
 <div>
 <span class="lvl" data-k="crash">Level 3 · Crash test</span>
 <h2>The market just fell 35%. What do you do?</h2>
-<p>Play three years of a made-up market that crashes and recovers. Your SIP is ₹1,000 a month. Pick a move, press play, and compare how each choice ends.</p>
+<p>A made-up market crashes and recovers. Pick a move, press play.</p>
 <div class="chips" id="moves" role="group" aria-label="Your move during the crash"></div>
 <div class="ctrl"><button class="play" id="playBtn">▶ Play 3 years</button></div>
 <p class="note">Illustrative price path, not real fund data. Real crashes can be deeper or last longer.</p>
@@ -873,7 +915,7 @@ a:active,button:active,.opt:active span,.gz-pages a:active,.dlinks a:active,.gz-
 <div class="pq-grid">
 <div>
 <h2>What kind of investor are you, <em>really?</em></h2>
-<p>Seven everyday questions. You get a money personality card made for your story, with a title, colours and a card code nobody else has.</p>
+<p>Seven quick questions. One shareable card that's only yours.</p>
 <div id="pq-start"><button class="play" id="pq-go">Find my card</button><p class="note" style="margin-top:12px">About a minute. Zero jargon.</p></div>
 <div id="pq-quiz" class="sticker quizbox" hidden>
 <div class="dots" id="pq-dots"></div>
@@ -906,7 +948,7 @@ a:active,button:active,.opt:active span,.gz-pages a:active,.dlinks a:active,.gz-
 <section class="band" id="funds" data-page="learn"><div class="wrap">
 <span class="lvl" data-k="funds">Level 5 · Fund types</span>
 <h2>Which funds fit when you need the money?</h2>
-<p>Tap when you'll need the money. Funds that don't fit fade out. Every fund also shows SEBI's risk label, from Low to Very High.</p>
+<p>Tap when you'll need the money. Funds that don't fit fade out.</p>
 <div class="chips" id="horizons" role="group" aria-label="When you need the money"></div>
 <div class="funds" id="fundGrid"></div>
 </div></section>
@@ -914,7 +956,7 @@ a:active,button:active,.opt:active span,.gz-pages a:active,.dlinks a:active,.gz-
 <section class="band" id="explorer" data-page="learn" style="border-top:1px solid var(--line)"><div class="wrap">
 <span class="lvl">New · Fund explorer</span>
 <h2>Look up any fund. <em>Just the facts.</em></h2>
-<p class="lede" id="fxLede">Every direct-plan fund we track, with numbers our research engine works out from official AMFI data. No ratings, no tips: see how a fund has done next to the typical fund of the same type.</p>
+<p class="lede" id="fxLede">Every direct-plan fund, from official AMFI data. Compare any fund with the typical fund of its type.</p>
 <div class="fx-ctrl">
 <label class="fx-f">Search a fund or fund house<input type="search" id="fxQ" placeholder="e.g. Parag Parikh, Nifty 50, HDFC" autocomplete="off"></label>
 <label class="fx-f">Fund type<select id="fxCat"></select></label>
@@ -925,13 +967,13 @@ a:active,button:active,.opt:active span,.gz-pages a:active,.dlinks a:active,.gz-
 <div class="fx-foot"><button class="go" id="fxMore" hidden>Show more funds</button><span class="note" id="fxCount"></span></div>
 <div class="fx-key"><span><i class="up">▲</i> clearly better than the typical fund of its type</span><span><i class="dn">▼</i> clearly worse</span></div>
 <p class="note" id="fxNote" style="max-width:none;margin-top:14px"></p>
-<div class="callout" style="margin-top:18px"><b>The full Nivesho Score is coming in 2027.</b> Our engine also rates every fund on consistency, protection in falls, skill, cost and the SIP experience. We'll show those scores and personal picks once we're SEBI-registered.</div>
+<div class="callout" style="margin-top:18px"><b>Nivesho Score arrives in 2027</b>, once we're SEBI-registered.</div>
 </div></section>
 
 <section class="band" id="health" data-page="you"><div class="wrap">
 <span class="lvl">New · Money health check</span>
 <h2>Is your money <em>ready to invest?</em></h2>
-<p class="lede">The same checks a SEBI-registered adviser runs before any advice: how much you save, how long your cash would last, how heavy your EMIs are, and what to fix first. Two minutes, plain numbers.</p>
+<p class="lede">The checks an adviser runs before any advice. Two minutes.</p>
 <div class="hc-grid">
 <form class="sticker hc-in" id="hcForm" onsubmit="return false">
 <div class="row"><label class="f">Your age<input type="number" id="hcAge" min="16" max="90" value="25" inputmode="numeric"></label>
@@ -959,7 +1001,7 @@ a:active,button:active,.opt:active span,.gz-pages a:active,.dlinks a:active,.gz-
 <section class="band" id="bot" data-page="bot"><div class="wrap">
 <span class="lvl">Preview · The Nivesho bot</span>
 <h2>Meet the bot. <em>Your fund mix in 30 seconds.</em></h2>
-<p class="lede">Tell it your goal. It builds a mix of funds that don't hold the same companies, picked only from funds with a long track record and low costs. This is exactly how it will look. Fund names stay hidden until we're SEBI-registered.</p>
+<p class="lede">Tell it your goal. It builds a mix of funds that don't overlap. This is exactly how it will look. Fund names stay hidden until we're SEBI-registered.</p>
 <div class="bot-grid">
 <form class="sticker bot-in" id="botForm" onsubmit="return false">
 <fieldset><legend>What are you investing for?</legend><div class="opts" id="botGoal"></div></fieldset>
@@ -1125,7 +1167,7 @@ a:active,button:active,.opt:active span,.gz-pages a:active,.dlinks a:active,.gz-
 <section class="band" id="jargon" data-page="learn"><div class="wrap">
 <span class="lvl" data-k="jargon">Level 6 · Jargon deck</span>
 <h2>Flip the words every fund app throws at you</h2>
-<p>Tap a card to flip it. Flip four to clear the level.</p>
+<p>Tap to flip. Flip four to clear the level.</p>
 <div class="deck" id="deck"></div>
 </div></section>
 
@@ -1143,6 +1185,7 @@ a:active,button:active,.opt:active span,.gz-pages a:active,.dlinks a:active,.gz-
 <p>Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
 <p>Prototype site, November 2026. Market figures as of their stated dates. Fund explorer data refreshes automatically every morning.</p>
 </div></footer>
+<div class="tabbar" id="tabbar" role="navigation" aria-label="Main"><a href="#/home" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span>Home</span></a><a href="#/grow" data-go="grow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M6 16l4-5 3.5 3L19 7"/><path d="M15 7h4v4"/></svg><span>Calculate</span></a><a href="#/you" data-go="you"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg><span>You</span></a><a href="#/bot" data-go="bot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/></svg><span>Bot</span></a><button type="button" id="tabMore" aria-label="More pages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg><span>More</span></button></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -1725,6 +1768,15 @@ const tap=()=>{const now=Date.now();if(now-last<40)return;last=now;try{if(naviga
 document.addEventListener('click',e=>{if(lab&&(e.target===lab||lab.contains(e.target)))return;if(e.target.closest('a,button,label,input,select,summary,[role=button],.chip,.opt,.answers button'))tap()},true);
 document.addEventListener('input',e=>{if(e.target.type==='range'){const st=+e.target.step||1,v=+e.target.value;if(Math.round(v/st)%5===0)tap()}},true);
 document.addEventListener('pointerup',e=>{if(e.target.type==='range')tap()},true);
+}
+
+/* ===== World-class pass: tab bar "More", page transition, explorer row toggle ===== */
+{
+const $=id=>document.getElementById(id);
+$('tabMore')?.addEventListener('click',()=>$('menuBtn').click());
+const anim=()=>{document.querySelectorAll('[data-page]:not(.pg-off)').forEach(el=>{el.classList.remove('pg-anim');void el.offsetWidth;el.classList.add('pg-anim')})};
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#/'))anim()});
+$('fxB')?.addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr||tr.classList.contains('typ')||!matchMedia('(max-width:760px)').matches)return;tr.classList.toggle('open')});
 }
 </script>
 </body>
