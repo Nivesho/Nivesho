@@ -692,6 +692,19 @@ section.band,header.band{scroll-margin-top:76px}
 .gz-pages a span{color:var(--soft);font-size:14.5px}
 @media(hover:hover){.gz-pages a:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(15,23,42,.3)}}
 .gz-sign{margin-top:28px;color:var(--soft);font-style:italic}
+.why-bar{display:flex;height:42px;border-radius:12px;overflow:hidden;margin:22px 0 8px;max-width:760px;background:#e2e8f0}
+.why-bar i{display:flex;align-items:center;justify-content:center;font:600 12px Inter,sans-serif;font-style:normal;color:#475569;white-space:nowrap;overflow:hidden;border-right:2px solid #fff}
+.why-bar i:nth-child(1){background:#e2e8f0}.why-bar i:nth-child(2){background:#fde68a}.why-bar i:nth-child(3){background:#cbd5e1}.why-bar i:nth-child(5){background:#f1f5f9;border-right:0}
+.why-bar i.me{background:var(--acc);animation:whyPulse 2.2s ease-in-out infinite}
+@keyframes whyPulse{50%{filter:brightness(1.25)}}
+.why-cap{margin:0 0 18px;font-size:14.5px;color:var(--soft)}.why-cap b{color:var(--acc)}
+.why-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:900px}
+.why-stats div{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;box-shadow:var(--sh)}
+.why-stats b{display:block;font:700 26px/1.1 "Instrument Sans",Inter,sans-serif;color:var(--ink);letter-spacing:-.02em}.why-stats b small{font-size:14px;color:var(--soft);font-weight:600}
+.why-stats span{display:block;margin-top:6px;font-size:13.5px;color:var(--soft);line-height:1.45}
+.why-punch{margin:22px 0 10px;font:600 20px/1.35 "Instrument Sans",Inter,sans-serif;color:var(--ink);max-width:640px}
+@media(max-width:600px){.why-stats{grid-template-columns:1fr;gap:10px}.why-stats div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:14px}.why-stats b{font-size:21px;min-width:7.2ch}.why-stats span{margin:0;font-size:13px}.why-bar i{font-size:10.5px}.why-punch{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.why-bar i.me{animation:none}}
 .gz-rules2{display:flex;flex-wrap:wrap;gap:8px}.gz-rules2 span{padding:8px 12px;border-radius:999px;background:var(--acct);color:var(--acc);font-weight:600;font-size:14px}
 .gz-card p{color:var(--soft)}
 @media(max-width:600px){.gz-grid{grid-template-columns:1fr 1fr;gap:10px}.gz-card{padding:14px}.gz-card b{font-size:15px}.gz-card p{font-size:13.5px}.gz-pages{grid-template-columns:1fr 1fr;gap:10px}.gz-pages a{padding:14px}.gz-pages a b{font-size:15.5px}.gz-pages a span{font-size:13px;line-height:1.4;display:block}.gz-h{margin:32px 0 12px}}
@@ -814,14 +827,23 @@ img,svg,canvas,video{max-width:100%}
 <div class="tick" aria-label="Sensex and Nifty 50 closing points, 27 November 2026"><div class="tick-track" id="tickTrack"></div></div>
 
 <section class="band gz" id="intro" data-page="home"><div class="wrap">
-<span class="motto">Investing, explained like you're smart</span>
-<h1>Your salary arrives like a guest and leaves like it owes rent. <em>Let's fix that.</em></h1>
-<p class="lede">No tips. No gurus. No "bro, trust me". Just the maths.</p>
-<div class="cta"><a class="btn pri" href="#/you" data-go="you">Take the 2-min quiz</a><a class="btn ghost" href="#/grow" data-go="grow">Try the calculator</a></div>
+<span class="motto">Our why</span>
+<h1>India is growing. Most Indians don't own a piece of it. <em>Let's change that.</em></h1>
+<p class="lede">Indian companies are some of the fastest-growing in the world. Yet only 5.7% of what Indian families own is in shares and funds.</p>
+<div class="why-bar" role="img" aria-label="Indian household wealth: property 47.6%, gold 24.2%, bank deposits 11.2%, shares and funds 5.7%, other 11.3%"><i style="width:47.6%">Property 48%</i><i style="width:24.2%">Gold 24%</i><i style="width:11.2%">FDs 11%</i><i class="me" style="width:5.7%"></i><i style="width:11.3%"></i></div>
+<p class="why-cap"><b>Shares &amp; funds: 5.7%</b> of household wealth. The growth of Indian companies mostly goes to someone else.</p>
+<div class="why-stats">
+<div><b>21% <small>vs</small> 124%</b><span>Mutual fund money as a share of the economy: India vs the US</span></div>
+<div><b>₹8.5 L cr</b><span>Indians put into the market in FY26, almost 5× what foreign investors pulled out</span></div>
+<div><b>₹32,160 cr</b><span>went into SIPs in Oct 2026 alone. The quiet revolution is monthly.</span></div>
+</div>
+<p class="why-punch">When Indians own Indian companies, India's growth stays home. One SIP at a time.</p>
+<div class="cta"><a class="btn pri" href="#/india" data-go="india">See the full story</a><a class="btn ghost" href="#/grow" data-go="grow">What can ₹500 a month do?</a></div>
+<p class="note" style="font-size:12px;margin-top:8px">Sources (AMFI, Economic Survey 2026, household-asset estimates) are on the Why India invests page. Education, not advice.</p>
 
-<h2 class="gz-h">The problem</h2>
+<h2 class="gz-h">What's stopping us</h2>
 <div class="gz-grid">
-<div class="gz-card"><b>Finance is explained like T&amp;Cs.</b><p>Everyone scrolls. Nobody reads.</p></div>
+<div class="gz-card"><b>Salary arrives like a guest.</b><p>And leaves like it owes rent.</p></div><div class="gz-card"><b>Finance is explained like T&amp;Cs.</b><p>Everyone scrolls. Nobody reads.</p></div>
 <div class="gz-card"><b>Advice comes from the wrong people.</b><p>Finfluencers, uncles, commission-hungry RMs.</p></div>
 <div class="gz-card"><b>Waiting is the costliest habit.</b><p>Starting 5 years late can cost ₹68 lakh.*</p></div>
 <div class="gz-card"><b>Panic-selling.</b><p>The only diet where wealth loses weight.</p></div>
@@ -840,7 +862,7 @@ img,svg,canvas,video{max-width:100%}
 <a href="#/safe" data-go="safe"><b>Stay safe</b><span>Spot the scam</span></a>
 </div>
 <p class="gz-sign">Compounding: the only relationship where staying longer pays off.</p>
-<p class="note" style="font-size:12px;margin-top:6px">*₹2,000/month from 22 vs 27, at an assumed 12% a year, by age 60. Education, not advice.</p>
+<p class="note" style="font-size:12px;margin-top:6px">*₹2,000/month from 22 vs 27, at an assumed 12% a year, by age 60.</p>
 </div></section>
 
 <header class="band intro" id="top" data-page="india"><div class="wrap">
