@@ -1722,13 +1722,15 @@ btn.addEventListener('click',()=>openM(btn.getAttribute('aria-expanded')!=='true
 $('menuClose').addEventListener('click',()=>openM(false));sc.addEventListener('click',()=>openM(false));
 dr.addEventListener('click',e=>{if(e.target.closest('a'))openM(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){openM(false);btn.focus()}});
-/* haptics: vibration on Android; on iPhone (iOS 17.4+) a hidden switch gives the system tap */
-const lab=document.createElement('label');lab.className='hapt';lab.setAttribute('aria-hidden','true');
-const sw=document.createElement('input');sw.type='checkbox';sw.setAttribute('switch','');sw.tabIndex=-1;lab.appendChild(sw);document.body.appendChild(lab);
-let last=0;
-const tap=()=>{const now=Date.now();if(now-last<40)return;last=now;try{if(navigator.vibrate){navigator.vibrate(8)}else{lab.click()}}catch(e){}};
-document.addEventListener('click',e=>{if(e.target===lab||e.target===sw)return;if(e.target.closest('a,button,label,input,select,summary,[role=button],.chip,.opt,.answers button'))tap()},true);
-document.addEventListener('change',e=>{if(e.target.type==='range')tap()},true);
+/* haptics: Android uses vibrate(); iPhone (iOS 18+) has no vibrate, but toggling a native <input switch>
+   through its label plays the system tap. A fresh hidden switch per tap, inside the user's own tap. */
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let last=0,lab=null;
+const tapIOS=()=>{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);lab=l;l.click();document.head.removeChild(l);lab=null};
+const tap=()=>{const now=Date.now();if(now-last<40)return;last=now;try{if(isIOS)tapIOS();else if(navigator.vibrate)navigator.vibrate(8)}catch(e){}};
+document.addEventListener('click',e=>{if(lab&&(e.target===lab||lab.contains(e.target)))return;if(e.target.closest('a,button,label,input,select,summary,[role=button],.chip,.opt,.answers button'))tap()},true);
+document.addEventListener('input',e=>{if(e.target.type==='range'){const st=+e.target.step||1,v=+e.target.value;if(Math.round(v/st)%5===0)tap()}},true);
+document.addEventListener('pointerup',e=>{if(e.target.type==='range')tap()},true);
 }
 </script>
 </body>
