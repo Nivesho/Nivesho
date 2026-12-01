@@ -655,17 +655,96 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 .btn:active,.play:active,.chip:active,.go:active,.sbtn:active,.answers button:active{transform:scale(.98)!important;box-shadow:none!important}
 .rip{opacity:.12!important}
 @media(max-width:600px){.sticker{box-shadow:var(--sh)!important}h1{font-size:clamp(32px,9vw,44px)!important}}
+
+/* ===== PAGES, MENU, INTRO (1 Dec 2026) ===== */
+[data-page].pg-off{display:none!important}
+section.band,header.band{scroll-margin-top:76px}
+.menubtn{display:inline-grid;gap:4px;place-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;margin-left:auto;margin-right:10px}
+.menubtn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.menubtn[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}.menubtn[aria-expanded=true] span:nth-child(2){opacity:0}.menubtn[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.links a.on{color:var(--ink)!important;font-weight:600!important}
+.scrim{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:90;backdrop-filter:blur(2px)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:#fff;z-index:91;box-shadow:-20px 0 40px rgba(15,23,42,.15);padding:18px 18px 24px;overflow:auto;transform:translateX(100%);transition:transform .25s ease}
+.drawer.open{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.dhead b{font:600 18px "Instrument Sans",Inter,sans-serif}
+.dhead button{border:1px solid var(--line);background:#fff;border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:16px}
+.dlinks{display:grid;gap:6px}.dlinks a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+.dlinks a b{display:block;font-weight:600}.dlinks a small{color:var(--soft);font-size:13px}
+.dlinks a.on{border-color:var(--acc);background:var(--acct)}
+.dnote{font-size:12px;color:var(--soft);margin-top:16px}
+.pgnext{max-width:1100px;margin:0 auto;padding:28px 20px 8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pgnext a{flex:1 1 240px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);background:#fff}
+.pgnext a small{display:block;color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.pgnext a b{font-weight:600}
+.pgnext a.nx{text-align:right}
+.gz{background:linear-gradient(180deg,#f8fafc 0%,#fff 70%)!important}
+.gz h1{max-width:20ch}
+.gz-h{margin:56px 0 16px}.gz-h span{color:var(--soft);font-weight:500;font-size:.6em}
+.gz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.gz-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;box-shadow:var(--sh)}
+.gz-card b{display:block;font:600 17px/1.3 "Instrument Sans",Inter,sans-serif;margin-bottom:6px}.gz-card p{margin:0;font-size:15px}
+.gz-why{max-width:760px}.gz-why p{font-size:17px}
+.gz-rules{list-style:none;padding:0;display:grid;gap:10px;margin-top:18px}.gz-rules li{padding:12px 14px;border-left:3px solid var(--acc);background:var(--tint);border-radius:0 10px 10px 0}
+.gz-pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.gz-pages a{display:block;padding:18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:#fff;transition:transform .15s,box-shadow .15s}
+.gz-pages a b{display:block;font:600 18px "Instrument Sans",Inter,sans-serif;margin-bottom:4px}.gz-pages a b::after{content:" →";color:var(--acc)}
+.gz-pages a span{color:var(--soft);font-size:14.5px}
+@media(hover:hover){.gz-pages a:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(15,23,42,.3)}}
+.gz-sign{margin-top:28px;color:var(--soft);font-style:italic}
+.hapt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+@media(max-width:900px){.links{display:none!important}}
+@media(max-width:600px){nav .xp{display:none!important}.gz-h{margin-top:40px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-<a class="logo" href="#top">Nivesho</a>
-<div class="links"><a href="#calc">Calculator</a><a href="#quiz">Money personality</a><a href="#explorer">Fund explorer</a><a href="#health">Health check</a><a href="#bot">The bot</a><a href="#later">Retirement</a><a href="#safe">Stay safe</a></div>
+<a class="logo" href="#/home" data-go="home">Nivesho</a>
+<div class="links"><a href="#/grow" data-go="grow">Calculators</a><a href="#/you" data-go="you">Know yourself</a><a href="#/bot" data-go="bot">The bot</a><a href="#/learn" data-go="learn">Learn funds</a><a href="#/india" data-go="india">Why India invests</a><a href="#/safe" data-go="safe">Stay safe</a></div>
+<button class="menubtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
 <div class="xp" title="Clear levels to fill the bar"><span id="xpText">Level 0/7</span><div class="xpbar"><i id="xpFill"></i></div></div>
 </div></nav>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" hidden><div class="dhead"><b>Menu</b><button type="button" id="menuClose" aria-label="Close menu">✕</button></div><div class="dlinks" role="navigation"><a href="#/home" data-go="home"><b>Home</b><small>Why Nivesho exists</small></a><a href="#/grow" data-go="grow"><b>Calculators</b><small>What a SIP becomes, what waiting costs, how crashes feel</small></a><a href="#/you" data-go="you"><b>Know yourself</b><small>Money personality quiz and a money health check</small></a><a href="#/bot" data-go="bot"><b>The bot</b><small>Your fund mix in 30 seconds, plus retirement and life cover</small></a><a href="#/learn" data-go="learn"><b>Learn funds</b><small>Fund types, a facts-only explorer and the jargon deck</small></a><a href="#/india" data-go="india"><b>Why India invests</b><small>The SIP story and India vs the world</small></a><a href="#/safe" data-go="safe"><b>Stay safe</b><small>Spot the scam before it spots you</small></a></div><p class="dnote">Education, not advice. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p></aside>
 <div class="tick" aria-label="Sensex and Nifty 50 closing points, 27 November 2026"><div class="tick-track" id="tickTrack"></div></div>
 
-<header class="band intro" id="top"><div class="wrap">
+<section class="band gz" id="intro" data-page="home"><div class="wrap">
+<span class="motto">For the generation that tracks its screen time but not its SIP</span>
+<h1>Your salary arrives like a guest and leaves like it owes rent. <em>Let's fix the guest list.</em></h1>
+<p class="lede">Nivesho is a money app for people who would rather understand compounding than be lectured about it. No stock tips, no gurus, no "bro, trust me" screenshots. Just the maths, explained like you're smart, because you are.</p>
+<div class="cta"><a class="btn pri" href="#/you" data-go="you">Start with the 2-minute quiz</a><a class="btn ghost" href="#/grow" data-go="grow">Play with the calculator</a></div>
+
+<h2 class="gz-h">The problem <span>(spoiler: it isn't you)</span></h2>
+<div class="gz-grid">
+<div class="gz-card"><b>Finance is taught like a terms-and-conditions page.</b><p>Everyone scrolls, nobody reads, and somehow at 23 you've "agreed" to an insurance plan that is secretly a very slow investment.</p></div>
+<div class="gz-card"><b>Advice comes from the loudest people in the room.</b><p>A finfluencer with a rented Lamborghini, an uncle with a "sure-shot" stock, and a bank manager whose favourite fund happens to pay him the best commission. Vibes are not a strategy.</p></div>
+<div class="gz-card"><b>The most expensive habit isn't your coffee.</b><p>It's waiting. Starting a ₹2,000 SIP at 27 instead of 22 could leave you about ₹68 lakh poorer at 60 (at an assumed 12% a year). That's a lot of cold coffee.</p></div>
+<div class="gz-card"><b>Markets fall. People panic. Panic has a perfect record.</b><p>Of turning a temporary dip into a permanent loss. Panic-selling is the only diet where your wealth loses weight and your stress gains it.</p></div>
+</div>
+
+<h2 class="gz-h">Why we're building this</h2>
+<div class="gz-why">
+<p>We're young investors too. We got tired of choosing between a 300-page offer document and a 30-second reel. So we built the bit in the middle: honest numbers, plain words, games that make the maths click, and a bot that will very often tell you to do nothing. Annoyingly, doing nothing is what compounding likes best.</p>
+<p>India puts about 21% of its economy into mutual funds. The US puts in 124%. We don't think that gap is about money. We think it's about explanation.</p>
+<ul class="gz-rules">
+<li><b>No commissions.</b> Direct plans only, so the fees stay in your pocket.</li>
+<li><b>No tips.</b> If we ever say "guaranteed returns", report us. Anyone who says it is either lying or selling an FD.</li>
+<li><b>No dark patterns.</b> Nothing you type on this site leaves your browser.</li>
+<li><b>No pretending.</b> We're getting registered with SEBI as an investment adviser (2027). Until then, we teach. We don't tell you what to buy.</li>
+</ul>
+</div>
+
+<h2 class="gz-h">Things to do here <span>(pick your side quest)</span></h2>
+<div class="gz-pages">
+<a href="#/grow" data-go="grow"><b>Calculators</b><span>See what ₹500 a month becomes. Then see what waiting does to it. Then feel a market crash without losing a rupee.</span></a>
+<a href="#/you" data-go="you"><b>Know yourself</b><span>Find your money personality (shareable card included) and get a health check that's kinder than your doctor's.</span></a>
+<a href="#/bot" data-go="bot"><b>The bot</b><span>Tell it your goal. It builds a mix of funds that don't secretly own the same companies.</span></a>
+<a href="#/learn" data-go="learn"><b>Learn funds</b><span>Large cap, flexi cap, "balanced advantage": the jargon, translated into human.</span></a>
+<a href="#/india" data-go="india"><b>Why India invests</b><span>How monthly SIPs from people like you started moving the whole market.</span></a>
+<a href="#/safe" data-go="safe"><b>Stay safe</b><span>Spot the WhatsApp "stock tip" group before it spots you.</span></a>
+</div>
+<p class="gz-sign">Compounding is the only relationship where staying longer actually pays off. Education, not advice.</p>
+</div></section>
+
+<header class="band intro" id="top" data-page="home"><div class="wrap">
 <div class="hgrid">
 <div>
 <span class="motto">No tips. No gurus. Just maths.</span>
@@ -724,7 +803,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 </div>
 </div></header>
 
-<section class="hero band" id="calc"><div class="wrap">
+<section class="hero band" id="calc" data-page="grow"><div class="wrap">
 <div>
 <span class="lvl" data-k="calc">Level 1 · Calculator</span>
 <h2 style="font-size:clamp(30px,4.4vw,48px)">Turn your chai money into a <em>SIP</em></h2>
@@ -757,7 +836,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 </div>
 </div></section>
 
-<section class="band wait" id="wait"><div class="wrap">
+<section class="band wait" id="wait" data-page="grow"><div class="wrap">
 <span class="lvl" data-k="wait">Level 2 · Cost of waiting</span>
 <h2 id="waitHead">Wait 5 years and you lose <em>₹0</em></h2>
 <p style="font-size:18px;font-weight:500">Same SIP, same fund, same return. The only difference is the year you start. Compounding rewards the early years most, so every year you wait cuts the most powerful years off the end.</p>
@@ -777,7 +856,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 </div>
 </div></section>
 
-<section class="band crash" id="crash"><div class="wrap sec">
+<section class="band crash" id="crash" data-page="grow"><div class="wrap sec">
 <div>
 <span class="lvl" data-k="crash">Level 3 · Crash test</span>
 <h2>The market just fell 35%. What do you do?</h2>
@@ -793,7 +872,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 </div>
 </div></section>
 
-<section class="band" id="quiz" style="background:var(--tint)"><div class="wrap">
+<section class="band" id="quiz" data-page="you" style="background:var(--tint)"><div class="wrap">
 <span class="lvl" data-k="quiz">Level 4 · Money personality</span>
 <div class="pq-grid">
 <div>
@@ -828,7 +907,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 <p class="note" style="margin-top:20px">For fun and learning. Your personality type is general education, not a recommendation of any fund.</p>
 </div></section>
 
-<section class="band" id="funds"><div class="wrap">
+<section class="band" id="funds" data-page="learn"><div class="wrap">
 <span class="lvl" data-k="funds">Level 5 · Fund types</span>
 <h2>Which funds fit when you need the money?</h2>
 <p>Tap when you'll need the money. Funds that don't fit fade out. Every fund also shows SEBI's risk label, from Low to Very High.</p>
@@ -836,7 +915,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 <div class="funds" id="fundGrid"></div>
 </div></section>
 
-<section class="band" id="explorer" style="border-top:1px solid var(--line)"><div class="wrap">
+<section class="band" id="explorer" data-page="learn" style="border-top:1px solid var(--line)"><div class="wrap">
 <span class="lvl">New · Fund explorer</span>
 <h2>Look up any fund. <em>Just the facts.</em></h2>
 <p class="lede" id="fxLede">Every direct-plan fund we track, with numbers our research engine works out from official AMFI data. No ratings, no tips: see how a fund has done next to the typical fund of the same type.</p>
@@ -853,7 +932,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 <div class="callout" style="margin-top:18px"><b>The full Nivesho Score is coming in 2027.</b> Our engine also rates every fund on consistency, protection in falls, skill, cost and the SIP experience. We'll show those scores and personal picks once we're SEBI-registered.</div>
 </div></section>
 
-<section class="band" id="health"><div class="wrap">
+<section class="band" id="health" data-page="you"><div class="wrap">
 <span class="lvl">New · Money health check</span>
 <h2>Is your money <em>ready to invest?</em></h2>
 <p class="lede">The same checks a SEBI-registered adviser runs before any advice: how much you save, how long your cash would last, how heavy your EMIs are, and what to fix first. Two minutes, plain numbers.</p>
@@ -881,7 +960,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 <p class="note" style="margin-top:18px;max-width:none">Education, not advice. Healthy levels follow the NISM Investment Adviser (Level 1) workbook: 4–6 months of cash, EMIs under 35–40% of income, savings about 3× yearly income by the early 40s. Insurance is outside SEBI's purview; compare it with a licensed insurance adviser.</p>
 </div></section>
 
-<section class="band" id="bot"><div class="wrap">
+<section class="band" id="bot" data-page="bot"><div class="wrap">
 <span class="lvl">Preview · The Nivesho bot</span>
 <h2>Meet the bot. <em>Your fund mix in 30 seconds.</em></h2>
 <p class="lede">Tell it your goal. It builds a mix of funds that don't hold the same companies, picked only from funds with a long track record and low costs. This is exactly how it will look. Fund names stay hidden until we're SEBI-registered.</p>
@@ -907,7 +986,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 <p class="note" style="margin-top:18px;max-width:none">A sample for learning, not a recommendation. It shows fund types and a typical split, not specific schemes; growth figures use the assumed returns shown and aren't promises. Personal picks with real fund names come after SEBI registration in 2027.</p>
 </div></section>
 
-<section class="band" id="later"><div class="wrap">
+<section class="band" id="later" data-page="bot"><div class="wrap">
 <span class="lvl">New · Plan for later</span>
 <h2>How much for retirement? <em>And how much cover?</em></h2>
 <p class="lede">The two numbers most people guess. These use the methods from the NISM Investment Adviser workbook: retirement from your real living costs, life cover from your Human Life Value.</p>
@@ -947,7 +1026,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 <p class="note" style="margin-top:18px;max-width:none">Illustrations using the assumptions shown, not promises or advice. Returns can be lower; review the numbers every year.</p>
 </div></section>
 
-<section class="band" id="safe"><div class="wrap">
+<section class="band" id="safe" data-page="safe"><div class="wrap">
 <span class="lvl">New · Stay safe</span>
 <h2>Spot a money scam <em>before it costs you.</em></h2>
 <p class="lede">Fraudsters target first-time investors. These checks come from SEBI's Investor Awareness Booklet.</p>
@@ -981,7 +1060,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 </div>
 </div></section>
 
-<section class="band story" id="story"><div class="wrap sec">
+<section class="band story" id="story" data-page="india"><div class="wrap sec">
 <div>
 <span class="lvl" data-k="story">Bonus · The SIP story</span>
 <h2>Foreign investors sold. SIPs held the market up.</h2>
@@ -999,7 +1078,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 </div>
 </div></section>
 
-<section class="band" id="world"><div class="wrap">
+<section class="band" id="world" data-page="india"><div class="wrap">
 <span class="lvl" data-k="world-x">Bonus · India vs the world</span>
 <h2>Rich countries put their savings to work. <em>India is just getting started.</em></h2>
 <p>India has been called "the next big thing" for years. One reason it still feels like a promise: most Indian household money sits in property, gold and bank deposits, while in developed countries a much bigger share is invested in companies through funds.</p>
@@ -1047,14 +1126,14 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 <p class="honest note">To be fair to India: much of the West's investing happens automatically through workplace retirement plans, and that wealth is unevenly spread. In the US, the richest 1% own more shares than the bottom 90% combined. The lesson isn't "copy the West". It's to automate your investing the same way, with a SIP. Sources: <a href="https://www.businesstoday.in/personal-finance/news/story/was-india-underestimating-household-wealth-sebis-new-data-says-yes-532540-2026-05-20">SEBI data via Business Today</a>, <a href="https://telanganatoday.com/rs-8-5-lakh-crore-dii-inflows-dwarf-fpi-outflows-in-fy26-sebi">SEBI FY26 report via IANS</a>.</p>
 </div></section>
 
-<section class="band" id="jargon"><div class="wrap">
+<section class="band" id="jargon" data-page="learn"><div class="wrap">
 <span class="lvl" data-k="jargon">Level 6 · Jargon deck</span>
 <h2>Flip the words every fund app throws at you</h2>
 <p>Tap a card to flip it. Flip four to clear the level.</p>
 <div class="deck" id="deck"></div>
 </div></section>
 
-<section class="band soon"><div class="wrap">
+<section class="band soon" id="soon" data-page="home"><div class="wrap">
 <div>
 <h2>Personal fund picks are coming in 2027</h2>
 <p>We're getting registered with SEBI as an investment adviser. Until then, Nivesho only teaches. We won't tell you which scheme to buy, and you should be careful with anyone unregistered who does.</p>
@@ -1062,6 +1141,7 @@ input[type=number],.pq-in,.fx-f input,.fx-f select,.hc-in input[type=number],.lt
 <ol class="steps"><li>1 · Learn the basics here</li><li>2 · Finish KYC on any fund platform</li><li>3 · Start small, in a direct plan</li><li>4 · Keep the SIP going through bad months</li></ol>
 </div></section>
 
+<div class="pgnext" id="pgNext"></div>
 <footer class="band"><div class="wrap">
 <p><b>Nivesho</b> is an education website for first-time investors in India. It is not yet a SEBI-registered investment adviser and does not recommend any specific scheme. Calculator and crash-test results use the assumptions shown and are illustrations, not predictions. Habit prices are rough examples.</p>
 <p>Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
@@ -1604,6 +1684,51 @@ if(!reduce&&'IntersectionObserver' in window){const els=document.querySelectorAl
 if(!reduce)document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chip,.play,.go,.sbtn,.tabs button,.answers button,.linkbtn');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),650)});
 
 update();
+}
+
+/* ===== Pages, menu and haptics (1 Dec 2026) ===== */
+{
+const PG=[["home", "Home"], ["grow", "Calculators"], ["you", "Know yourself"], ["bot", "The bot"], ["learn", "Learn funds"], ["india", "Why India invests"], ["safe", "Stay safe"]];const S2P={"intro": "home", "top": "home", "soon": "home", "calc": "grow", "wait": "grow", "crash": "grow", "quiz": "you", "health": "you", "market": "bot", "bot": "bot", "later": "bot", "funds": "learn", "explorer": "learn", "jargon": "learn", "story": "india", "world": "india", "safe": "safe"};
+const $=id=>document.getElementById(id);
+const order=PG.map(p=>p[0]);
+let curPg=null;
+function show(pid,anchor){
+ if(!order.includes(pid))pid='home';
+ document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('pg-off',el.dataset.page!==pid));
+ document.querySelectorAll('[data-go]').forEach(a=>a.classList.toggle('on',a.dataset.go===pid&&!a.classList.contains('logo')&&!a.classList.contains('btn')));
+ const i=order.indexOf(pid),pv=PG[i-1],nx=PG[i+1];
+ $('pgNext').innerHTML=(pv?`<a href="#/${pv[0]}" data-go="${pv[0]}"><small>← Back</small><b>${pv[1]}</b></a>`:'')+(nx?`<a class="nx" href="#/${nx[0]}" data-go="${nx[0]}"><small>Next →</small><b>${nx[1]}</b></a>`:'');
+ const t=PG[i][1];document.title=pid==='home'?'Nivesho: investing, explained like you\'re smart':`${t} · Nivesho`;
+ if(anchor){const el=$(anchor);if(el){requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));}}
+ else if(curPg!==null&&curPg!==pid)window.scrollTo(0,0);
+ curPg=pid;
+ document.querySelectorAll('[data-page="'+pid+'"] .rv, [data-page="'+pid+'"] > .wrap > *').forEach(e=>e.classList.add('in'));
+ window.dispatchEvent(new Event('resize'));
+}
+function route(){
+ const h=decodeURIComponent(location.hash||'');
+ if(h.startsWith('#/')){show(h.slice(2).split('/')[0]);return}
+ const id=h.slice(1);
+ if(id&&S2P[id]){show(S2P[id],id);return}
+ if(id&&$(id)){const sec=$(id).closest('[data-page]');if(sec){show(sec.dataset.page,id);return}}
+ show(curPg||'home');
+}
+window.addEventListener('hashchange',route);
+route();
+/* drawer */
+const btn=$('menuBtn'),dr=$('drawer'),sc=$('scrim');
+const openM=o=>{btn.setAttribute('aria-expanded',o);if(o){dr.hidden=false;sc.hidden=false;requestAnimationFrame(()=>dr.classList.add('open'));dr.querySelector('a.on,a')?.focus({preventScroll:true})}else{dr.classList.remove('open');sc.hidden=true;setTimeout(()=>{if(!dr.classList.contains('open'))dr.hidden=true},260)}};
+btn.addEventListener('click',()=>openM(btn.getAttribute('aria-expanded')!=='true'));
+$('menuClose').addEventListener('click',()=>openM(false));sc.addEventListener('click',()=>openM(false));
+dr.addEventListener('click',e=>{if(e.target.closest('a'))openM(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){openM(false);btn.focus()}});
+/* haptics: vibration on Android; on iPhone (iOS 17.4+) a hidden switch gives the system tap */
+const lab=document.createElement('label');lab.className='hapt';lab.setAttribute('aria-hidden','true');
+const sw=document.createElement('input');sw.type='checkbox';sw.setAttribute('switch','');sw.tabIndex=-1;lab.appendChild(sw);document.body.appendChild(lab);
+let last=0;
+const tap=()=>{const now=Date.now();if(now-last<40)return;last=now;try{if(navigator.vibrate){navigator.vibrate(8)}else{lab.click()}}catch(e){}};
+document.addEventListener('click',e=>{if(e.target===lab||e.target===sw)return;if(e.target.closest('a,button,label,input,select,summary,[role=button],.chip,.opt,.answers button'))tap()},true);
+document.addEventListener('change',e=>{if(e.target.type==='range')tap()},true);
 }
 </script>
 </body>
