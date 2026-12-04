@@ -909,6 +909,92 @@ img,svg,canvas,video{max-width:100%}
 .nav-jr{display:flex;align-items:center;gap:8px;font:600 12.5px Inter,sans-serif;color:#475569;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.jr-bar i{transition:none}}
 </style>
+
+<style>/* NV-V6 */
+:root{--r:16px;--gap:16px}
+/* sub tabs */
+.subtabs{position:sticky;top:var(--navh,57px);z-index:8;background:rgba(248,250,252,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line,#e2e8f0)}
+.subtabs .in{max-width:none;margin:0;padding:10px max(5vw,20px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.subtabs .in::-webkit-scrollbar{display:none}
+.subtabs button{flex:none;font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:99px;border:1px solid transparent;background:none;color:#475569;cursor:pointer;white-space:nowrap}
+.subtabs button[aria-selected="true"]{background:#0f172a;color:#fff}
+.subtabs button:not([aria-selected="true"]):hover{background:#eef2f6}
+.subtabs button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f59e0b;margin-left:6px;vertical-align:middle}
+.sub-off{display:none!important}
+section.band.sub-on{padding-top:36px}
+/* one card language */
+.sticker,.gl-card,.jr,.byte,.mini,.lt-card,.fy{border-radius:var(--r)!important;box-shadow:0 1px 2px rgba(15,23,42,.04)!important;border:1px solid var(--line,#e2e8f0)!important;transform:none!important}
+.lvl{margin-bottom:12px!important}
+/* page end */
+.pgnext{padding:14px 20px 8px!important;justify-content:space-between!important}
+.pgnext a{flex:0 1 auto!important;border:0!important;background:none!important;box-shadow:none!important;padding:6px 0!important;color:#475569!important}
+.pgnext a small{display:inline!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;margin-right:4px}
+.pgnext a b{font-size:14px;color:#0f172a}
+.pgnext a.nx{text-align:right}
+/* phones */
+@media(max-width:700px){
+ .why-stats{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px!important;margin-left:-20px!important;margin-right:-20px!important;padding:2px 20px 6px!important;scroll-padding-left:20px;scrollbar-width:none}
+ .why-stats::-webkit-scrollbar,.gz-grid::-webkit-scrollbar,#fundGrid::-webkit-scrollbar{display:none}
+ .why-stats>div{flex:0 0 74%;scroll-snap-align:start;display:block!important;position:relative;padding:16px 40px 16px 16px!important}
+ .why-stats>div b{display:block;margin-bottom:4px}
+ .gz-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px!important;margin-left:-20px!important;margin-right:-20px!important;padding:2px 20px 6px!important;scroll-padding-left:20px;scrollbar-width:none}
+ .gz-grid>.gz-card{flex:0 0 70%;scroll-snap-align:start}
+ #fundGrid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-left:-20px!important;margin-right:-20px!important;padding:2px 20px 10px!important;scroll-padding-left:20px;scrollbar-width:none}
+ #fundGrid>*{flex:0 0 82%;scroll-snap-align:start}
+ .lt-card .row,.gl-form .row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .lt-card .row .f{margin:0!important}
+ section.band.sub-on{padding-top:24px}
+ .swipe-hint{display:block!important}
+}
+.swipe-hint{display:none;font-size:12px;color:#94a3b8;margin:6px 0 0}
+/* review */
+.rv-wrap{display:grid;gap:18px;grid-template-columns:1fr 1fr;align-items:start}
+@media(max-width:900px){.rv-wrap{grid-template-columns:1fr}}
+.rv-card{padding:20px;border:1px solid var(--line,#e2e8f0);border-radius:var(--r);background:#fff}
+.rv-card h3{margin:0 0 4px;font:700 18px 'Instrument Sans',Inter,sans-serif;display:flex;align-items:center;gap:10px}
+.rv-card h3 .n{flex:none;width:24px;height:24px;border-radius:50%;background:#0f172a;color:#fff;font:700 12px Inter,sans-serif;display:grid;place-items:center}
+.rv-sub{margin:0 0 12px;font-size:13.5px;color:#64748b}
+.rv-head{grid-column:1/-1;display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:20px;border-radius:var(--r);background:#0f172a;color:#fff}
+.rv-head h3{margin:0;font:700 22px 'Instrument Sans',Inter,sans-serif;color:#fff}
+.rv-head p{margin:4px 0 0;color:#cbd5e1;font-size:14px}
+.rv-pill{display:inline-block;font:700 12px Inter,sans-serif;padding:4px 10px;border-radius:99px;background:#f59e0b;color:#0f172a;margin-bottom:6px}
+.rv-pill.ok{background:#6ee7b7}
+.rv-tl{display:flex;gap:6px;margin-left:auto}
+.rv-tl span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:#94a3b8;min-width:42px}
+.rv-tl i{width:14px;height:14px;border-radius:50%;border:2px solid #475569}
+.rv-tl .done i{background:#6ee7b7;border-color:#6ee7b7}.rv-tl .cur i{border-color:#f59e0b}.rv-tl .cur{color:#fff}
+.rv-bars{display:grid;gap:10px;margin:8px 0}
+.rv-bar{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;font-size:12.5px;color:#64748b}
+.rv-bar div{display:flex;height:26px;border-radius:8px;overflow:hidden;background:#eef2f6}
+.rv-bar div i{display:grid;place-items:center;color:#fff;font:600 11.5px Inter,sans-serif;font-style:normal;white-space:nowrap;overflow:hidden}
+.rv-legend{display:flex;gap:12px;font-size:12px;color:#64748b;flex-wrap:wrap}
+.rv-legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rv-drift{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.rv-drift div{padding:10px;border-radius:12px;background:#f8fafc;text-align:center;font-size:12px;color:#64748b}
+.rv-drift b{display:block;font:700 17px Inter,sans-serif;color:#0f172a}
+.rv-drift .off b{color:#b45309}
+.rv-fix{padding:12px 14px;border-radius:12px;background:#f0fdf8;border:1px solid #a7f3d0;font-size:14px}
+.rv-fix.warn{background:#fffbeb;border-color:#fde68a}
+.rv-fix p{margin:0 0 6px}.rv-fix p:last-child{margin:0}
+.rv-in[hidden]{display:none!important}.rv-in{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.rv-in label{font-size:12px;font-weight:600;color:#475569}
+.rv-in input{width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:14px}
+.rv-tgt label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:10px}
+.rv-tgt input[type=range]{width:100%}
+.rv-funds{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rv-funds li{padding:12px;border:1px solid var(--line,#e2e8f0);border-radius:12px;font-size:13px;color:#475569}
+.rv-funds li b{display:block;font-size:14px;color:#0f172a;margin-bottom:4px}
+.rv-tag{display:inline-block;font:600 11px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:#ecfdf5;color:#047857;margin-right:6px}
+.rv-tag.bad{background:#fef3c7;color:#92400e}
+.rv-tag.look{background:#fee2e2;color:#991b1b}
+.rv-checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rv-checks label{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line,#e2e8f0);border-radius:12px;font-size:14px;cursor:pointer}
+.rv-checks input{margin-top:3px;width:18px;height:18px;accent-color:#047857;flex:none}
+.rv-checks small{display:block;color:#64748b;font-size:12.5px;margin-top:2px}
+.rv-done{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rv-done p{margin:0;font-size:14px;color:#475569;flex:1;min-width:200px}
+.rv-empty{padding:14px;border:1px dashed #cbd5e1;border-radius:12px;font-size:13.5px;color:#64748b}
+</style>
 </head>
 <body>
 <nav><div class="wrap">
@@ -953,7 +1039,7 @@ img,svg,canvas,video{max-width:100%}
 <p class="note" style="font-size:11.5px;margin:8px 0 0" id="byteNote">One a day. Miss a day? You get one free skip a week.</p>
 </div>
 <h2 class="gz-h">What's stopping us</h2>
-<div class="gz-grid">
+<p class="swipe-hint">Swipe →</p><div class="gz-grid">
 <div class="gz-card"><b>Salary arrives like a guest.</b><p>And leaves like it owes rent.</p></div><div class="gz-card"><b>Finance is explained like T&amp;Cs.</b><p>Everyone scrolls. Nobody reads.</p></div>
 <div class="gz-card"><b>Advice comes from the wrong people.</b><p>Finfluencers, uncles, commission-hungry RMs.</p></div>
 <div class="gz-card"><b>Waiting is the costliest habit.</b><p>Starting 5 years late can cost ₹68 lakh.*</p></div>
@@ -1029,7 +1115,7 @@ img,svg,canvas,video{max-width:100%}
 
 <section class="hero band" id="calc" data-page="grow"><div class="wrap">
 <div>
-<span class="lvl" data-k="calc">Level 1 · Calculator</span>
+<span class="lvl" data-k="calc">Calculator</span>
 <h2 style="font-size:clamp(30px,4.4vw,48px)">Turn your chai money into a <em>SIP</em></h2>
 <p class="lede">Pick a habit you could cut, or set your own amount. Watch what it becomes.</p>
 <div class="chips" id="habits"></div>
@@ -1062,7 +1148,7 @@ img,svg,canvas,video{max-width:100%}
 </div></section>
 
 <section class="band wait" id="wait" data-page="grow"><div class="wrap">
-<span class="lvl" data-k="wait">Level 2 · Cost of waiting</span>
+<span class="lvl" data-k="wait">Cost of waiting</span>
 <h2 id="waitHead">Wait 5 years and you lose <em>₹0</em></h2>
 <p style="font-size:18px;font-weight:500">Same SIP, same return. Only the start year changes.</p>
 <div class="wgrid">
@@ -1083,7 +1169,7 @@ img,svg,canvas,video{max-width:100%}
 
 <section class="band crash" id="crash" data-page="grow"><div class="wrap sec">
 <div>
-<span class="lvl" data-k="crash">Level 3 · Crash test</span>
+<span class="lvl" data-k="crash">Crash test</span>
 <h2>The market just fell 35%. What do you do?</h2>
 <p>A made-up market crashes and recovers. Pick a move, press play.</p>
 <div class="chips" id="moves" role="group" aria-label="Your move during the crash"></div>
@@ -1098,7 +1184,7 @@ img,svg,canvas,video{max-width:100%}
 </div></section>
 
 <section class="band" id="quiz" data-page="you" style="background:var(--tint)"><div class="wrap">
-<span class="lvl" data-k="quiz">Level 4 · Money personality</span>
+<span class="lvl" data-k="quiz">Money personality</span>
 <div class="pq-grid">
 <div>
 <h2>What kind of investor are you, <em>really?</em></h2>
@@ -1133,7 +1219,7 @@ img,svg,canvas,video{max-width:100%}
 </div></section>
 
 <section class="band" id="funds" data-page="learn"><div class="wrap">
-<span class="lvl" data-k="funds">Level 5 · Fund types</span>
+<span class="lvl" data-k="funds">Fund types</span>
 <h2>Which funds fit when you need the money?</h2>
 <p>Tap when you'll need the money. Funds that don't fit fade out.</p>
 <div class="chips" id="horizons" role="group" aria-label="When you need the money"></div>
@@ -1141,7 +1227,7 @@ img,svg,canvas,video{max-width:100%}
 </div></section>
 
 <section class="band" id="explorer" data-page="learn" style="border-top:1px solid var(--line)"><div class="wrap">
-<span class="lvl">New · Fund explorer</span>
+<span class="lvl">Fund explorer</span>
 <h2>Look up any fund. <em>Just the facts.</em></h2>
 <p class="lede" id="fxLede">Every direct-plan fund, from official AMFI data. Compare any fund with the typical fund of its type.</p>
 <div class="fx-ctrl">
@@ -1158,7 +1244,7 @@ img,svg,canvas,video{max-width:100%}
 </div></section>
 
 <section class="band" id="health" data-page="you"><div class="wrap">
-<span class="lvl">New · Money health check</span>
+<span class="lvl">Money health check</span>
 <h2>Is your money <em>ready to invest?</em></h2>
 <p class="lede">The checks an adviser runs before any advice. Two minutes.</p>
 <div class="hc-grid">
@@ -1197,7 +1283,7 @@ img,svg,canvas,video{max-width:100%}
 </div></section>
 
 <section class="band" id="bot" data-page="bot"><div class="wrap">
-<span class="lvl">Preview · The Nivesho bot</span>
+<span class="lvl">The Nivesho bot</span>
 <h2>Meet the bot. <em>Your fund mix in 30 seconds.</em></h2>
 <p class="lede">Tell it your goal. It builds a mix of funds that don't overlap. </p>
 <div class="bot-grid">
@@ -1255,7 +1341,7 @@ img,svg,canvas,video{max-width:100%}
 </div></section>
 
 <section class="band" id="later" data-page="bot"><div class="wrap">
-<span class="lvl">New · Plan for later</span>
+<span class="lvl">Plan for later</span>
 <h2>How much for retirement? <em>And how much cover?</em></h2>
 <p class="lede">The two numbers most people guess. These use the methods from the NISM Investment Adviser workbook: retirement from your real living costs, life cover from your Human Life Value.</p>
 <div class="lt-grid">
@@ -1295,7 +1381,7 @@ img,svg,canvas,video{max-width:100%}
 </div></section>
 
 <section class="band" id="safe" data-page="safe"><div class="wrap">
-<span class="lvl">New · Stay safe</span>
+<span class="lvl">Stay safe</span>
 <h2>Spot a money scam <em>before it costs you.</em></h2>
 <p class="lede">Fraudsters target first-time investors. These checks come from SEBI's Investor Awareness Booklet.</p>
 <div class="sf-grid">
@@ -1395,13 +1481,13 @@ img,svg,canvas,video{max-width:100%}
 </div></section>
 
 <section class="band" id="jargon" data-page="learn"><div class="wrap">
-<span class="lvl" data-k="jargon">Level 6 · Jargon deck</span>
+<span class="lvl" data-k="jargon">Jargon deck</span>
 <h2>Flip the words every fund app throws at you</h2>
 <p>Tap to flip. Flip four to clear the level.</p>
 <div class="deck" id="deck"></div>
 </div></section>
 
-<section class="band soon" id="soon" data-page="home"><div class="wrap">
+<section class="band soon" id="soon" data-page="safe"><div class="wrap">
 <div>
 <h2>Personal fund picks are coming in 2027</h2>
 <p>We're getting registered with SEBI as an investment adviser. Until then, Nivesho only teaches. We won't tell you which scheme to buy, and you should be careful with anyone unregistered who does.</p>
@@ -1458,6 +1544,54 @@ img,svg,canvas,video{max-width:100%}
 <div class="mf-actions"><button class="btn ghost" id="mfReload" type="button">Load a newer statement</button><button class="linkbtn" id="mfClear" type="button">Delete my data from this phone</button></div>
 <p class="note">For your information only, not advice. Values come from your statement or what you typed. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
 </div>
+</div></section>
+<section class="band" id="review" data-page="me"><div class="wrap">
+<span class="lvl">Portfolio review</span>
+<h2>Check in three times a year. <em>Then leave it alone.</em></h2>
+<p class="lede">April, August, December. 15 minutes. Most times the right answer is: change nothing.</p>
+<div class="rv-wrap">
+<div class="rv-head" id="rvHead"></div>
+<div class="rv-card">
+<h3><span class="n">1</span>Your mix: now vs plan</h3>
+<p class="rv-sub" id="rvSrc"></p>
+<div id="rvManual" class="rv-in" hidden>
+<label>Equity ₹<input type="number" min="0" step="1000" inputmode="numeric" data-m="e"></label>
+<label>Hybrid ₹<input type="number" min="0" step="1000" inputmode="numeric" data-m="h"></label>
+<label>Debt ₹<input type="number" min="0" step="1000" inputmode="numeric" data-m="d"></label>
+</div>
+<div class="rv-bars" id="rvBars"></div>
+<div class="rv-legend"><span><b style="background:#047857"></b>Equity</span><span><b style="background:#6366f1"></b>Hybrid</span><span><b style="background:#94a3b8"></b>Debt</span></div>
+<div class="rv-drift" id="rvDrift"></div>
+<div id="rvFix"></div>
+<details class="rv-tgt" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;font-size:13.5px;color:#047857">Change my plan's mix</summary>
+<label>Equity <output id="rvTeO"></output></label><input type="range" id="rvTe" min="0" max="100" step="5">
+<label>Hybrid <output id="rvThO"></output></label><input type="range" id="rvTh" min="0" max="100" step="5">
+<p class="rv-sub" style="margin:8px 0 0">Debt is the rest. Starts from your bot plan.</p>
+</details>
+</div>
+<div class="rv-card">
+<h3><span class="n">2</span>Fund check</h3>
+<p class="rv-sub">Facts next to the middle fund of the same type. Judge over 3+ years, never one bad quarter.</p>
+<div id="rvFunds"></div>
+</div>
+<div class="rv-card">
+<h3><span class="n">3</span>Life check</h3>
+<p class="rv-sub">Your plan should follow your life, not the market.</p>
+<ul class="rv-checks" id="rvChecks"></ul>
+</div>
+<div class="rv-card" style="background:#f8fafc">
+<h3>The rules of a good review</h3>
+<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;color:#475569;line-height:1.7">
+<li>Fix the mix with new money first. Selling can mean tax and exit load.</li>
+<li>Only move if a split is off by more than 5 points.</li>
+<li>Don't drop a fund for one bad year. Compare it with its own type over 3+ years.</li>
+<li>Goals near (under 3 years)? Shift that money to debt bit by bit.</li>
+<li>Between reviews: keep the SIP going, don't check daily.</li>
+</ul>
+</div>
+<div class="rv-done" id="rvDone"></div>
+</div>
+<p class="note" style="margin-top:18px;max-width:none">Saved only on this phone. A checklist and calculator for learning, not advice; tax and exit loads depend on your case. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
 </div></section>
 <div class="pgnext" id="pgNext"></div>
 <footer class="band"><div class="wrap">
@@ -2009,7 +2143,7 @@ update();
 
 /* ===== Pages, menu and haptics (1 Dec 2026) ===== */
 {
-const PG=[["home", "Home"], ["grow", "Calculators"], ["you", "Know yourself"], ["bot", "The bot"], ["me", "My funds"], ["learn", "Learn funds"], ["india", "Why India invests"], ["safe", "Stay safe"]];const S2P={"intro": "home", "top": "india", "soon": "home", "calc": "grow", "wait": "grow", "crash": "grow", "quiz": "you", "health": "you", "market": "bot", "bot": "bot", "later": "bot", "mygoals": "bot", "funds": "learn", "explorer": "learn", "jargon": "learn", "story": "india", "world": "india", "safe": "safe", "me": "me"};
+const PG=[["home", "Home"], ["grow", "Calculators"], ["you", "Know yourself"], ["bot", "The bot"], ["me", "My funds"], ["learn", "Learn funds"], ["india", "Why India invests"], ["safe", "Stay safe"]];const S2P={"intro": "home", "top": "india", "soon": "safe", "calc": "grow", "wait": "grow", "crash": "grow", "quiz": "you", "health": "you", "market": "bot", "bot": "bot", "later": "bot", "mygoals": "bot", "funds": "learn", "explorer": "learn", "jargon": "learn", "story": "india", "world": "india", "safe": "safe", "me": "me", "review": "me"};
 const $=id=>document.getElementById(id);
 const order=PG.map(p=>p[0]);
 let curPg=null;
@@ -2274,11 +2408,11 @@ const STEPS=[
  ['start','Joined Nivesho','You opened the app. That counts.','home',()=>true],
  ['why','Saw why India invests','5.7% of family wealth is in shares and funds','home',()=>true],
  ['calc','See what a SIP becomes','1 min · the calculator','grow',()=>{const x=rd('investo-xp')||{};return !!(x.calc||x.wait||x.crash||rd('nv-mini'))}],
- ['quiz','Find your money personality','1 min · 6 quick questions','you',()=>{const p=rd('nv-pq');const x=rd('investo-xp')||{};return !!((p&&p.n)||x.quiz)}],
- ['hc','Money health check','2 min · get your score out of 100','you',()=>!!rd('nv-hc-done')],
- ['bot','Get your sample fund mix','30 sec · 3 questions to the bot','bot',()=>!!rd('nv-bot-done')],
+ ['quiz','Find your money personality','1 min · 6 quick questions','you#quiz',()=>{const p=rd('nv-pq');const x=rd('investo-xp')||{};return !!((p&&p.n)||x.quiz)}],
+ ['hc','Money health check','2 min · get your score out of 100','you#health',()=>!!rd('nv-hc-done')],
+ ['bot','Get your sample fund mix','30 sec · 3 questions to the bot','bot#bot',()=>!!rd('nv-bot-done')],
  ['goal','Name your first goal','1 min · watch it fill up','bot#mygoals',()=>{const g=rd('nv-goals');return !!(g&&g.length)}],
- ['funds','Add your funds','Your CAS or by hand · stays on your phone','me',()=>{const p=rd('nv-portfolio');return !!(p&&p.funds&&p.funds.length)}]
+ ['funds','Add your funds','Your CAS or by hand · stays on your phone','me#me',()=>{const p=rd('nv-portfolio');return !!(p&&p.funds&&p.funds.length)}]
 ];
 const state=()=>STEPS.map(s=>{let ok=false;try{ok=s[4]()}catch(e){}return ok});
 const href=t=>t.includes('#')?'#'+t.split('#')[1]:'#/'+t;
@@ -2404,6 +2538,161 @@ function fyExtra(){
 fyExtra();window.addEventListener('hashchange',()=>setTimeout(fyExtra,10));
 
 render();
+})();
+</script>
+
+<script>/* NV-V6 */
+(function(){
+const q=id=>document.getElementById(id);
+const rd=k=>{try{const v=localStorage.getItem(k);if(v==null)return null;try{return JSON.parse(v)}catch(e){return v}}catch(e){return null}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=n=>{n=Math.round(n||0);const a=Math.abs(n);if(a>=1e7)return'₹'+(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' Cr';if(a>=1e5)return'₹'+(n/1e5).toFixed(2).replace(/\.?0+$/,'')+' L';return'₹'+n.toLocaleString('en-IN')};
+const toast=t=>{const el=q('toast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)};
+const PRIVATE=/Private research output/.test((document.body.firstElementChild||{}).textContent||'');
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+/* ---------- nav height for sticky tabs ---------- */
+const setNav=()=>{const n=document.querySelector('body > nav');if(n)document.documentElement.style.setProperty('--navh',n.getBoundingClientRect().height+'px')};
+setNav();addEventListener('resize',setNav);
+
+/* ---------- tabs inside pages ---------- */
+const LABELS={"calc": "SIP", "wait": "Cost of waiting", "crash": "Crash test", "quiz": "Personality", "health": "Health check", "market": "Market read", "bot": "Fund mix", "mygoals": "Goals", "later": "Retirement & cover", "me": "My funds", "review": "Review", "funds": "Fund types", "explorer": "Explorer", "jargon": "Jargon", "top": "Our why", "story": "SIP story", "world": "India vs world"};const DEF={bot:'bot'};
+const groups={};
+document.querySelectorAll('[data-page]').forEach(el=>{if(!el.id||!/^(SECTION|HEADER)$/.test(el.tagName))return;const p=el.dataset.page;(groups[p]=groups[p]||[]).push(el)});
+const active={};
+Object.entries(groups).forEach(([p,els])=>{
+ if(els.length<2)return;
+ const bar=document.createElement('div');bar.className='subtabs';bar.dataset.page=p;bar.setAttribute('role','tablist');
+ bar.innerHTML='<div class="in">'+els.map(el=>`<button type="button" role="tab" data-sub="${el.id}">${E(LABELS[el.id]||(el.querySelector('h2')?.textContent||el.id).split('.')[0])}</button>`).join('')+'</div>';
+ els[0].before(bar);
+ bar.classList.toggle('pg-off',els[0].classList.contains('pg-off'));
+ els.forEach(el=>el.classList.add('sub-on'));
+ bar.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;pick(p,b.dataset.sub,true)});
+ pick(p,(els.find(x=>x.id===DEF[p])||els[0]).id,false);
+});
+function pick(p,id,user){
+ const els=groups[p];if(!els||els.length<2)return;active[p]=id;
+ els.forEach(el=>el.classList.toggle('sub-off',el.id!==id));
+ document.querySelectorAll('.subtabs[data-page="'+p+'"] [data-sub]').forEach(b=>b.setAttribute('aria-selected',b.dataset.sub===id?'true':'false'));
+ const sec=q(id);if(sec){sec.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));[...sec.children].forEach(c=>c.querySelectorAll&&c.classList.add('in'));sec.querySelectorAll('.wrap > *').forEach(e=>e.classList.add('in'))}
+ dispatchEvent(new Event('resize'));
+ if(user){const bar=document.querySelector('.subtabs[data-page="'+p+'"]');const top=bar.getBoundingClientRect().top;if(top<0||top>innerHeight*.5)scrollTo({top:scrollY+top-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh'))||57),behavior:'auto'});
+  try{history.replaceState(null,'','#/'+p)}catch(e){}}
+}
+function fromHash(){
+ const h=decodeURIComponent(location.hash||'');
+ if(h.startsWith('#/'))return;
+ const id=h.slice(1);const el=id&&q(id);if(!el)return;
+ const sec=el.closest('[data-page]');if(!sec||!groups[sec.dataset.page])return;
+ const top=groups[sec.dataset.page].find(s=>s===sec||s.contains(el));if(top)pick(sec.dataset.page,top.id,false);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>el.scrollIntoView({block:'start'})));
+}
+addEventListener('hashchange',fromHash);fromHash();
+window.nvPick=pick;
+
+/* ---------- small ring without overlapping text ---------- */
+const fixRing=()=>document.querySelectorAll('.ns-pct text').forEach(t=>t.remove());
+new MutationObserver(fixRing).observe(document.body,{childList:true,subtree:true});fixRing();
+
+/* ---------- review ---------- */
+const RM=[3,7,11];
+const key=(y,m)=>y+'-'+String(m+1).padStart(2,'0');
+function period(d){let y=d.getFullYear(),m=d.getMonth();const c=RM.filter(x=>x<=m);if(c.length)return{y,m:c[c.length-1]};return{y:y-1,m:11}}
+function nextAfter(p){const i=RM.indexOf(p.m);return i<2?{y:p.y,m:RM[i+1]}:{y:p.y+1,m:RM[0]}}
+const st=()=>{const s=rd('nv-review');return s&&typeof s==='object'?s:{done:{},checks:{}}};
+const save=s=>wr('nv-review',s);
+const bucket=n=>/liquid|overnight|money market|duration|gilt|bond|banking (and|&) psu|corporate|credit risk|debt|floater|target maturity|treasury|income/i.test(n)?'d':/hybrid|balanced|multi asset|equity savings|arbitrage|dynamic asset|asset allocation|retirement|children|cushion/i.test(n)?'h':'e';
+function botTarget(){
+ const parts=[...document.querySelectorAll('#botSplit [title]')].map(x=>{const m=x.title.match(/^(.*) (\d+)%$/);return m?[m[1],+m[2]]:null}).filter(Boolean);
+ if(!parts.length||!rd('nv-bot-done'))return null;const t={e:0,h:0,d:0};parts.forEach(([n,p])=>t[bucket(n)]+=p);return t;
+}
+function target(){const s=st();if(s.target)return s.target;return botTarget()||{e:70,h:20,d:10}}
+function now(){
+ const pf=rd('nv-portfolio');const t={e:0,h:0,d:0};
+ if(pf&&pf.funds&&pf.funds.length){pf.funds.forEach(f=>t[bucket(f.name||'')]+=(f.value||f.cost||0));return{t,src:'pf',funds:pf.funds}}
+ const s=st();if(s.manual)return{t:{e:+s.manual.e||0,h:+s.manual.h||0,d:+s.manual.d||0},src:'manual'};
+ return{t,src:'none'};
+}
+const COL={e:'#047857',h:'#6366f1',d:'#94a3b8'},NAME={e:'Equity',h:'Hybrid',d:'Debt'};
+const bar=(lab,p)=>`<div class="rv-bar"><span>${lab}</span><div>${['e','h','d'].map(k=>p[k]>0?`<i style="width:${p[k]}%;background:${COL[k]}">${p[k]>=12?Math.round(p[k])+'%':''}</i>`:'').join('')}</div></div>`;
+let FD=null;
+fetch('funddata.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(d=>{if(d){FD=d;renderFunds()}}).catch(()=>{});
+const norm=s=>' '+String(s).toLowerCase().replace(/\(.*?\)/g,' ').replace(/[-–_,.&/]/g,' ').replace(/\b(fund|plan|direct|regular|growth|option|idcw|dividend|payout|reinvestment|the|mf|mutual|scheme)\b/g,' ').replace(/\s+/g,' ').trim()+' ';
+function match(name){if(!FD)return null;const n=norm(name);let best=null,bl=0;for(const r of FD.rows){const m=norm(r[0]);if(m.length>bl&&(n.includes(m)||m.includes(n))){best=r;bl=m.length}}return best}
+const med=(ci,i)=>{const v=FD.rows.filter(r=>r[2]===ci&&r[i]!=null).map(r=>r[i]).sort((a,b)=>a-b);return v.length?v[v.length>>1]:null};
+const pc=v=>v==null?'–':(v*100).toFixed(1)+'%';
+function renderFunds(){
+ const box=q('rvFunds');if(!box)return;const pf=rd('nv-portfolio');
+ if(!(pf&&pf.funds&&pf.funds.length)){box.innerHTML=`<div class="rv-empty">Add your funds on the <a href="#me" data-rvtab="me">My funds</a> tab to see each one next to its type.</div>`;return}
+ box.innerHTML='<ul class="rv-funds">'+pf.funds.map(f=>{
+  const dir=/direct/i.test(f.name)?'d':/regular/i.test(f.name)?'r':'';const r=match(f.name);let facts='',look='';
+  if(r){const ci=r[2],m3=med(ci,4),mt=med(ci,8);facts=`${E(FD.cats[ci][0])} · 3-yr return ${pc(r[4])} <span style="color:#94a3b8">(type middle ${pc(m3)})</span> · cost ${r[8]!=null?r[8].toFixed(2)+'%':'–'} <span style="color:#94a3b8">(middle ${mt!=null?mt.toFixed(2)+'%':'–'})</span>`;
+   if(PRIVATE&&r[4]!=null&&m3!=null&&r[4]<m3-0.02&&r[8]!=null&&mt!=null&&r[8]>mt)look='<span class="rv-tag look">Look closer: behind its type on return and cost</span>'}
+  else facts='Not matched to our fund list. Compare it in the Explorer.';
+  return `<li><b>${E(f.name)}</b>${dir==='r'?'<span class="rv-tag bad">Regular plan: you pay commission every year</span>':dir==='d'?'<span class="rv-tag">Direct plan</span>':''}${look}<div style="margin-top:4px">${facts}</div></li>`}).join('')+'</ul>'+
+  (pf.funds.some(f=>/regular/i.test(f.name))?'<p class="rv-sub" style="margin:10px 0 0">Moving from Regular to Direct counts as selling: check tax and exit load first, or just point new SIPs to the Direct plan.</p>':'');
+}
+const CHECKS=[
+ ['goal','Did a goal change?','New job, marriage, a house, a baby. Update your goals and the years left.'],
+ ['near','Is any goal under 3 years away?','Move that money towards debt funds bit by bit.'],
+ ['emerg','Emergency fund still covers 6 months?','Top it up before investing more.'],
+ ['step','Raised your SIP with your pay rise?','Even 10% more a year adds a lot over time.'],
+ ['nom','Nominee added on every folio?','Check on MF Central or the fund house site.'],
+ ['news','Any fund changed its manager or type?','Fund houses email you about this. Read it once.']
+];
+function renderReview(){
+ if(!q('review'))return;
+ const s=st(),d=new Date(),p=period(d),pk=key(p.y,p.m),nx=nextAfter(p),done=s.done&&s.done[pk];
+ const isMonth=RM.includes(d.getMonth());
+ const prevOf=x=>{const i=RM.indexOf(x.m);return i>0?{y:x.y,m:RM[i-1]}:{y:x.y-1,m:RM[2]}};const p1=prevOf(p),cyc=[prevOf(p1),p1,p];
+ q('rvHead').innerHTML=`<div><span class="rv-pill ${done?'ok':''}">${done?'Done':isMonth?'Due this month':'Due'}</span><h3>${MON[p.m]} ${p.y} review</h3><p>${done?`Done on ${new Date(done).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}. Next: ${MON[nx.m]} ${nx.y}. Until then, keep the SIP going.`:'Three steps below, about 15 minutes. Then mark it done.'}</p></div>`+
+  `<div class="rv-tl" aria-label="Last three reviews">${cyc.map(c=>{const k=key(c.y,c.m);return `<span class="${s.done&&s.done[k]?'done':''}${k===pk?' cur':''}"><i></i>${MON[c.m].slice(0,3)} ${String(c.y).slice(2)}</span>`}).join('')}<span><i style="border-style:dashed"></i>${MON[nx.m].slice(0,3)} ${String(nx.y).slice(2)}</span></div>`;
+ /* mix */
+ const tg=target(),n=now(),tot=n.t.e+n.t.h+n.t.d;
+ q('rvTe').value=tg.e;q('rvTh').value=tg.h;q('rvTeO').textContent=tg.e+'%';q('rvThO').textContent=tg.h+'%';
+ q('rvSrc').textContent=n.src==='pf'?`From the ${n.funds.length} fund${n.funds.length>1?'s':''} on My funds (${R(tot)}). Plan: ${s.target?'your own mix':botTarget()?'your bot plan':'a common 70/20/10 mix'}.`:'Type what you hold in each type, or add your funds on the My funds tab.';
+ q('rvManual').hidden=n.src==='pf';
+ if(n.src!=='pf'){const m=s.manual||{};q('rvManual').querySelectorAll('[data-m]').forEach(i=>{if(document.activeElement!==i)i.value=m[i.dataset.m]||''})}
+ if(!tot){q('rvBars').innerHTML=bar('Plan',tg);q('rvDrift').innerHTML='';q('rvFix').innerHTML='<div class="rv-empty">Add amounts to compare with your plan.</div>';}
+ else{
+  const nw={e:n.t.e/tot*100,h:n.t.h/tot*100,d:n.t.d/tot*100};
+  q('rvBars').innerHTML=bar('Now',nw)+bar('Plan',tg);
+  const dr={e:nw.e-tg.e,h:nw.h-tg.h,d:nw.d-tg.d};
+  q('rvDrift').innerHTML=['e','h','d'].map(k=>`<div class="${Math.abs(dr[k])>5?'off':''}">${NAME[k]}<b>${dr[k]>=0?'+':''}${Math.round(dr[k])} pts</b></div>`).join('');
+  const over=['e','h','d'].sort((a,b)=>dr[b]-dr[a])[0],under=['e','h','d'].sort((a,b)=>dr[a]-dr[b])[0];
+  if(Math.max(...Object.values(dr).map(Math.abs))<=5)q('rvFix').innerHTML=`<div class="rv-fix"><p><b>On plan.</b> Every type is within 5 points. Change nothing. That's a good review.</p></div>`;
+  else{const need=tg[under]/100*tot-n.t[under],move=Math.min(n.t[over]-tg[over]/100*tot,need);
+   const add=Math.max(0,(n.t[under]-tg[under]/100*tot)/(tg[under]/100-1));
+   q('rvFix').innerHTML=`<div class="rv-fix warn"><p><b>${NAME[over]} is ${Math.round(dr[over])} points over plan.</b> ${over==='e'?'Usually because shares grew faster. ':''}Two ways back:</p><p>1. <b>New money first:</b> put about ${R(Math.ceil(add/500)*500)} of new money (top-ups or the next few SIPs) into ${NAME[under].toLowerCase()} funds. Nothing sold, no tax.</p><p>2. <b>Faster:</b> switch about ${R(Math.ceil(move/500)*500)} from ${NAME[over].toLowerCase()} to ${NAME[under].toLowerCase()}. This counts as selling: check tax and exit load first.</p></div>`}
+ }
+ /* checks */
+ const ck=(s.checks&&s.checks[pk])||{};
+ q('rvChecks').innerHTML=CHECKS.map(c=>`<li><label><input type="checkbox" data-ck="${c[0]}" ${ck[c[0]]?'checked':''}><span>${E(c[1])}<small>${E(c[2])}</small></span></label></li>`).join('');
+ const nck=CHECKS.filter(c=>ck[c[0]]).length;
+ q('rvDone').innerHTML=done?`<p>Review done for ${MON[p.m]}. See you in ${MON[nx.m]}.</p><button type="button" class="btn ghost" id="rvUndo">Undo</button>`:`<p>${nck}/${CHECKS.length} life checks ticked. Tick what you've looked at, then mark the review done.</p><button type="button" class="btn pri" id="rvMark">Mark review done</button>`;
+ q('rvMark')?.addEventListener('click',()=>{const s2=st();s2.done=s2.done||{};s2.done[pk]=new Date().toISOString();save(s2);renderReview();tabDot();toast(`Review done. Next one: ${MON[nx.m]} ${nx.y}.`)});
+ q('rvUndo')?.addEventListener('click',()=>{const s2=st();if(s2.done)delete s2.done[pk];save(s2);renderReview();tabDot()});
+ renderFunds();
+}
+if(q('review')){
+ q('rvChecks').addEventListener('change',e=>{const c=e.target.closest('[data-ck]');if(!c)return;const s=st(),pk=key(period(new Date()).y,period(new Date()).m);s.checks=s.checks||{};s.checks[pk]=s.checks[pk]||{};s.checks[pk][c.dataset.ck]=c.checked?1:0;save(s);renderReview()});
+ q('rvManual').addEventListener('input',e=>{const i=e.target.closest('[data-m]');if(!i)return;const s=st();s.manual=s.manual||{};s.manual[i.dataset.m]=Math.max(0,+i.value||0);save(s);renderReview()});
+ ['rvTe','rvTh'].forEach(id=>q(id).addEventListener('input',()=>{let e=+q('rvTe').value,h=+q('rvTh').value;if(e+h>100){if(document.activeElement===q('rvTe'))h=100-e;else e=100-h}const s=st();s.target={e,h,d:100-e-h};save(s);renderReview()}));
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-rvtab]');if(a){e.preventDefault();pick('me',a.dataset.rvtab,true)}});
+ renderReview();
+ addEventListener('hashchange',()=>setTimeout(renderReview,0));
+ document.addEventListener('click',e=>{if(e.target.closest('.subtabs [data-sub="review"]'))setTimeout(renderReview,0)},true);
+}
+function due(){const s=st(),p=period(new Date());return !(s.done&&s.done[key(p.y,p.m)])}
+function tabDot(){const b=document.querySelector('.subtabs [data-sub="review"]');if(!b)return;b.querySelector('.dot')?.remove();if(due())b.insertAdjacentHTML('beforeend','<span class="dot" aria-label="due"></span>')}
+tabDot();
+/* For-you: review due */
+function fyReview(){const ul=q('fyList'),box=q('forYou');if(!ul||!box)return;ul.querySelectorAll('.fy-rv').forEach(x=>x.remove());
+ try{const h=localStorage.getItem('nv-fy-hide');if(h&&JSON.parse(h)===new Date().toDateString())return}catch(e){}
+ const pf=rd('nv-portfolio');if(!due()||!(pf&&pf.funds&&pf.funds.length)&&!rd('nv-goals'))return;
+ const p=period(new Date());ul.insertAdjacentHTML('afterbegin',`<li class="fy-rv"><a href="#review"><div>Your ${MON[p.m]} portfolio review is due<span>15 minutes, three times a year</span></div></a></li>`);box.hidden=false}
+setTimeout(fyReview,30);addEventListener('hashchange',()=>setTimeout(fyReview,40));
 })();
 </script>
 </body>
