@@ -995,6 +995,32 @@ section.band.sub-on{padding-top:36px}
 .rv-done p{margin:0;font-size:14px;color:#475569;flex:1;min-width:200px}
 .rv-empty{padding:14px;border:1px dashed #cbd5e1;border-radius:12px;font-size:13.5px;color:#64748b}
 </style>
+
+<style>/* NV-V7 */
+.term{all:unset;cursor:pointer;border-bottom:1.5px dotted #047857;color:inherit;line-height:1.2}
+.term:hover,.term:focus-visible{background:#ecfdf5;border-radius:3px;outline:none}
+.rv-head .term{border-bottom-color:#6ee7b7}
+.tsheet{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:60;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 18px 48px -12px rgba(15,23,42,.35);padding:18px 18px 14px}
+.tsheet[hidden]{display:none}
+.tsheet small{display:block;font:600 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#047857}
+.tsheet b{display:block;font:700 19px 'Instrument Sans',Inter,sans-serif;margin:2px 0 6px;color:#0f172a}
+.tsheet p{margin:0 0 8px;font-size:14.5px;color:#334155;line-height:1.5}
+.tsheet .ex{padding:9px 11px;border-radius:10px;background:#f8fafc;font-size:13.5px;color:#475569}
+.tsheet .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.tsheet .row a{font-size:13px;color:#047857}
+@media(max-width:700px){.tsheet{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
+.rv-gloss{margin:0 0 18px;border:1px solid #e2e8f0;border-radius:16px;background:#fff}
+.rv-gloss summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px;list-style:none}
+.rv-gloss summary::-webkit-details-marker{display:none}
+.rv-gloss summary::before{content:"?";flex:none;width:24px;height:24px;border-radius:50%;background:#ecfdf5;color:#047857;display:grid;place-items:center;font-weight:700}
+.rv-gloss summary span{font-weight:400;color:#64748b;font-size:13.5px}
+.rv-gloss dl{margin:0;padding:0 18px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.rv-gloss dl div{padding:12px;border-radius:12px;background:#f8fafc}
+.rv-gloss dt{font-weight:700;font-size:14px;color:#0f172a}
+.rv-gloss dd{margin:3px 0 0;font-size:13.5px;color:#475569;line-height:1.45}
+.rv-why{margin:-4px 0 12px;padding:9px 12px;border-radius:10px;background:#f8fafc;font-size:13px;color:#475569}
+.rv-why b{color:#0f172a}
+</style>
 </head>
 <body>
 <nav><div class="wrap">
@@ -1549,10 +1575,10 @@ section.band.sub-on{padding-top:36px}
 <span class="lvl">Portfolio review</span>
 <h2>Check in three times a year. <em>Then leave it alone.</em></h2>
 <p class="lede">April, August, December. 15 minutes. Most times the right answer is: change nothing.</p>
-<div class="rv-wrap">
+<details class="rv-gloss" id="rvGloss"><summary>New here? What these words mean <span>Tap any dotted word too</span></summary><dl id="rvGlossList"></dl></details><div class="rv-wrap">
 <div class="rv-head" id="rvHead"></div>
 <div class="rv-card">
-<h3><span class="n">1</span>Your mix: now vs plan</h3>
+<h3><span class="n">1</span>Your mix: now vs plan</h3><p class="rv-why"><b>Why:</b> over time some funds grow faster, so your money drifts away from the split you planned. This step shows how far.</p>
 <p class="rv-sub" id="rvSrc"></p>
 <div id="rvManual" class="rv-in" hidden>
 <label>Equity ₹<input type="number" min="0" step="1000" inputmode="numeric" data-m="e"></label>
@@ -1570,13 +1596,13 @@ section.band.sub-on{padding-top:36px}
 </details>
 </div>
 <div class="rv-card">
-<h3><span class="n">2</span>Fund check</h3>
+<h3><span class="n">2</span>Fund check</h3><p class="rv-why"><b>Why:</b> to spot costly Regular plans and see each fund next to others of its own type. Facts only, not a reason to sell on their own.</p>
 <p class="rv-sub">Facts next to the middle fund of the same type. Judge over 3+ years, never one bad quarter.</p>
 <div id="rvFunds"></div>
 </div>
 <div class="rv-card">
-<h3><span class="n">3</span>Life check</h3>
-<p class="rv-sub">Your plan should follow your life, not the market.</p>
+<h3><span class="n">3</span>Life check</h3><p class="rv-why"><b>Why:</b> a new job, marriage or a goal coming close matters more than any market move.</p>
+
 <ul class="rv-checks" id="rvChecks"></ul>
 </div>
 <div class="rv-card" style="background:#f8fafc">
@@ -2693,6 +2719,51 @@ function fyReview(){const ul=q('fyList'),box=q('forYou');if(!ul||!box)return;ul.
  const pf=rd('nv-portfolio');if(!due()||!(pf&&pf.funds&&pf.funds.length)&&!rd('nv-goals'))return;
  const p=period(new Date());ul.insertAdjacentHTML('afterbegin',`<li class="fy-rv"><a href="#review"><div>Your ${MON[p.m]} portfolio review is due<span>15 minutes, three times a year</span></div></a></li>`);box.hidden=false}
 setTimeout(fyReview,30);addEventListener('hashchange',()=>setTimeout(fyReview,40));
+})();
+</script>
+
+<script>/* NV-V7 */
+(function(){
+const T=[["Portfolio", "All your mutual funds together, seen as one.", "Two equity funds and one debt fund make one portfolio.", ["portfolio"]], ["Review", "A short check-up of your portfolio. We suggest one every April, August and December.", "Like a health check-up, but for your money.", ["review"]], ["Mix", "How your money is split between equity, hybrid and debt. Also called asset allocation.", "₹70 in equity, ₹20 in hybrid and ₹10 in debt is a 70/20/10 mix.", ["your mix", "mix", "split"]], ["Plan", "The mix you chose for your goal. It is the target the review compares you with.", "A 10-year goal might plan for 70% equity, 20% hybrid, 10% debt.", ["plan's mix", "over plan", "vs plan", "on plan"]], ["Equity", "Funds that buy shares of companies. They grow the most over 5+ years but can fall 30–40% in a bad year.", "Large cap, flexi cap and mid cap funds are equity funds.", ["equity"]], ["Hybrid", "Funds that hold both shares and bonds (some also gold). The ride is smoother than pure equity.", "Multi asset and balanced advantage funds are hybrid funds.", ["hybrid"]], ["Debt", "Funds that lend money to the government, banks and companies and earn interest. Steadier, lower returns. Good for money you need within 3 years.", "Liquid and short duration funds are debt funds.", ["debt"]], ["Points (pts)", "Percentage points: the gap between two percentages.", "Plan says 70% equity, you hold 78%: you are 8 points over.", ["pts", "points"]], ["Drift", "When your mix slowly moves away from your plan because one part grew faster than the others.", "Shares rally for a year and your 70% equity becomes 78%.", ["drift", "grew faster"]], ["Rebalance", "Bringing your mix back to your plan. We only suggest it when something is more than 5 points off.", "Put the next few SIPs into debt until it is back to 10%.", ["rebalanc\\w*", "two ways back"]], ["New money", "Fresh money you add: your next SIPs or a one-time top-up. Using it to fix the mix means nothing is sold.", "Send your next 3 SIPs to the hybrid fund instead.", ["new money"]], ["Switch", "Moving money from one fund to another. It counts as selling one fund and buying the other, so tax and exit load can apply.", "Switch ₹20,000 from an equity fund to a debt fund.", ["switch\\w*", "selling"]], ["Exit load", "A small fee some funds charge if you sell within a set time, often 1% within the first year.", "Sell ₹10,000 after 6 months with a 1% exit load: you get ₹9,900.", ["exit load"]], ["Tax", "When you sell at a profit you may pay capital gains tax. Equity held over a year pays a lower long-term rate. Rules change, so check the current rates.", "Fixing the mix with new money avoids this tax.", ["tax"]], ["Direct plan", "The same fund bought straight from the fund house, with no middleman. Lower yearly cost, so more money stays with you.", "Direct plans usually cost 0.5–1% a year less than Regular plans.", ["direct plan"]], ["Regular plan", "The same fund bought through a distributor or bank, who earns a commission from your money every year.", "Over 20 years that commission can eat lakhs of rupees.", ["regular plan", "commission"]], ["Cost (expense ratio)", "The yearly fee a fund takes from your money to run itself, as a percentage.", "1% on ₹1 lakh is ₹1,000 a year.", ["cost", "expense ratio"]], ["3-yr return", "How much the fund grew each year, on average, over the last 3 years.", "15% a year means ₹1 lakh became about ₹1.52 lakh in 3 years.", ["3-yr return"]], ["Type middle", "The middle fund among all funds of the same type: half did better, half did worse. Also called the category median.", "If the middle large cap fund made 12%, a fund making 15% is above the middle.", ["type middle", "middle fund", "middle"]], ["Fund type", "SEBI puts every fund into a type (category) by what it buys, like large cap, flexi cap or liquid. Compare funds only with their own type.", "Comparing a small cap fund with a liquid fund makes no sense.", ["fund type", "its type", "same type", "type"]], ["SIP", "Systematic Investment Plan: a fixed amount invested automatically every month.", "₹2,000 on the 5th of every month.", ["sips?"]], ["Step-up", "Raising your SIP every year, usually when your pay goes up.", "₹2,000 this year, ₹2,200 next year (10% more).", ["pay rise", "raised your sip"]], ["Emergency fund", "Money kept aside for surprises like a job loss or hospital bill. Aim for 6 months of expenses, kept safe and easy to withdraw.", "Spend ₹30,000 a month? Keep about ₹1.8 lakh.", ["emergency fund"]], ["Nominee", "The person who gets your fund units if something happens to you. Without one, your family faces a long paper process.", "Add a parent or spouse as nominee on every folio.", ["nominee"]], ["Folio", "Your account number with a fund house. One fund house can have one folio for all its funds you hold.", "A folio number looks like 12345678/90.", ["folio"]], ["Fund manager", "The expert who decides what the fund buys and sells. A new manager can change how a fund behaves.", "Fund houses email you when the manager changes.", ["manager"]], ["MF Central", "The official website run by CAMS and KFintech where you can see and update all your mutual funds in one place.", "Use it to add nominees or change your email.", ["mf central"]], ["Goal", "What the money is for, and when you need it. The closer the goal, the safer the money should be.", "A house in 2 years: mostly debt. Retirement in 30 years: mostly equity.", ["goal"]], ["Look closer", "Private research flag: this fund is behind the middle of its type on both 3-year return and cost. Worth a careful look, not an automatic sell.", "Check it again next review before changing anything.", ["look closer"]]];
+const box=document.getElementById('review');if(!box)return;
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* glossary list */
+const gl=document.getElementById('rvGlossList');
+if(gl)gl.innerHTML=T.filter(t=>t[0]!=='Look closer'||/Private research output/.test((document.body.firstElementChild||{}).textContent||'')).map(t=>`<div><dt>${E(t[0])}</dt><dd>${E(t[1])}</dd></div>`).join('');
+/* sheet */
+const sh=document.createElement('div');sh.className='tsheet';sh.id='termSheet';sh.hidden=true;sh.setAttribute('role','dialog');sh.setAttribute('aria-live','polite');
+sh.innerHTML='<small>What it means</small><b id="tsT"></b><p id="tsM"></p><div class="ex" id="tsX"></div><div class="row"><a href="#rvGloss" id="tsAll">All words</a><button type="button" class="btn ghost" id="tsOk">Got it</button></div>';
+document.body.appendChild(sh);
+const open=i=>{const t=T[i];document.getElementById('tsT').textContent=t[0];document.getElementById('tsM').textContent=t[1];document.getElementById('tsX').textContent='Example: '+t[2];sh.hidden=false;document.getElementById('tsOk').focus({preventScroll:true})};
+const close=()=>{sh.hidden=true};
+document.getElementById('tsOk').addEventListener('click',close);
+document.getElementById('tsAll').addEventListener('click',e=>{e.preventDefault();close();const g=document.getElementById('rvGloss');g.open=true;g.scrollIntoView({block:'start'})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('click',e=>{const b=e.target.closest('.term');if(b){e.preventDefault();e.stopPropagation();open(+b.dataset.t);return}if(!sh.hidden&&!e.target.closest('#termSheet'))close()},true);
+/* wrap words */
+const pats=T.map((t,i)=>({i,re:new RegExp('\\b('+t[3].join('|')+')\\b','i')}));
+const SKIP=['BUTTON','INPUT','TEXTAREA','SELECT','SCRIPT','STYLE','A','OUTPUT','SUMMARY','DT','DD','H2','H3'];
+function decorate(){
+ obs.disconnect();
+ box.querySelectorAll('.rv-card,.rv-head,.rv-done,.lede').forEach(card=>{
+  if(card.closest('#rvGloss'))return;
+  const used=new Set([...card.querySelectorAll('.term')].map(x=>x.dataset.t));
+  const walker=document.createTreeWalker(card,NodeFilter.SHOW_TEXT,{acceptNode:n=>{let p=n.parentElement;while(p&&p!==card){if(SKIP.includes(p.tagName)||p.classList.contains('term'))return NodeFilter.FILTER_REJECT;p=p.parentElement}return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+   let best=null;
+   for(const p of pats){if(used.has(String(p.i)))continue;const m=p.re.exec(n.nodeValue);if(m&&(!best||m.index<best.m.index))best={p,m}}
+   if(!best)return;used.add(String(best.p.i));
+   const t=n.nodeValue,a=best.m.index,z=a+best.m[0].length;
+   const b=document.createElement('button');b.type='button';b.className='term';b.dataset.t=best.p.i;b.textContent=t.slice(a,z);b.setAttribute('aria-label',t.slice(a,z)+': what it means');
+   const after=document.createTextNode(t.slice(z));n.nodeValue=t.slice(0,a);n.after(b,after);
+   nodes.push(after);
+  });
+ });
+ obs.observe(box,{childList:true,subtree:true});
+}
+const obs=new MutationObserver(()=>{clearTimeout(decorate.t);decorate.t=setTimeout(decorate,30)});
+decorate();
 })();
 </script>
 </body>
