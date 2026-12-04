@@ -1021,6 +1021,22 @@ section.band.sub-on{padding-top:36px}
 .rv-why{margin:-4px 0 12px;padding:9px 12px;border-radius:10px;background:#f8fafc;font-size:13px;color:#475569}
 .rv-why b{color:#0f172a}
 </style>
+
+<style>/* NV-V8 */
+.rv-mail[hidden]{display:none!important}.rv-mail{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:18px;padding:20px;border-radius:16px;border:1px solid #a7f3d0;background:#f0fdf8}
+@media(max-width:800px){.rv-mail{grid-template-columns:1fr}}
+.rv-mail h3{margin:0 0 6px;font:700 18px 'Instrument Sans',Inter,sans-serif}
+.rv-mail p{margin:0;font-size:14px;color:#475569;line-height:1.55}
+.rv-mail form{display:grid;gap:10px;align-content:start}
+.rv-mail input[type=email]{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:15px;background:#fff}
+.rv-mail label.ok{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#475569;line-height:1.45}
+.rv-mail label.ok input{margin-top:2px;width:16px;height:16px;accent-color:#047857;flex:none}
+.rv-mail .msg{font-size:13.5px;font-weight:600;color:#047857}
+.rv-mail .msg.err{color:#b45309}
+.rv-mail .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rv-mail ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#475569;line-height:1.6}
+.rv-mail .pv{font-size:12px;color:#92400e;background:#fef3c7;border-radius:8px;padding:6px 9px}
+</style>
 </head>
 <body>
 <nav><div class="wrap">
@@ -1615,7 +1631,19 @@ section.band.sub-on{padding-top:36px}
 <li>Between reviews: keep the SIP going, don't check daily.</li>
 </ul>
 </div>
-<div class="rv-done" id="rvDone"></div>
+<div class="rv-done" id="rvDone"></div><div class="rv-mail" id="rvMail" hidden>
+<div><h3>Get a reminder before each review</h3>
+<p>One email a week before April, August and December, with the three steps in plain words. Nothing else.</p>
+<ul><li>Free. Unsubscribe in one tap.</li><li>We only ask for your email. Your funds stay on your phone.</li></ul></div>
+<form id="rvMailForm" novalidate>
+<input type="email" name="EMAIL" id="rvMailEmail" placeholder="you@example.com" autocomplete="email" required aria-label="Your email">
+<label class="ok"><input type="checkbox" id="rvMailOk" name="OPT_IN" value="1">I agree to get review reminder emails from Nivesho. My email is stored by Brevo, our email service, only for this.</label>
+<span class="hp" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></span>
+<input type="hidden" name="locale" value="en">
+<button type="submit" class="btn pri">Email me before each review</button>
+<p class="msg" id="rvMailMsg" role="status"></p>
+</form>
+</div>
 </div>
 <p class="note" style="margin-top:18px;max-width:none">Saved only on this phone. A checklist and calculator for learning, not advice; tax and exit loads depend on your case. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
 </div></section>
@@ -2764,6 +2792,34 @@ function decorate(){
 }
 const obs=new MutationObserver(()=>{clearTimeout(decorate.t);decorate.t=setTimeout(decorate,30)});
 decorate();
+})();
+</script>
+
+<script>/* NV-V8 */
+(function(){
+const NV_BREVO_FORM='';  // Brevo form link, e.g. https://xxxx.sibforms.com/serve/MUIF...
+const box=document.getElementById('rvMail');if(!box)return;
+const PRIVATE=/Private research output/.test((document.body.firstElementChild||{}).textContent||'');
+if(!NV_BREVO_FORM&&!PRIVATE)return;
+box.hidden=false;
+const f=document.getElementById('rvMailForm'),msg=document.getElementById('rvMailMsg');
+if(!NV_BREVO_FORM)f.insertAdjacentHTML('afterbegin','<span class="pv">Preview: not connected to Brevo yet. Only you can see this.</span>');
+let done=false;try{done=!!localStorage.getItem('nv-mail')}catch(e){}
+if(done){msg.textContent='You\'re on the list. See you before the next review.'}
+f.addEventListener('submit',async e=>{
+ e.preventDefault();msg.className='msg';
+ const em=document.getElementById('rvMailEmail').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){msg.className='msg err';msg.textContent='Check the email address.';return}
+ if(!document.getElementById('rvMailOk').checked){msg.className='msg err';msg.textContent='Tick the box to agree first.';return}
+ if(f.querySelector('[name=email_address_check]').value)return;
+ if(!NV_BREVO_FORM){msg.textContent='Looks good. Sign-ups start once Brevo is connected.';return}
+ const b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
+ try{await fetch(NV_BREVO_FORM,{method:'POST',mode:'no-cors',body:new FormData(f)});
+  try{localStorage.setItem('nv-mail','1')}catch(e){}
+  msg.textContent='Almost done: check your inbox and tap the confirm link.';f.querySelector('#rvMailEmail').value='';
+ }catch(err){msg.className='msg err';msg.textContent='Could not reach the email service. Try again later.'}
+ b.disabled=false;b.textContent='Email me before each review';
+});
 })();
 </script>
 </body>
