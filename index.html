@@ -1037,6 +1037,133 @@ section.band.sub-on{padding-top:36px}
 .rv-mail ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#475569;line-height:1.6}
 .rv-mail .pv{font-size:12px;color:#92400e;background:#fef3c7;border-radius:8px;padding:6px 9px}
 </style>
+<style>/* NV-V11 */
+#review .rv2{max-width:620px;margin:0 auto}
+#review{--ink:#0f172a;--mut:#64748b;--hair:#eef2f6;--acc:#047857}
+.rv-hero{position:relative;overflow:hidden;padding:26px 24px 22px;border-radius:24px;background:#0f172a;color:#fff;box-shadow:0 20px 40px -24px rgba(15,23,42,.55)}
+.rv-hero::before{content:"";position:absolute;inset:auto -30% -60% auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.35),transparent 65%);pointer-events:none}
+.rv-hero>*{position:relative}
+.rv-hero .k{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6ee7b7}
+.rv-hero h3{margin:8px 0 6px;font:700 clamp(26px,6.5vw,34px)/1.1 'Instrument Sans',Inter,sans-serif;color:#fff;letter-spacing:-.01em}
+.rv-hero p{margin:0;color:#cbd5e1;font-size:15px;line-height:1.5}
+.rv-hero .rv-big{display:flex;align-items:center;gap:18px;margin:14px 0 4px}
+.rv-hero .rwrap{position:relative;flex:none;width:96px;height:96px}.rv-hero .ring{width:96px;height:96px}.rv-hero .rnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 28px/1 'Instrument Sans',Inter,sans-serif;letter-spacing:0;color:#fff}.rv-hero .rnum small{font:500 11px Inter,sans-serif;color:#94a3b8;margin-top:4px}.rv-hero .rv-big h3{margin:0}.rv-hero .rv-big+p{margin-top:12px}
+.rv-hero .ring circle{fill:none;stroke-width:7}
+.rv-hero .ring .bg{stroke:rgba(255,255,255,.12)}
+.rv-hero .ring .fg{stroke:#6ee7b7;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1s ease}
+.rv-cal{display:flex;gap:8px;margin-top:20px}
+.rv-cal span{flex:1;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.06);text-align:center;font:600 14px Inter,sans-serif;color:#e2e8f0}
+.rv-cal small{display:block;font:500 11px Inter,sans-serif;color:#94a3b8;margin-top:2px}
+.rv-cal .on{background:#fff;color:#0f172a}.rv-cal .on small{color:#047857}
+.rv-cal .ok::after{content:" ✓";color:#6ee7b7}
+.rv-hero .rv-go{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.rv-hero .rv-go button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 22px;border-radius:16px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;background:#fff;color:#0f172a;text-align:center}
+.rv-hero .rv-go button.gh{background:rgba(255,255,255,.08)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.rv-flow{margin-top:18px;padding:22px 22px 18px;border-radius:24px;background:#fff;border:1px solid #e9eef4;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -20px rgba(15,23,42,.18)}
+#review.rv-isdone:not(.rv-open) .rv-flow{display:none}
+.rv-seg{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rv-seg li{cursor:pointer;font:600 12px Inter,sans-serif;color:#94a3b8;text-align:center}
+.rv-seg i{display:block;height:5px;border-radius:99px;background:var(--hair);margin-bottom:7px;transition:background .3s}
+.rv-seg li.dn i{background:#a7f3d0}.rv-seg li.cur i{background:var(--acc)}
+.rv-seg li.cur{color:var(--ink)}
+.rv-panel{display:none;animation:rvIn .35s ease}
+.rv-panel.cur{display:block}
+@keyframes rvIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rv-panel{animation:none}}
+.rv-kick{margin:0;font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.rv-panel h3{margin:6px 0 6px;font:700 23px/1.2 'Instrument Sans',Inter,sans-serif;color:var(--ink);letter-spacing:-.01em}
+#review .rv-why{margin:0 0 18px;padding:0;background:none;font-size:15px;line-height:1.5;color:var(--mut)}
+#review .rv-sub{margin:0 0 12px;font-size:13px;color:#94a3b8}
+#review .rv-in{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
+#review .rv-in[hidden]{display:none!important}
+#review .rv-in label{position:relative;display:block;font:600 12px Inter,sans-serif;color:var(--mut)}
+#review .rv-in label span{position:absolute;left:12px;bottom:13px;color:#94a3b8;font-weight:500;font-size:15px}
+#review .rv-in input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px 10px 12px 26px;border:0;border-radius:14px;background:#f4f7fa;font:600 16px Inter,sans-serif;color:var(--ink);outline:none;transition:box-shadow .15s}
+#review .rv-in input:focus{box-shadow:0 0 0 2px var(--acc);background:#fff}
+.rv-rows{display:grid;gap:16px;margin:4px 0 18px}
+.rv-r{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:baseline}
+.rv-r .nm{font:600 15px Inter,sans-serif;color:var(--ink);display:flex;align-items:center;gap:8px}
+.rv-r .nm i{width:9px;height:9px;border-radius:50%}
+.rv-r .v{font:700 15px Inter,sans-serif;color:var(--ink);text-align:right}
+.rv-r .v small{font-weight:500;color:#94a3b8;font-size:12.5px;margin-left:4px}
+.rv-r .trk{grid-column:1/-1;position:relative;height:8px;border-radius:99px;background:var(--hair)}
+.rv-r .trk i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .5s ease}
+.rv-r .trk b{position:absolute;top:-4px;width:2px;height:16px;border-radius:2px;background:var(--ink);transform:translateX(-1px)}
+.rv-r.off .v{color:#b45309}
+.rv-key{display:flex;align-items:center;gap:6px;font-size:12px;color:#94a3b8;margin:-6px 0 18px}
+.rv-key b{display:inline-block;width:2px;height:12px;background:var(--ink);border-radius:2px}
+.rv-st{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#ecfdf5;color:#065f46;font-size:14.5px;line-height:1.5}
+.rv-st .ic{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 14px Inter,sans-serif}
+.rv-st b{display:block;color:#064e3b;font-size:15.5px}
+.rv-st.warn{background:#fffbeb;color:#78350f}.rv-st.warn .ic{background:#f59e0b}.rv-st.warn b{color:#78350f}
+.rv-st ol{margin:8px 0 0;padding-left:18px}.rv-st li{margin:4px 0}
+.rv-st.mt{background:#f8fafc;color:var(--mut)}.rv-st.mt .ic{background:#cbd5e1}
+#review .rv-tgt{margin-top:16px}
+#review .rv-tgt summary{cursor:pointer;font:600 14px Inter,sans-serif;color:var(--acc);list-style:none}
+#review .rv-tgt summary::-webkit-details-marker{display:none}
+#review .rv-tgt summary::after{content:" +";}
+#review .rv-tgt[open] summary::after{content:" −"}
+#review .rv-tgt label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-top:12px;color:var(--ink)}
+#review .rv-tgt input[type=range]{width:100%;accent-color:var(--acc)}
+#review .rv-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 16px;border:0;border-radius:18px;background:#f8fafc;font-size:14.5px;color:var(--mut)}
+#review .rv-empty a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:#0f172a;color:#fff;text-decoration:none;font:600 14px Inter,sans-serif}
+#review .rv-funds{list-style:none;margin:0;padding:0;display:block}
+#review .rv-funds li{padding:14px 0;border:0;border-bottom:1px solid var(--hair);border-radius:0;font-size:13.5px;color:var(--mut);line-height:1.5}
+#review .rv-funds li:last-child{border-bottom:0}
+#review .rv-funds li b{font-size:15px;color:var(--ink)}
+#review .rv-tag{margin:2px 6px 2px 0}
+#review .rv-checks{list-style:none;margin:0;padding:0;display:block}
+#review .rv-checks li+li{border-top:1px solid var(--hair)}
+#review .rv-checks label{display:flex;gap:14px;align-items:center;padding:14px 2px;border:0;border-radius:0;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+#review .rv-checks input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border-radius:50%;border:2px solid #cbd5e1;display:grid;place-items:center;transition:all .2s;cursor:pointer}
+#review .rv-checks input::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+#review .rv-checks input:checked{background:var(--acc);border-color:var(--acc)}
+#review .rv-checks input:checked::after{opacity:1}
+#review .rv-checks input:checked+span{color:#94a3b8}
+#review .rv-checks small{display:block;margin-top:2px;font:400 13px Inter,sans-serif;color:#94a3b8}
+.rv-rules{margin:4px 0 20px;padding:0;list-style:none;counter-reset:r}
+.rv-rules li{counter-increment:r;display:flex;gap:12px;align-items:baseline;padding:10px 0;font-size:15px;line-height:1.45;color:#334155}
+.rv-rules li::before{content:counter(r);flex:none;width:22px;height:22px;border-radius:50%;background:#ecfdf5;color:var(--acc);font:700 12px Inter,sans-serif;display:grid;place-items:center;transform:translateY(-1px)}
+#review .rv-done{display:block}
+#review .rv-done p{margin:0 0 12px;font-size:13.5px;color:#94a3b8;text-align:center}
+#review .rv-done .btn{width:100%;min-height:54px;border-radius:16px;background:var(--acc);color:#fff;font-size:16px}
+#review .rv-done .btn.ghost{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1px #e2e8f0}
+.rv-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--hair)}
+.rv-back{background:none;border:0;padding:10px 4px;font:600 15px Inter,sans-serif;color:var(--mut);cursor:pointer}
+.rv-back[disabled]{visibility:hidden}
+.rv-next{min-height:48px;padding:0 26px;border:0;border-radius:99px;background:#0f172a;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;transition:transform .15s}
+.rv-next:active{transform:scale(.97)}
+.rv-next[hidden]{display:none}
+.rv-next.wide{width:100%;min-height:52px;border-radius:16px}
+#review .rv-mail{display:block;margin-top:18px;padding:22px;border-radius:24px;border:1px solid #e9eef4;background:#fff;box-shadow:0 12px 32px -22px rgba(15,23,42,.18)}
+#review .rv-mail[hidden]{display:none!important}
+.rv-mail-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.rv-ico{flex:none;width:42px;height:42px;border-radius:14px;background:#ecfdf5;display:grid;place-items:center}
+.rv-ico svg{width:22px;height:22px;fill:none;stroke:#047857;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#review .rv-mail h3{margin:0 0 4px;font:700 18px 'Instrument Sans',Inter,sans-serif;color:var(--ink)}
+#review .rv-mail p{margin:0;font-size:14px;color:var(--mut);line-height:1.5}
+#review .rv-mail form{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+#review .rv-mail form>label.ok,#review .rv-mail form>button,#review .rv-mail form>.msg,#review .rv-mail form>.pv{grid-column:1/-1}
+#review .rv-mail input[type=email],#review .rv-mail input[type=text]{padding:13px 14px;border:0;border-radius:14px;background:#f4f7fa;font-size:15px}
+#review .rv-mail input[type=email]:focus,#review .rv-mail input[type=text]:focus{outline:none;box-shadow:0 0 0 2px var(--acc);background:#fff}
+#review .rv-mail label.ok{font-size:12px;color:#94a3b8;margin:4px 0}
+#review .rv-mail .msg:empty{display:none}
+#review .rv-gloss{margin:18px 0 0;border:0;background:none}
+#review .rv-gloss summary{justify-content:center;padding:12px;font:600 14px Inter,sans-serif;color:var(--acc)}
+#review .rv-gloss summary::before{width:20px;height:20px;font-size:12px}
+#review .rv-gloss dl{padding:6px 0 0;display:block}
+#review .rv-gloss dl div{padding:12px 2px;border-radius:0;background:none;border-bottom:1px solid var(--hair)}
+#review .rv-note{margin:14px auto 0;text-align:center;font-size:12px;color:#94a3b8;max-width:none}
+#review .term{border-bottom:1px dashed #6ee7b7}
+@media(max-width:600px){
+ #review.band{padding-top:16px}
+ .rv-hero{padding:22px 20px 18px;border-radius:22px}
+ .rv-flow{padding:18px 16px 14px;border-radius:22px;margin-top:14px}
+ #review .rv-mail{padding:18px 16px}
+ #review .rv-mail form{grid-template-columns:1fr}
+ .rv-nav{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:#fff;margin:18px -16px -14px;padding:12px 16px;border-radius:0 0 22px 22px}
+}
+</style>
 </head>
 <body>
 <nav><div class="wrap">
@@ -1587,65 +1714,76 @@ section.band.sub-on{padding-top:36px}
 <p class="note">For your information only, not advice. Values come from your statement or what you typed. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
 </div>
 </div></section>
-<section class="band" id="review" data-page="me"><div class="wrap">
-<span class="lvl">Portfolio review</span>
-<h2>Check in three times a year. <em>Then leave it alone.</em></h2>
-<p class="lede">April, August, December. 15 minutes. Most times the right answer is: change nothing.</p>
-<details class="rv-gloss" id="rvGloss"><summary>New here? What these words mean <span>Tap any dotted word too</span></summary><dl id="rvGlossList"></dl></details><div class="rv-wrap">
-<div class="rv-head" id="rvHead"></div>
-<div class="rv-card">
-<h3><span class="n">1</span>Your mix: now vs plan</h3><p class="rv-why"><b>Why:</b> over time some funds grow faster, so your money drifts away from the split you planned. This step shows how far.</p>
+<section class="band" id="review" data-page="me"><div class="wrap rv2">
+<div class="rv-hero" id="rvHead"></div>
+<div class="rv-flow" id="rvFlow">
+<ol class="rv-seg" id="rvSeg"><li data-go="0"><i></i><span>Mix</span></li><li data-go="1"><i></i><span>Funds</span></li><li data-go="2"><i></i><span>Life</span></li><li data-go="3"><i></i><span>Finish</span></li></ol>
+
+<div class="rv-panel" data-step="0">
+<p class="rv-kick">Step 1 of 3</p>
+<h3>Is your mix still on plan?</h3>
+<p class="rv-why">Some funds grow faster than others, so your split slowly drifts. This shows how far.</p>
 <p class="rv-sub" id="rvSrc"></p>
 <div id="rvManual" class="rv-in" hidden>
-<label>Equity ₹<input type="number" min="0" step="1000" inputmode="numeric" data-m="e"></label>
-<label>Hybrid ₹<input type="number" min="0" step="1000" inputmode="numeric" data-m="h"></label>
-<label>Debt ₹<input type="number" min="0" step="1000" inputmode="numeric" data-m="d"></label>
+<label>Equity<span>₹</span><input type="number" min="0" step="1000" inputmode="numeric" placeholder="0" data-m="e"></label>
+<label>Hybrid<span>₹</span><input type="number" min="0" step="1000" inputmode="numeric" placeholder="0" data-m="h"></label>
+<label>Debt<span>₹</span><input type="number" min="0" step="1000" inputmode="numeric" placeholder="0" data-m="d"></label>
 </div>
-<div class="rv-bars" id="rvBars"></div>
-<div class="rv-legend"><span><b style="background:#047857"></b>Equity</span><span><b style="background:#6366f1"></b>Hybrid</span><span><b style="background:#94a3b8"></b>Debt</span></div>
-<div class="rv-drift" id="rvDrift"></div>
+<div class="rv-rows" id="rvBars"></div>
+<div id="rvDrift" hidden></div>
 <div id="rvFix"></div>
-<details class="rv-tgt" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;font-size:13.5px;color:#047857">Change my plan's mix</summary>
+<details class="rv-tgt"><summary>Change my plan's mix</summary>
 <label>Equity <output id="rvTeO"></output></label><input type="range" id="rvTe" min="0" max="100" step="5">
 <label>Hybrid <output id="rvThO"></output></label><input type="range" id="rvTh" min="0" max="100" step="5">
-<p class="rv-sub" style="margin:8px 0 0">Debt is the rest. Starts from your bot plan.</p>
+<p class="rv-sub">Debt is the rest. Starts from your bot plan.</p>
 </details>
 </div>
-<div class="rv-card">
-<h3><span class="n">2</span>Fund check</h3><p class="rv-why"><b>Why:</b> to spot costly Regular plans and see each fund next to others of its own type. Facts only, not a reason to sell on their own.</p>
-<p class="rv-sub">Facts next to the middle fund of the same type. Judge over 3+ years, never one bad quarter.</p>
+
+<div class="rv-panel" data-step="1">
+<p class="rv-kick">Step 2 of 3</p>
+<h3>How are your funds doing?</h3>
+<p class="rv-why">Each fund next to the middle fund of its own type, over 3 years. Facts, not a reason to sell.</p>
 <div id="rvFunds"></div>
 </div>
-<div class="rv-card">
-<h3><span class="n">3</span>Life check</h3><p class="rv-why"><b>Why:</b> a new job, marriage or a goal coming close matters more than any market move.</p>
 
+<div class="rv-panel" data-step="2">
+<p class="rv-kick">Step 3 of 3</p>
+<h3>Has life changed?</h3>
+<p class="rv-why">A new job or a goal coming close matters more than any market move. Tick what you've looked at.</p>
 <ul class="rv-checks" id="rvChecks"></ul>
 </div>
-<div class="rv-card" style="background:#f8fafc">
-<h3>The rules of a good review</h3>
-<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;color:#475569;line-height:1.7">
-<li>Fix the mix with new money first. Selling can mean tax and exit load.</li>
-<li>Only move if a split is off by more than 5 points.</li>
-<li>Don't drop a fund for one bad year. Compare it with its own type over 3+ years.</li>
-<li>Goals near (under 3 years)? Shift that money to debt bit by bit.</li>
-<li>Between reviews: keep the SIP going, don't check daily.</li>
-</ul>
+
+<div class="rv-panel" data-step="3">
+<p class="rv-kick">Almost done</p>
+<h3>Five rules to remember</h3>
+<ol class="rv-rules">
+<li>Fix the mix with new money first. Selling can mean tax.</li>
+<li>Only act if a type is off by more than 5 points.</li>
+<li>Never drop a fund for one bad year.</li>
+<li>Goal under 3 years away? Shift it to debt bit by bit.</li>
+<li>Between reviews, keep the SIP going. Don't check daily.</li>
+</ol>
+<div class="rv-done" id="rvDone"></div>
 </div>
-<div class="rv-done" id="rvDone"></div><div class="rv-mail" id="rvMail" hidden>
-<div><h3>Get a reminder before each review</h3>
-<p>One email a week before April, August and December, with the three steps in plain words. Nothing else.</p>
-<ul><li>Free. Unsubscribe in one tap.</li><li>We only ask for your name and email. Your funds stay on your phone.</li></ul></div>
+
+<div class="rv-nav"><button type="button" class="rv-back" id="rvBack">Back</button><button type="button" class="rv-next" id="rvNext">Next</button></div>
+</div>
+
+<div class="rv-mail" id="rvMail" hidden>
+<div class="rv-mail-top"><span class="rv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><div><h3>Get a nudge before each review</h3>
+<p>One short email before April, August and December. Nothing else. Unsubscribe in one tap.</p></div></div>
 <form id="rvMailForm" novalidate>
-<input type="text" name="FIRSTNAME" id="rvMailName" placeholder="Your first name" autocomplete="given-name" maxlength="40" required aria-label="Your first name"><input type="email" name="EMAIL" id="rvMailEmail" placeholder="you@example.com" autocomplete="email" required aria-label="Your email">
+<input type="text" name="FIRSTNAME" id="rvMailName" placeholder="First name" autocomplete="given-name" maxlength="40" required aria-label="Your first name"><input type="email" name="EMAIL" id="rvMailEmail" placeholder="Email" autocomplete="email" required aria-label="Your email">
 <label class="ok"><input type="checkbox" id="rvMailOk" name="OPT_IN" value="1">I agree to get review reminder emails from Nivesho. My name and email are stored by Brevo, our email service, only for these emails.</label>
 <span class="hp" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></span>
 <input type="hidden" name="locale" value="en">
-<button type="submit" class="btn pri">Email me before each review</button>
+<button type="submit" class="rv-next wide">Email me before each review</button>
 <p class="msg" id="rvMailMsg" role="status"></p>
 </form>
 </div>
-</div>
-<p class="note" style="margin-top:18px;max-width:none">Saved only on this phone. A checklist and calculator for learning, not advice; tax and exit loads depend on your case. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+
+<details class="rv-gloss" id="rvGloss"><summary>What these words mean</summary><dl id="rvGlossList"></dl></details>
+<p class="note rv-note">Saved only on this phone. A checklist for learning, not advice; tax and exit loads depend on your case. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
 </div></section>
 <div class="pgnext" id="pgNext"></div>
 <footer class="band"><div class="wrap">
@@ -2676,6 +2814,7 @@ function now(){
 }
 const COL={e:'#047857',h:'#6366f1',d:'#94a3b8'},NAME={e:'Equity',h:'Hybrid',d:'Debt'};
 const bar=(lab,p)=>`<div class="rv-bar"><span>${lab}</span><div>${['e','h','d'].map(k=>p[k]>0?`<i style="width:${p[k]}%;background:${COL[k]}">${p[k]>=12?Math.round(p[k])+'%':''}</i>`:'').join('')}</div></div>`;
+const rows=(nw,tg,dr)=>['e','h','d'].map(k=>`<div class="rv-r${dr&&Math.abs(dr[k])>5?' off':''}"><span class="nm"><i style="background:${COL[k]}"></i>${NAME[k]}</span><span class="v">${nw?Math.round(nw[k])+'%':''}<small>plan ${Math.round(tg[k])}%</small></span><div class="trk">${nw?`<i style="width:${Math.min(100,nw[k])}%;background:${COL[k]}"></i>`:''}<b style="left:${tg[k]}%"></b></div></div>`).join('')+'<div class="rv-key"><b></b> your plan</div>';
 let FD=null;
 fetch('funddata.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(d=>{if(d){FD=d;renderFunds()}}).catch(()=>{});
 const norm=s=>' '+String(s).toLowerCase().replace(/\(.*?\)/g,' ').replace(/[-–_,.&/]/g,' ').replace(/\b(fund|plan|direct|regular|growth|option|idcw|dividend|payout|reinvestment|the|mf|mutual|scheme)\b/g,' ').replace(/\s+/g,' ').trim()+' ';
@@ -2684,7 +2823,7 @@ const med=(ci,i)=>{const v=FD.rows.filter(r=>r[2]===ci&&r[i]!=null).map(r=>r[i])
 const pc=v=>v==null?'–':(v*100).toFixed(1)+'%';
 function renderFunds(){
  const box=q('rvFunds');if(!box)return;const pf=rd('nv-portfolio');
- if(!(pf&&pf.funds&&pf.funds.length)){box.innerHTML=`<div class="rv-empty">Add your funds on the <a href="#me" data-rvtab="me">My funds</a> tab to see each one next to its type.</div>`;return}
+ if(!(pf&&pf.funds&&pf.funds.length)){box.innerHTML=`<div class="rv-empty">Add your funds once and we'll line each one up against its type.<a href="#me" data-rvtab="me">Add my funds</a></div>`;return}
  box.innerHTML='<ul class="rv-funds">'+pf.funds.map(f=>{
   const dir=/direct/i.test(f.name)?'d':/regular/i.test(f.name)?'r':'';const r=match(f.name);let facts='',look='';
   if(r){const ci=r[2],m3=med(ci,4),mt=med(ci,8);facts=`${E(FD.cats[ci][0])} · 3-yr return ${pc(r[4])} <span style="color:#94a3b8">(type middle ${pc(m3)})</span> · cost ${r[8]!=null?r[8].toFixed(2)+'%':'–'} <span style="color:#94a3b8">(middle ${mt!=null?mt.toFixed(2)+'%':'–'})</span>`;
@@ -2706,31 +2845,39 @@ function renderReview(){
  const s=st(),d=new Date(),p=period(d),pk=key(p.y,p.m),nx=nextAfter(p),done=s.done&&s.done[pk];
  const isMonth=RM.includes(d.getMonth());
  const prevOf=x=>{const i=RM.indexOf(x.m);return i>0?{y:x.y,m:RM[i-1]}:{y:x.y-1,m:RM[2]}};const p1=prevOf(p),cyc=[prevOf(p1),p1,p];
- q('rvHead').innerHTML=`<div><span class="rv-pill ${done?'ok':''}">${done?'Done':isMonth?'Due this month':'Due'}</span><h3>${MON[p.m]} ${p.y} review</h3><p>${done?`Done on ${new Date(done).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}. Next: ${MON[nx.m]} ${nx.y}. Until then, keep the SIP going.`:'Three steps below, about 15 minutes. Then mark it done.'}</p></div>`+
-  `<div class="rv-tl" aria-label="Last three reviews">${cyc.map(c=>{const k=key(c.y,c.m);return `<span class="${s.done&&s.done[k]?'done':''}${k===pk?' cur':''}"><i></i>${MON[c.m].slice(0,3)} ${String(c.y).slice(2)}</span>`}).join('')}<span><i style="border-style:dashed"></i>${MON[nx.m].slice(0,3)} ${String(nx.y).slice(2)}</span></div>`;
+ const dd=x=>Math.max(0,Math.ceil((x-d)/864e5));
+ const nxS=new Date(nx.y,nx.m,1),endM=new Date(p.y,p.m+1,0,23,59),nx2=nextAfter(nx);
+ const sec=q('review');sec.classList.toggle('rv-isdone',!!done);if(!done)sec.classList.remove('rv-open');
+ const cal=[p,nx,nx2].map((c,i)=>{const k=key(c.y,c.m);return `<span class="${i===0&&!done?'on':''}${s.done&&s.done[k]?' ok':''}">${MON[c.m].slice(0,3)}<small>${c.y}</small></span>`}).join('');
+ if(done){
+  const st0=new Date(done),tot0=Math.max(1,nxS-st0),pr=Math.min(1,Math.max(0,(d-st0)/tot0)),C=2*Math.PI*40,n0=dd(nxS);
+  q('rvHead').innerHTML=`<div class="k">${MON[p.m]} review done ✓</div><div class="rv-big"><div class="rwrap"><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pr)}"/></svg><div class="rnum">${n0}<small>days</small></div></div><h3>Next review<br>in ${MON[nx.m]}</h3></div><p>Until then, keep your SIP going and let it grow. We'll remind you.</p><div class="rv-cal">${cal}</div><div class="rv-go"><button type="button" class="gh" id="rvReopen">See my answers</button></div>`;
+ }else{
+  const open=isMonth&&d.getMonth()===p.m;
+  q('rvHead').innerHTML=`<div class="k">Portfolio review</div><h3>Your ${MON[p.m]} review is ${open?'open':'waiting'}</h3><p>${open?`15 minutes, 3 quick steps. Closes in ${dd(endM)} days.`:'15 minutes, 3 quick steps. Catch up whenever you like.'} Most times the answer is: change nothing.</p><div class="rv-cal">${cal}</div><div class="rv-go"><button type="button" id="rvStart">Start my review</button></div>`;
+ }
  /* mix */
  const tg=target(),n=now(),tot=n.t.e+n.t.h+n.t.d;
  q('rvTe').value=tg.e;q('rvTh').value=tg.h;q('rvTeO').textContent=tg.e+'%';q('rvThO').textContent=tg.h+'%';
- q('rvSrc').textContent=n.src==='pf'?`From the ${n.funds.length} fund${n.funds.length>1?'s':''} on My funds (${R(tot)}). Plan: ${s.target?'your own mix':botTarget()?'your bot plan':'a common 70/20/10 mix'}.`:'Type what you hold in each type, or add your funds on the My funds tab.';
+ q('rvSrc').textContent=n.src==='pf'?`From the ${n.funds.length} fund${n.funds.length>1?'s':''} on My funds (${R(tot)}). Plan: ${s.target?'your own mix':botTarget()?'your bot plan':'a common 70/20/10 mix'}.`:'Type roughly what you hold in each, or add your funds on My funds.';
  q('rvManual').hidden=n.src==='pf';
  if(n.src!=='pf'){const m=s.manual||{};q('rvManual').querySelectorAll('[data-m]').forEach(i=>{if(document.activeElement!==i)i.value=m[i.dataset.m]||''})}
- if(!tot){q('rvBars').innerHTML=bar('Plan',tg);q('rvDrift').innerHTML='';q('rvFix').innerHTML='<div class="rv-empty">Add amounts to compare with your plan.</div>';}
+ if(!tot){q('rvBars').innerHTML=rows(null,tg);q('rvFix').innerHTML='<div class="rv-st mt"><span class="ic">i</span><div><b>Add your amounts</b>Type what you hold above to compare with your plan.</div></div>';}
  else{
   const nw={e:n.t.e/tot*100,h:n.t.h/tot*100,d:n.t.d/tot*100};
-  q('rvBars').innerHTML=bar('Now',nw)+bar('Plan',tg);
   const dr={e:nw.e-tg.e,h:nw.h-tg.h,d:nw.d-tg.d};
-  q('rvDrift').innerHTML=['e','h','d'].map(k=>`<div class="${Math.abs(dr[k])>5?'off':''}">${NAME[k]}<b>${dr[k]>=0?'+':''}${Math.round(dr[k])} pts</b></div>`).join('');
+  q('rvBars').innerHTML=rows(nw,tg,dr);
   const over=['e','h','d'].sort((a,b)=>dr[b]-dr[a])[0],under=['e','h','d'].sort((a,b)=>dr[a]-dr[b])[0];
-  if(Math.max(...Object.values(dr).map(Math.abs))<=5)q('rvFix').innerHTML=`<div class="rv-fix"><p><b>On plan.</b> Every type is within 5 points. Change nothing. That's a good review.</p></div>`;
+  if(Math.max(...Object.values(dr).map(Math.abs))<=5)q('rvFix').innerHTML=`<div class="rv-st"><span class="ic">✓</span><div><b>You're on plan</b>Every type is within 5 points. Change nothing.</div></div>`;
   else{const need=tg[under]/100*tot-n.t[under],move=Math.min(n.t[over]-tg[over]/100*tot,need);
    const add=Math.max(0,(n.t[under]-tg[under]/100*tot)/(tg[under]/100-1));
-   q('rvFix').innerHTML=`<div class="rv-fix warn"><p><b>${NAME[over]} is ${Math.round(dr[over])} points over plan.</b> ${over==='e'?'Usually because shares grew faster. ':''}Two ways back:</p><p>1. <b>New money first:</b> put about ${R(Math.ceil(add/500)*500)} of new money (top-ups or the next few SIPs) into ${NAME[under].toLowerCase()} funds. Nothing sold, no tax.</p><p>2. <b>Faster:</b> switch about ${R(Math.ceil(move/500)*500)} from ${NAME[over].toLowerCase()} to ${NAME[under].toLowerCase()}. This counts as selling: check tax and exit load first.</p></div>`}
+   q('rvFix').innerHTML=`<div class="rv-st warn"><span class="ic">!</span><div><b>${NAME[over]} is ${Math.round(dr[over])} points over</b>Two ways back:<ol><li><b style="display:inline">New money first.</b> Put about ${R(Math.ceil(add/500)*500)} of new money into ${NAME[under].toLowerCase()} funds. Nothing sold, no tax.</li><li><b style="display:inline">Faster.</b> Switch about ${R(Math.ceil(move/500)*500)} to ${NAME[under].toLowerCase()}. Counts as selling: check tax and exit load.</li></ol></div></div>`}
  }
  /* checks */
  const ck=(s.checks&&s.checks[pk])||{};
  q('rvChecks').innerHTML=CHECKS.map(c=>`<li><label><input type="checkbox" data-ck="${c[0]}" ${ck[c[0]]?'checked':''}><span>${E(c[1])}<small>${E(c[2])}</small></span></label></li>`).join('');
  const nck=CHECKS.filter(c=>ck[c[0]]).length;
- q('rvDone').innerHTML=done?`<p>Review done for ${MON[p.m]}. See you in ${MON[nx.m]}.</p><button type="button" class="btn ghost" id="rvUndo">Undo</button>`:`<p>${nck}/${CHECKS.length} life checks ticked. Tick what you've looked at, then mark the review done.</p><button type="button" class="btn pri" id="rvMark">Mark review done</button>`;
+ q('rvDone').innerHTML=done?`<p>Done for ${MON[p.m]}. See you in ${MON[nx.m]}.</p><button type="button" class="btn ghost" id="rvUndo">Undo</button>`:`<p>${nck} of ${CHECKS.length} life checks ticked</p><button type="button" class="btn pri" id="rvMark">Mark my review done</button>`;
  q('rvMark')?.addEventListener('click',()=>{const s2=st();s2.done=s2.done||{};s2.done[pk]=new Date().toISOString();save(s2);renderReview();tabDot();toast(`Review done. Next one: ${MON[nx.m]} ${nx.y}.`)});
  q('rvUndo')?.addEventListener('click',()=>{const s2=st();if(s2.done)delete s2.done[pk];save(s2);renderReview();tabDot()});
  renderFunds();
@@ -2779,7 +2926,7 @@ const pats=T.map((t,i)=>({i,re:new RegExp('\\b('+t[3].join('|')+')\\b','i')}));
 const SKIP=['BUTTON','INPUT','TEXTAREA','SELECT','SCRIPT','STYLE','A','OUTPUT','SUMMARY','DT','DD','H2','H3'];
 function decorate(){
  obs.disconnect();
- box.querySelectorAll('.rv-card,.rv-head,.rv-done,.lede').forEach(card=>{
+ box.querySelectorAll('.rv-why').forEach(card=>{
   if(card.closest('#rvGloss'))return;
   const used=new Set([...card.querySelectorAll('.term')].map(x=>x.dataset.t));
   const walker=document.createTreeWalker(card,NodeFilter.SHOW_TEXT,{acceptNode:n=>{let p=n.parentElement;while(p&&p!==card){if(SKIP.includes(p.tagName)||p.classList.contains('term'))return NodeFilter.FILTER_REJECT;p=p.parentElement}return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
@@ -2827,6 +2974,29 @@ f.addEventListener('submit',async e=>{
  }catch(err){msg.className='msg err';msg.textContent='Could not reach the email service. Try again later.'}
  b.disabled=false;b.textContent='Email me before each review';
 });
+})();
+</script>
+<script>/* NV-V11 */
+(function(){
+const sec=document.getElementById('review');if(!sec)return;
+const $=id=>document.getElementById(id);
+const P=[...sec.querySelectorAll('.rv-panel')],S=[...sec.querySelectorAll('#rvSeg li')];
+let cur=0;
+function show(i,scroll){cur=Math.max(0,Math.min(P.length-1,i));
+ P.forEach((p,j)=>p.classList.toggle('cur',j===cur));
+ S.forEach((s,j)=>{s.classList.toggle('cur',j===cur);s.classList.toggle('dn',j<cur)});
+ $('rvBack').disabled=cur===0;$('rvNext').hidden=cur===P.length-1;
+ $('rvNext').textContent=cur===0?'Next: funds':cur===1?'Next: life':'Next: finish';
+ if(scroll){const f=$('rvFlow'),nh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh'))||57;const t=f.getBoundingClientRect().top;if(t<nh+50||t>innerHeight*.4)scrollTo({top:scrollY+t-nh-60,behavior:'smooth'})}}
+$('rvNext').addEventListener('click',()=>show(cur+1,true));
+$('rvBack').addEventListener('click',()=>show(cur-1,true));
+$('rvSeg').addEventListener('click',e=>{const l=e.target.closest('[data-go]');if(l)show(+l.dataset.go,true)});
+sec.addEventListener('click',e=>{
+ if(e.target.closest('#rvStart')){show(0,true)}
+ if(e.target.closest('#rvReopen')){sec.classList.add('rv-open');show(0,true)}
+ if(e.target.closest('#rvMark')){setTimeout(()=>{show(0);sec.classList.remove('rv-open');$('rvHead').scrollIntoView({behavior:'smooth',block:'center'})},60)}
+});
+show(0);
 })();
 </script>
 </body>
