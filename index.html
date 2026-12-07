@@ -1634,10 +1634,10 @@ section.band.sub-on{padding-top:36px}
 <div class="rv-done" id="rvDone"></div><div class="rv-mail" id="rvMail" hidden>
 <div><h3>Get a reminder before each review</h3>
 <p>One email a week before April, August and December, with the three steps in plain words. Nothing else.</p>
-<ul><li>Free. Unsubscribe in one tap.</li><li>Personal: your name and a tip for your goal. Your funds stay on your phone.</li></ul></div>
+<ul><li>Free. Unsubscribe in one tap.</li><li>We only ask for your name and email. Your funds stay on your phone.</li></ul></div>
 <form id="rvMailForm" novalidate>
-<input type="text" name="FIRSTNAME" id="rvMailName" placeholder="Your first name" autocomplete="given-name" maxlength="40" required aria-label="Your first name"><input type="email" name="EMAIL" id="rvMailEmail" placeholder="you@example.com" autocomplete="email" required aria-label="Your email"><select name="GOAL" id="rvMailGoal" aria-label="What are you investing for? (optional)" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:15px;background:#fff;color:#0f172a"><option value="">What are you investing for? (optional)</option><option>First home</option><option>Retirement</option><option>Child's education</option><option>Travel or a big purchase</option><option>Building wealth</option><option>Emergency fund</option></select>
-<label class="ok"><input type="checkbox" id="rvMailOk" name="OPT_IN" value="1">I agree to get review reminder emails from Nivesho. My name, email and goal are stored by Brevo, our email service, only for these emails.</label>
+<input type="text" name="FIRSTNAME" id="rvMailName" placeholder="Your first name" autocomplete="given-name" maxlength="40" required aria-label="Your first name"><input type="email" name="EMAIL" id="rvMailEmail" placeholder="you@example.com" autocomplete="email" required aria-label="Your email">
+<label class="ok"><input type="checkbox" id="rvMailOk" name="OPT_IN" value="1">I agree to get review reminder emails from Nivesho. My name and email are stored by Brevo, our email service, only for these emails.</label>
 <span class="hp" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></span>
 <input type="hidden" name="locale" value="en">
 <button type="submit" class="btn pri">Email me before each review</button>
@@ -2803,7 +2803,7 @@ decorate();
 
 <script>/* NV-V8 */
 (function(){
-const NV_BREVO_FORM='https://c95897fd.sibforms.com/serve/MUIFAKPEy8sqD1e5uGgj4DqWcxG-mFRv4AeB7TzbMrAYnQR36mAVLjNUiU7I5I-bXLEZz7-Ce-qghnfmUtD6G5pvisy7SXYSqXdz7lxSuC6mtENq4Pa6_c5p4q3WhvTHdAWiPmazXIZ2o1eWDv5h9le_DgaDW9DE2xnfKD5nsJDKS4wDXGWKjZosm_313hRila909FL78r2pIw1AOQ';  // Brevo form link, e.g. https://xxxx.sibforms.com/serve/MUIF...
+const NV_BREVO_FORM='https://c95897fd.sibforms.com/serve/MUIFAKPEy8sqD1e5uGgj4DqWcxG-mFRv4AeB7TzbMrAYnQR36mAVLjNUiU7I5I-bXLEZz7-Ce-qghnfmUtD6G5pvisy7SXYSqXdz7lxSuC6mtENq4Pa6_c5p4q3WhvTHdAWiPmazXIZ2o1eWDv5h9le_DgaDW9DE2xnfKD5nsJDKS4wDXGWKjZosm_313hRila909FL78r2pIw1AOQ==';  // Brevo form link, e.g. https://xxxx.sibforms.com/serve/MUIF...
 const box=document.getElementById('rvMail');if(!box)return;
 const PRIVATE=/Private research output/.test((document.body.firstElementChild||{}).textContent||'');
 if(!NV_BREVO_FORM&&!PRIVATE)return;
@@ -2823,7 +2823,7 @@ f.addEventListener('submit',async e=>{
  const b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
  try{await fetch(NV_BREVO_FORM,{method:'POST',mode:'no-cors',body:new FormData(f)});
   try{localStorage.setItem('nv-mail','1')}catch(e){}
-  msg.textContent='Almost done, '+nm+': check your inbox and tap the confirm link.';f.reset();
+  msg.textContent='You\'re in, '+nm+'. We\'ll email you before each review.';f.reset();
  }catch(err){msg.className='msg err';msg.textContent='Could not reach the email service. Try again later.'}
  b.disabled=false;b.textContent='Email me before each review';
 });
