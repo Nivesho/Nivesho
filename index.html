@@ -2079,7 +2079,7 @@ const T={
  sd:{n:'Short duration debt fund',cat:'Short Duration',r:7,c:'#e2e8f0',why:'Steadier than shares. Holds the part of the money that must not swing much.'},
  ch:{n:'Conservative hybrid fund',cat:'Conservative Hybrid',r:8,c:'#cbd5e1',why:'Mostly bonds with a small slice of shares, for a little growth without big falls.'},
  mul:{n:'Multi asset allocation fund',cat:'Multi Asset Allocation',r:9.5,c:'#fcd34d',why:'The cushion: shares, bonds and gold in one fund (at least 10% in each of 3+ asset classes). Every plan for 3+ years holds one, so a fall in any one asset hurts less.'},
- baf:{n:'Balanced advantage fund',cat:'Balanced Advantage',r:10,c:'#93c5fd',why:'Moves between shares and bonds by itself: fewer shares when markets look expensive, more when cheap. Keeps you invested through falls.'},
+ baf:{n:'Balanced advantage fund',cat:'Balanced Advantage',r:10,c:'#93c5fd',why:'Moves between shares and bonds by itself: fewer shares when markets look expensive, more when cheap. Made for 3–5 year goals: more growth than debt, and taxed like equity when it holds 65%+ in shares.'},
  lc:{n:'Large cap fund',cat:'Large Cap',r:12,c:'#34d399',why:'The core: a manager picks among India\'s 100 biggest companies, the steadiest part of the share market.'},
  flx:{n:'Flexi cap fund',cat:'Flexi Cap',r:12,c:'#5eead4',why:'A manager picks across company sizes. The bot picks one that shares few companies with the large cap fund.'},
  mid:{n:'Mid cap fund',cat:'Mid Cap',r:13,c:'#a5b4fc',why:'Faster-growing companies. Capped at 20% of the plan because they can fall 40% in bad years.'},
@@ -2095,10 +2095,11 @@ $('botRisk').innerHTML=RISK.map((r,i)=>`<label class="opt"><input type="radio" n
 $('botYrs').value=GOALS[gi][1];
 function mix(h,r){
  if(h<=1)return[['liq',100]];
- if(h<=3)return r?[['sd',60],['liq',40]]:[['liq',60],['sd',40]];
- if(h<=5)return[[['sd',50],['ch',50]],[['baf',50],['sd',30],['lc',20]],[['baf',40],['lc',40],['sd',20]]][r];
+ /* NV-V15 */if(h<=2)return r?[['sd',60],['liq',40]]:[['liq',60],['sd',40]];
+ if(h<=3)return[[['liq',60],['sd',40]],[['baf',40],['sd',60]],[['baf',60],['sd',40]]][r];
+ if(h<=5)return[[['baf',40],['sd',40],['ch',20]],[['baf',60],['sd',20],['lc',20]],[['baf',50],['lc',30],['sd',20]]][r];
  if(h<=7)return[[['baf',50],['lc',30],['sd',20]],[['lc',45],['flx',35],['sd',20]],[['lc',45],['flx',40],['mid',15]]][r];
- return[[['lc',45],['baf',35],['sd',20]],[['lc',35],['flx',25],['mid',15],['baf',25]],[['lc',35],['flx',30],['mid',20],['agg',15]]][r];
+ return[[['lc',45],['baf',35],['sd',20]],[['lc',45],['flx',35],['mid',20]],[['lc',35],['flx',30],['mid',20],['agg',15]]][r];
 }
 let F=null;
 fetch('funddata.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(D=>{if(!D)return;F={};D.cats.forEach((c,ci)=>{const rs=D.rows.filter(x=>x[2]===ci),t=rs.map(x=>x[8]).filter(v=>v!=null).sort((a,b)=>a-b);F[c[0]]={n:rs.length,ter:t.length?t[t.length>>1]:null}});botRun()}).catch(()=>{});
