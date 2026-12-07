@@ -2343,15 +2343,25 @@ const FACTS=[['SIP money in Oct 2026','₹32,160 cr'],['SIP accounts paying in',
 const nf=v=>v.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const sg=(p,c)=>`<span class="${p>=0?'up':'dn'}">${p>=0?'▲':'▼'} ${nf(Math.abs(p))} (${Math.abs(c).toFixed(2)}%)</span>`;
 /* NV-V9 tick */
-const drawTick=(TK,asof)=>{
+const drawTick=(TK,asof,note)=>{
 let one=TK.map(t=>`<div class="ti"><b>${esc(t[0])}</b><span>${nf(t[1])}</span>${sg(t[2],t[3])}</div>`).join('');
 let set=one+FACTS.map(f=>`<div class="ti fact"><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join('')+one;
-set+=`<div class="ti"><small>Closing points, ${esc(asof)} · Source: BSE, NSE (via Yahoo Finance), AMFI</small></div>`;
+set+=`<div class="ti"><small>${note?esc(note):'Closing points, '+esc(asof)+' · Source: BSE, NSE (via Yahoo Finance), AMFI'}</small></div>`;
 $('tickTrack').innerHTML=`<div style="display:flex">${set}</div><div style="display:flex" aria-hidden="true">${set}</div>`;
 const tb=document.querySelector('.tick');if(tb)tb.setAttribute('aria-label','Sensex and Nifty 50 closing points, '+asof);
 };
 drawTick(TK,'27 Nov 2026');
-fetch('funddata.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(d=>{const t=d&&d.ticker;if(t&&t.items&&t.items.length===2&&t.asof)drawTick(t.items,t.asof)}).catch(()=>{});
+/* NV-V16 */let gotLive=false;
+fetch('funddata.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(d=>{const t=d&&d.ticker;if(!gotLive&&t&&t.items&&t.items.length===2&&t.asof)drawTick(t.items,t.asof)}).catch(()=>{});
+const liveTick=async()=>{try{
+ const q=s=>fetch('https://scanner.tradingview.com/symbol?symbol='+s+'&fields=close,change,change_abs').then(r=>r.ok?r.json():Promise.reject());
+ const [sx,nf50]=await Promise.all([q('BSE:SENSEX'),q('NSE:NIFTY')]);if(!(sx&&sx.close&&nf50&&nf50.close))return;
+ const ist=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4),mm=ist.getHours()*60+ist.getMinutes(),open=ist.getDay()>0&&ist.getDay()<6&&mm>=555&&mm<=930;
+ gotLive=true;
+ drawTick([['Sensex',sx.close,sx.change_abs,sx.change],['Nifty 50',nf50.close,nf50.change_abs,nf50.change]],'',open?'Live · up to 15 min delay · Source: TradingView':'Last traded price · market closed · Source: TradingView');
+ const tb=document.querySelector('.tick');if(tb)tb.setAttribute('aria-label','Sensex and Nifty 50, '+(open?'live, up to 15 minutes delayed':'last traded price'));
+}catch(e){}};
+liveTick();setInterval(()=>{if(!document.hidden)liveTick()},60000);
 }
 /* Scroll reveal */
 if(!reduce&&'IntersectionObserver' in window){const els=document.querySelectorAll('section.band > .wrap > *');const ior=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ior.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});els.forEach(el=>{const i=[...el.parentNode.children].indexOf(el);el.style.transitionDelay=Math.min(i,4)*90+'ms';el.classList.add('rv');ior.observe(el)});setTimeout(()=>els.forEach(el=>el.classList.add('in')),8000)}
