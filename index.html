@@ -1169,6 +1169,12 @@ section.band.sub-on{padding-top:36px}
 .drawer.open{transform:none}
 nav .menubtn{order:-1;margin:0 12px 0 0}
 </style>
+<style>/* NV-V13 */
+.bfund h4 .role{display:inline-block;vertical-align:2px;margin-right:8px;padding:2px 8px;border-radius:99px;font:600 11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:#f1f5f9;color:#475569}
+.bfund h4 .role[data-r=Grow]{background:#ecfdf5;color:#047857}
+.bfund h4 .role[data-r=Balance]{background:#eef2ff;color:#4338ca}
+.bfund h4 .role[data-r=Cushion]{background:#fef3c7;color:#92400e}
+</style>
 </head>
 <body>
 <nav><div class="wrap">
@@ -2054,11 +2060,13 @@ const T={
  sd:{n:'Short duration debt fund',cat:'Short Duration',r:7,c:'#e2e8f0',why:'Steadier than shares. Holds the part of the money that must not swing much.'},
  ch:{n:'Conservative hybrid fund',cat:'Conservative Hybrid',r:8,c:'#cbd5e1',why:'Mostly bonds with a small slice of shares, for a little growth without big falls.'},
  mul:{n:'Multi asset allocation fund',cat:'Multi Asset Allocation',r:9.5,c:'#fcd34d',why:'The cushion: shares, bonds and gold in one fund (at least 10% in each of 3+ asset classes). Every plan for 3+ years holds one, so a fall in any one asset hurts less.'},
- baf:{n:'Balanced advantage fund',cat:'Balanced Advantage',r:10,c:'#93c5fd',why:'Moves between shares and bonds as markets get cheap or expensive, so falls hurt less.'},
+ baf:{n:'Balanced advantage fund',cat:'Balanced Advantage',r:10,c:'#93c5fd',why:'Moves between shares and bonds by itself: fewer shares when markets look expensive, more when cheap. Keeps you invested through falls.'},
  lc:{n:'Large cap fund',cat:'Large Cap',r:12,c:'#34d399',why:'The core: a manager picks among India\'s 100 biggest companies, the steadiest part of the share market.'},
  flx:{n:'Flexi cap fund',cat:'Flexi Cap',r:12,c:'#5eead4',why:'A manager picks across company sizes. The bot picks one that shares few companies with the large cap fund.'},
- mid:{n:'Mid cap fund',cat:'Mid Cap',r:13,c:'#a5b4fc',why:'Faster-growing companies. Capped at 20% of the plan because they can fall 40% in bad years.'}
+ mid:{n:'Mid cap fund',cat:'Mid Cap',r:13,c:'#a5b4fc',why:'Faster-growing companies. Capped at 20% of the plan because they can fall 40% in bad years.'},
+ agg:{n:'Aggressive hybrid fund',cat:'Aggressive Hybrid',r:11,c:'#fda4af',why:'Mostly shares (65–80%) with a slice of bonds (20–35%). Grows close to an equity fund, while the bond part softens falls a little.'}
 };
+/* NV-V13 */const ROLE={lc:'Grow',flx:'Grow',mid:'Grow',agg:'Balance',baf:'Balance',mul:'Cushion',ch:'Steady',sd:'Steady',liq:'Safe'};
 const OV={'lc|flx':19,'lc|mid':4,'flx|mid':11,'lc|baf':15,'baf|flx':12,'baf|mid':4,'lc|mul':12,'flx|mul':10,'mid|mul':3,'baf|mul':9};
 const GOALS=[['Emergency fund',1],['Trip or bike',2],['Car',5],['House down payment',10],['Freedom by 40',15],['Retirement',25]];
 const RISK=[['Sell to stop the pain',0],['Wait it out',1],['Invest more, it\'s a sale',2]];
@@ -2071,7 +2079,7 @@ function mix(h,r){
  if(h<=3)return r?[['sd',60],['liq',40]]:[['liq',60],['sd',40]];
  if(h<=5)return[[['sd',50],['ch',50]],[['baf',50],['sd',30],['lc',20]],[['baf',40],['lc',40],['sd',20]]][r];
  if(h<=7)return[[['baf',50],['lc',30],['sd',20]],[['lc',45],['flx',35],['sd',20]],[['lc',45],['flx',40],['mid',15]]][r];
- return[[['lc',45],['baf',35],['sd',20]],[['lc',45],['flx',35],['mid',20]],[['lc',40],['flx',40],['mid',20]]][r];
+ return[[['lc',45],['baf',35],['sd',20]],[['lc',35],['flx',25],['mid',15],['baf',25]],[['lc',35],['flx',30],['mid',20],['agg',15]]][r];
 }
 let F=null;
 fetch('funddata.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(D=>{if(!D)return;F={};D.cats.forEach((c,ci)=>{const rs=D.rows.filter(x=>x[2]===ci),t=rs.map(x=>x[8]).filter(v=>v!=null).sort((a,b)=>a-b);F[c[0]]={n:rs.length,ter:t.length?t[t.length>>1]:null}});botRun()}).catch(()=>{});
@@ -2079,7 +2087,7 @@ function botRun(){
  const h=+$('botYrs').value,amt=+$('botAmt').value;
  $('botYrsO').textContent=h===1?'within 1 year':'in '+h+' years';$('botAmtO').textContent='₹'+amt.toLocaleString('en-IN')+'/mo';
  let m=mix(h,ri);
- if(amt<1000&&m.length>1)m=[m[0]];else if(amt<2000&&m.length>2)m=m.slice(0,2);
+ if(amt<1000&&m.length>1)m=[m[0]];else if(amt<2000&&m.length>2)m=m.slice(0,2);else if(amt<5000&&m.length>3)m=m.slice(0,3);
  let tot=m.reduce((a,x)=>a+x[1],0);m=m.map(x=>[x[0],Math.round(x[1]/tot*100)]);
  if(h>3){const cw=[25,20,15][ri];m=m.map(x=>[x[0],Math.round(x[1]*(100-cw)/100)]);m[0][1]+=100-cw-m.reduce((a,x)=>a+x[1],0);m.push(['mul',cw])}
  const goal=GOALS[gi][0];
@@ -2088,8 +2096,8 @@ function botRun(){
  $('botSplit').innerHTML=m.map(([k,p])=>`<div style="width:${p}%;background:${T[k].c}" title="${esc(T[k].n)} ${p}%">${p>=12?p+'%':''}</div>`).join('');
  $('botSplit').setAttribute('aria-label','Split: '+m.map(([k,p])=>T[k].n+' '+p+'%').join(', '));
  $('botFunds').innerHTML=m.map(([k,p],i)=>{const t=T[k],f=F&&F[t.cat],a=Math.round(amt*p/100/50)*50;
-  return `<li class="bfund"><span class="sw" style="background:${t.c}"></span><div><h4>${esc(t.n)}</h4><span class="hid">Fund ${String.fromCharCode(65+i)} · name hidden until registration</span></div><div class="amt2">₹${a.toLocaleString('en-IN')}<small>${p}% a month</small></div><p>${esc(t.why)}</p><div class="facts">${f?`<span>${f.n} funds of this type tracked</span>`:''}${f&&f.ter!=null?`<span>Typical yearly cost ${f.ter.toFixed(2)}%</span>`:''}<span class="lock">Nivesho Score: after registration</span></div></li>`}).join('');
- const ks=m.map(x=>x[0]);let hi=0;for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const v=OV[ks[i]+'|'+ks[j]]??OV[ks[j]+'|'+ks[i]]??1;hi=Math.max(hi,v)}
+  return `<li class="bfund"><span class="sw" style="background:${t.c}"></span><div><h4><span class="role" data-r="${ROLE[k]}">${ROLE[k]}</span>${esc(t.n)}</h4><span class="hid">Fund ${String.fromCharCode(65+i)} · name hidden until registration</span></div><div class="amt2">₹${a.toLocaleString('en-IN')}<small>${p}% a month</small></div><p>${esc(t.why)}</p><div class="facts">${f?`<span>${f.n} funds of this type tracked</span>`:''}${f&&f.ter!=null?`<span>Typical yearly cost ${f.ter.toFixed(2)}%</span>`:''}<span class="lock">Nivesho Score: after registration</span></div></li>`}).join('');
+ const ks=m.map(x=>x[0]);let hi=0;for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const v=OV[ks[i]+'|'+ks[j]]??OV[ks[j]+'|'+ks[i]];if(v!=null)hi=Math.max(hi,v)}
  $('botOvl').innerHTML=m.length>1?`<b style="font-size:15px">Most companies any two funds share: ${hi}% <span class="note">(sample)</span></b><div class="ovl-t" aria-hidden="true"><i style="width:${hi*2.5}%"></i><b></b></div><div class="ovl-l"><span>0%, nothing shared</span><span>20% limit</span><span>40%</span></div>`:`<b style="font-size:15px">One fund is enough for this amount.</b><span class="note">The bot adds more funds once your SIP is big enough to split.</span>`;
  const ret=m.reduce((a,[k,p])=>a+T[k].r*p/100,0),last=sim(amt,0,h,ret).at(-1);
  $('botProj').innerHTML=`<div><b>${inr(last.i)}</b><span>you put in over ${h===1?'1 year':h+' years'}</span></div><div><b style="color:#0a8a4a">${inr(last.v)}</b><span>could become, at an assumed ${ret.toFixed(1)}% a year</span></div>`;
