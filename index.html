@@ -1742,7 +1742,7 @@ footer .wrap{text-align:center}
 <div class="mf-proj-h"><h3>Where it could be</h3><b id="mfFuture">₹0</b></div>
 <div class="field"><label for="mfYrs">In <output id="mfYrsO">10 years</output></label><input type="range" id="mfYrs" min="1" max="30" value="10"></div>
 <div class="field"><label for="mfSipAll">Keep investing every month <output id="mfSipO"></output></label><input type="range" id="mfSipAll" min="0" max="100000" step="500" value="0"></div>
-<details class="adv"><summary><span>Assumptions</span><b id="mfRetSum">12% a year</b></summary><div class="field"><label for="mfRet">Assumed yearly return <output id="mfRetO"></output></label><input type="range" id="mfRet" min="4" max="15" step="0.5" value="12"></div><p class="note">An assumption, not a promise. Markets can fall 20–30% in a bad year.</p></details>
+<details class="adv"><summary><span>Assumptions</span><b id="mfRetSum">12% a year</b></summary><div class="field"><label for="mfRet">Assumed yearly return <output id="mfRetO"></output></label><input type="range" id="mfRet" min="4" max="15" step="0.1" value="12"></div><p class="note">An assumption, not a promise. Markets can fall 20–30% in a bad year.</p></details>
 <p class="note" id="mfSplit"></p>
 </div>
 
@@ -1787,7 +1787,7 @@ footer .wrap{text-align:center}
 <div class="rv-panel" data-step="2">
 <p class="rv-kick">Step 3 of 3</p>
 <h3>Has life changed?</h3>
-<p class="rv-why">A new job or a goal coming close matters more than any market move. Tick what you've looked at.</p>
+<p class="rv-why">A new job or a goal coming close matters more than any market move. Tick each one once it's true or checked.</p>
 <ul class="rv-checks" id="rvChecks"></ul>
 </div>
 
@@ -2127,7 +2127,7 @@ function botRun(){
   return `<li class="bfund"><span class="sw" style="background:${t.c}"></span><div><h4><span class="role" data-r="${ROLE[k]}">${ROLE[k]}</span>${esc(t.n)}</h4><span class="hid">Fund ${String.fromCharCode(65+i)} · name hidden until registration</span></div><div class="amt2">₹${a.toLocaleString('en-IN')}<small>${p}% a month</small></div><p>${esc(t.why)}</p><div class="facts">${f?`<span>${f.n} funds of this type tracked</span>`:''}${f&&f.ter!=null?`<span>Typical yearly cost ${f.ter.toFixed(2)}%</span>`:''}<span class="lock">Nivesho Score: after registration</span></div></li>`}).join('');
  const ks=m.map(x=>x[0]);let hi=0;for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const v=OV[ks[i]+'|'+ks[j]]??OV[ks[j]+'|'+ks[i]];if(v!=null)hi=Math.max(hi,v)}
  $('botOvl').innerHTML=m.length>1?`<b style="font-size:15px">Most companies any two funds share: ${hi}% <span class="note">(sample)</span></b><div class="ovl-t" aria-hidden="true"><i style="width:${hi*2.5}%"></i><b></b></div><div class="ovl-l"><span>0%, nothing shared</span><span>20% limit</span><span>40%</span></div>`:`<b style="font-size:15px">One fund is enough for this amount.</b><span class="note">The bot adds more funds once your SIP is big enough to split.</span>`;
- const ret=m.reduce((a,[k,p])=>a+T[k].r*p/100,0),last=sim(amt,0,h,ret).at(-1);
+ const ret=m.reduce((a,[k,p])=>a+T[k].r*p/100,0),last=sim(amt,0,h,ret).at(-1);/* NV-V18 */window.nvBotRet=ret;try{localStorage.setItem('nv-plan',JSON.stringify({ret:+ret.toFixed(1),h,amt}))}catch(e){}
  /* NV-V14 */const SC=[['Weak markets',ret*.7,'w'],['Expected',ret,'e'],['Strong markets',ret*1.2,'s']].map(([l,r,c])=>[l,r,c,sim(amt,0,h,r).at(-1).v]),mx=SC[2][3]||1;
  $('botProj').innerHTML=`<div class="bp-in">You put in <b>${inr(last.i)}</b> over ${h===1?'1 year':h+' years'}. It could become:</div>`+SC.map(([l,r,c,v])=>`<div class="bp-row bp-${c}"><div class="bp-top"><span>${l} <small>${r.toFixed(1)}% a year</small></span><b>${inr(v)}</b></div><div class="bp-trk"><i style="width:${Math.max(4,v/mx*100)}%"></i><em style="left:${last.i/mx*100}%"></em></div></div>`).join('')+`<p class="bp-note">Plans are built on the expected line. The black tick is what you put in. Real returns won't be steady or guaranteed.</p>`;
 }
@@ -2526,7 +2526,7 @@ function render(){
  $('mfAsOf').textContent='Worth today'+(P.asof?` · statement of ${P.asof}`:'');
  $('mfInvested').textContent=inr(inv);$('mfGain').textContent=(g>=0?'+':'')+inr(g)+(inv?` (${(g/inv*100).toFixed(1)}%)`:'');$('mfGain').className=g>=0?'mf-up':'mf-dn';
  const cfs=[];P.funds.forEach(f=>(f.tx||[]).forEach(t=>{if(t.a)cfs.push([t.d,-t.a])}));
- if(cfs.length){cfs.sort((a,b)=>a[0]-b[0]);cfs.push([P.asofT||Date.now(),val]);const x=xirr(cfs);$('mfXirr').textContent=isFinite(x)?(x*100).toFixed(1)+'%':'–';$('mfXirr').className=x>=0?'mf-up':'mf-dn'}else{$('mfXirr').textContent='–';$('mfXirr').className=''}
+ if(cfs.length){cfs.sort((a,b)=>a[0]-b[0]);cfs.push([P.asofT||Date.now(),val]);const x=xirr(cfs);$('mfXirr').textContent=isFinite(x)?(x*100).toFixed(1)+'%':'–';$('mfXirr').className=x>=0?'mf-up':'mf-dn'}else{$('mfXirr').innerHTML=P.funds.length?'<small style="font-size:13px;font-weight:500;color:#94a3b8">Needs your CAS</small>':'–';$('mfXirr').className=''}
  const sipNow=P.funds.reduce((s,f)=>s+(f.sip||0),0);
  if(P.sipAll==null){P.sipAll=sipNow;}
  $('mfSipAll').value=P.sipAll;
@@ -2639,7 +2639,7 @@ const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const toast=t=>{const el=q('toast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)};
 const rate=y=>y<=1?6.5:y<=3?7.5:y<=5?9:y<=7?10.5:12;
-let gRate=null;const sipFor=(target,have,y,rr)=>{const r=(rr||rate(y))/1200,n=y*12,fv=have*Math.pow(1+r,n),need=Math.max(0,target-fv);return need<=0?0:need*r/(Math.pow(1+r,n)-1)/(1+r)};
+let gRate=null;const sipFor=(target,have,y,rr)=>{const r=Math.pow(1+(rr||rate(y))/100,1/12)-1,n=y*12,fv=have*Math.pow(1+r,n),need=Math.max(0,target-fv);return need<=0?0:need*r/(Math.pow(1+r,n)-1)/(1+r)};
 const ring=(p,size)=>{p=Math.max(0,Math.min(1,p));const r=26,c=2*Math.PI*r;return `<svg viewBox="0 0 64 64" ${size?`class="${size}"`:''} role="img" aria-label="${Math.round(p*100)}% there"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#eef2f6" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="#047857" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="36.5" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="Inter,sans-serif">${Math.round(p*100)}%</text></svg>`};
 
 /* ---------- journey ---------- */
@@ -2672,7 +2672,7 @@ function render(){
  if(xt)xt.textContent='Journey '+n+'/'+T;if(xf)xf.style.width=(n/T*100)+'%';
  const xp=xt&&xt.closest('.xp');if(xp)xp.title='Your money journey';
  nextStep(st);
- if(prev){st.forEach((ok,i)=>{if(ok&&!prev[i]&&i>1){const nx=st.indexOf(false);toast(`Step ${i+1} of ${T} done: ${STEPS[i][1]}.`+(nx>=0?` Next: ${STEPS[nx][1]}.`:' Journey complete.'))}})}
+ if(prev){st.forEach((ok,i)=>{if(ok&&!prev[i]&&i>1){const nx=st.indexOf(false);toast(`${st.filter(Boolean).length} of ${T} steps done: ${STEPS[i][1]}.`+(nx>=0?` Next: ${STEPS[nx][1]}.`:' Journey complete.'))}})}
  prev=st;
 }
 function nextStep(st){
@@ -2697,12 +2697,14 @@ window.addEventListener('hashchange',()=>setTimeout(render,0));
 
 /* ---------- goals ---------- */
 const goals=()=>{const g=rd('nv-goals');return Array.isArray(g)?g:[]};
+const pfWorth=()=>{const pf=rd('nv-portfolio');return pf&&pf.funds&&pf.funds.length?pf.funds.reduce((s,f)=>s+(+f.value||+f.cost||0),0):0};
+window.nvRenderGoals=()=>renderGoals();const have=(x,g)=>{const w=pfWorth();if(!w)return x.saved||0;g=g||goals();const tm=g.reduce((s,y)=>s+(+y.monthly||0),0);return tm?w*(+x.monthly||0)/tm:w/g.length};window.nvGoalHave=have;
 const saveGoals=g=>{wr('nv-goals',g);renderGoals();render()};
 function prefill(force){
  const n=q('glName'),t=q('glTarget'),y=q('glYrs');if(!n)return;
  const gl=document.querySelector('#botGoal input:checked')?.parentElement?.textContent?.trim()||'My goal';
  const yrs=+(q('botYrs')?.value||5),amt=+(q('botAmt')?.value||3000);
- const m=(q('botProj')?.textContent||'').match(/assumed ([\d.]+)% a year/);gRate=m?+m[1]:null;gRateY=yrs;const r=(gRate||rate(yrs))/1200,k=yrs*12;
+ gRate=window.nvBotRet?+window.nvBotRet.toFixed(1):null;gRateY=yrs;const r=Math.pow(1+(gRate||rate(yrs))/100,1/12)-1,k=yrs*12;
  const fv=amt*((Math.pow(1+r,k)-1)/r)*(1+r);
  if(force||!n.value)n.value=gl;
  if(force||!t.value)t.value=Math.max(1000,Math.round(fv/10000)*10000);
@@ -2717,8 +2719,8 @@ function calc(){
 }
 function renderGoals(){
  const L=q('glList');if(!L)return;const g=goals(),yr=new Date().getFullYear();
- L.innerHTML=g.length?g.map((x,i)=>{const p=x.target?Math.min(1,(x.saved||0)/x.target):0,left=Math.max(0,x.due-yr);
-  return `<div class="gl-item">${ring(p)}<div><h4>${E(x.name)}</h4><p>${R(x.saved||0)} of ${R(x.target)} · by ${x.due}${left?` (${left} yr${left>1?'s':''})`:''}</p><p>${R(x.monthly)} a month planned</p><div class="gl-acts"><input type="number" min="0" step="500" inputmode="numeric" placeholder="₹ add" aria-label="Add money to ${E(x.name)}" data-add="${i}"><button type="button" data-addb="${i}">Add</button><button type="button" class="del" data-del="${i}" aria-label="Delete ${E(x.name)}">Delete</button></div></div></div>`}).join('')
+ const lk=pfWorth()>0;L.innerHTML=g.length?g.map((x,i)=>{const hv=have(x,g),p=x.target?Math.min(1,hv/x.target):0,left=Math.max(0,x.due-yr);
+  return `<div class="gl-item">${ring(p)}<div><h4>${E(x.name)}</h4><p>${R(hv)} of ${R(x.target)} · by ${x.due}${left?` (${left} yr${left>1?'s':''})`:''}</p><p>${R(x.monthly)} a month planned${lk?' · counted from My funds':''}</p><div class="gl-acts"${lk?' hidden':''}><input type="number" min="0" step="500" inputmode="numeric" placeholder="₹ add" aria-label="Add money to ${E(x.name)}" data-add="${i}"><button type="button" data-addb="${i}">Add</button><button type="button" class="del" data-del="${i}" aria-label="Delete ${E(x.name)}">Delete</button></div></div></div>`}).join('')
  :`<div class="gl-empty">No goals yet. Name one on the left. It takes a minute.</div>`;
 }
 if(q('glForm')){
@@ -2770,7 +2772,7 @@ function fyExtra(){
  ul.querySelectorAll('.fy-x').forEach(x=>x.remove());
  const g=goals(),s=rd('nv-sip')||{},cur=ym(new Date()),add=[];
  if((g.length||Object.keys(s).length)&&!s[cur])add.push(['#mygoals',`New month: did your SIP go through?`,'One tap keeps your run going']);
- if(g.length){const top=g.slice().sort((a,b)=>(b.saved/b.target)-(a.saved/a.target))[0];add.push(['#mygoals',`${top.name}: ${Math.round(Math.min(1,top.saved/top.target)*100)}% there`,`${R(top.saved)} of ${R(top.target)}`])}
+ if(g.length){const H=x=>window.nvGoalHave?window.nvGoalHave(x,g):(x.saved||0);const top=g.slice().sort((a,b)=>(H(b)/b.target)-(H(a)/a.target))[0];add.push(['#mygoals',`${top.name}: ${Math.round(Math.min(1,H(top)/top.target)*100)}% there`,`${R(H(top))} of ${R(top.target)}`])}
  if(!add.length)return;
  ul.insertAdjacentHTML('afterbegin',add.map(x=>`<li class="fy-x"><a href="${x[0]}"><div>${E(x[1])}<span>${E(x[2])}</span></div></a></li>`).join(''));box.hidden=false;
 }
@@ -2874,12 +2876,12 @@ function renderFunds(){
   (pf.funds.some(f=>/regular/i.test(f.name))?'<p class="rv-sub" style="margin:10px 0 0">Moving from Regular to Direct counts as selling: check tax and exit load first, or just point new SIPs to the Direct plan.</p>':'');
 }
 const CHECKS=[
- ['goal','Did a goal change?','New job, marriage, a house, a baby. Update your goals and the years left.'],
- ['near','Is any goal under 3 years away?','Move that money towards debt funds bit by bit.'],
- ['emerg','Emergency fund still covers 6 months?','Top it up before investing more.'],
- ['step','Raised your SIP with your pay rise?','Even 10% more a year adds a lot over time.'],
- ['nom','Nominee added on every folio?','Check on MF Central or the fund house site.'],
- ['news','Any fund changed its manager or type?','Fund houses email you about this. Read it once.']
+ ['goal','My goals are up to date','New job, marriage, a house, a baby? Update the goal and the years left.'],
+ ['near','Goals under 3 years away are safe','Money needed within 3 years moves to debt funds bit by bit.'],
+ ['emerg','Emergency fund covers 6 months','If not, top it up before investing more.'],
+ ['step','SIP raised with my pay rise','Even 10% more a year adds a lot over time.'],
+ ['nom','Nominee added on every folio','Check on MF Central or the fund house site.'],
+ ['news','Fund changes read','A new manager or a change of type? Fund houses email you. Read it once.']
 ];
 function renderReview(){
  if(!q('review'))return;
@@ -3039,6 +3041,14 @@ sec.addEventListener('click',e=>{
 });
 show(0);
 })();
+</script>
+<style>/* NV-V18 */.gl-acts[hidden]{display:none!important}</style>
+<script>/* NV-V18 my funds uses the bot's rate; goals refresh on page change */
+(function(){const s=document.getElementById('mfRet');
+function useBotRate(){if(!s||s.dataset.touched)return;let p=null;try{p=JSON.parse(localStorage.getItem('nv-plan')||'null');if(!localStorage.getItem('nv-bot-done'))p=null}catch(e){}
+ if(p&&p.ret&&+s.value!==p.ret){s.value=Math.min(15,Math.max(4,p.ret));s.dispatchEvent(new Event('input',{bubbles:true}))}}
+if(s)s.addEventListener('input',e=>{if(e.isTrusted)s.dataset.touched=1});
+useBotRate();addEventListener('hashchange',()=>setTimeout(()=>{useBotRate();window.nvRenderGoals&&window.nvRenderGoals()},0));})();
 </script>
 </body>
 </html>
