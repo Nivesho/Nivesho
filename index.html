@@ -1164,6 +1164,11 @@ section.band.sub-on{padding-top:36px}
  .rv-nav{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:#fff;margin:18px -16px -14px;padding:12px 16px;border-radius:0 0 22px 22px}
 }
 </style>
+<style>/* NV-V12 menu on the left */
+.drawer{left:0;right:auto;transform:translateX(-100%);box-shadow:20px 0 40px rgba(15,23,42,.15)}
+.drawer.open{transform:none}
+nav .menubtn{order:-1;margin:0 12px 0 0}
+</style>
 </head>
 <body>
 <nav><div class="wrap">
