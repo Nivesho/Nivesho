@@ -1175,6 +1175,25 @@ nav .menubtn{order:-1;margin:0 12px 0 0}
 .bfund h4 .role[data-r=Balance]{background:#eef2ff;color:#4338ca}
 .bfund h4 .role[data-r=Cushion]{background:#fef3c7;color:#92400e}
 </style>
+<style>/* NV-V14 */
+#botProj.bproj{display:block}
+#botProj .bp-in{border:0!important;padding:0;margin:0 0 12px;font-size:14px;color:#475569}
+#botProj .bp-in b{display:inline;font-size:15px!important;color:#0f172a;white-space:nowrap}
+#botProj .bp-row{border:0!important;padding:0;margin:0 0 14px}
+#botProj .bp-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:0!important;padding:0;margin-bottom:6px}
+#botProj .bp-top span{font:600 14px Inter,sans-serif;color:#0f172a}
+#botProj .bp-top small{font-weight:500;color:#94a3b8;margin-left:4px}
+#botProj .bp-top b{font-size:18px!important;color:#0f172a}
+#botProj .bp-e .bp-top b{font-size:22px!important;color:#047857}
+#botProj .bp-trk{position:relative;height:8px;border:0!important;padding:0;border-radius:99px;background:#eef2f6}
+#botProj .bp-trk i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#cbd5e1}
+#botProj .bp-e .bp-trk i{background:#047857}
+#botProj .bp-s .bp-trk i{background:#6ee7b7}
+#botProj .bp-trk em{position:absolute;top:-4px;width:2px;height:16px;border-radius:2px;background:#0f172a}
+#botProj .bp-note{margin:4px 0 0;font-size:12px;color:#94a3b8}
+.drawer .dlinks small{display:none}
+.drawer .dlinks a{padding-top:14px!important;padding-bottom:14px!important}
+</style>
 </head>
 <body>
 <nav><div class="wrap">
@@ -2100,7 +2119,8 @@ function botRun(){
  const ks=m.map(x=>x[0]);let hi=0;for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const v=OV[ks[i]+'|'+ks[j]]??OV[ks[j]+'|'+ks[i]];if(v!=null)hi=Math.max(hi,v)}
  $('botOvl').innerHTML=m.length>1?`<b style="font-size:15px">Most companies any two funds share: ${hi}% <span class="note">(sample)</span></b><div class="ovl-t" aria-hidden="true"><i style="width:${hi*2.5}%"></i><b></b></div><div class="ovl-l"><span>0%, nothing shared</span><span>20% limit</span><span>40%</span></div>`:`<b style="font-size:15px">One fund is enough for this amount.</b><span class="note">The bot adds more funds once your SIP is big enough to split.</span>`;
  const ret=m.reduce((a,[k,p])=>a+T[k].r*p/100,0),last=sim(amt,0,h,ret).at(-1);
- $('botProj').innerHTML=`<div><b>${inr(last.i)}</b><span>you put in over ${h===1?'1 year':h+' years'}</span></div><div><b style="color:#0a8a4a">${inr(last.v)}</b><span>could become, at an assumed ${ret.toFixed(1)}% a year</span></div>`;
+ /* NV-V14 */const SC=[['Weak markets',ret*.7,'w'],['Expected',ret,'e'],['Strong markets',ret*1.2,'s']].map(([l,r,c])=>[l,r,c,sim(amt,0,h,r).at(-1).v]),mx=SC[2][3]||1;
+ $('botProj').innerHTML=`<div class="bp-in">You put in <b>${inr(last.i)}</b> over ${h===1?'1 year':h+' years'}. It could become:</div>`+SC.map(([l,r,c,v])=>`<div class="bp-row bp-${c}"><div class="bp-top"><span>${l} <small>${r.toFixed(1)}% a year</small></span><b>${inr(v)}</b></div><div class="bp-trk"><i style="width:${Math.max(4,v/mx*100)}%"></i><em style="left:${last.i/mx*100}%"></em></div></div>`).join('')+`<p class="bp-note">Plans are built on the expected line. The black tick is what you put in. Real returns won't be steady or guaranteed.</p>`;
 }
 $('botGoal').addEventListener('change',e=>{gi=+e.target.value;$('botYrs').value=GOALS[gi][1];botRun()});
 $('botRisk').addEventListener('change',e=>{ri=+e.target.value;botRun()});
