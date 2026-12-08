@@ -2097,10 +2097,10 @@ const T={
 const OV={'lc|flx':19,'lc|mid':4,'flx|mid':11,'lc|baf':15,'baf|flx':12,'baf|mid':4,'lc|mul':12,'flx|mul':10,'mid|mul':3,'baf|mul':9};
 const GOALS=[['Emergency fund',1],['Trip or bike',2],['Car',5],['House down payment',10],['Freedom by 40',15],['Retirement',25]];
 const RISK=[['Sell to stop the pain',0],['Wait it out',1],['Invest more, it\'s a sale',2]];
-let gi=3,ri=1;
+let gi=3,ri=1;/* NV-V19 */let SA=null;try{SA=JSON.parse(localStorage.getItem('nv-bot-ans')||'null')}catch(e){}if(SA){if(SA.g>=0&&SA.g<6)gi=SA.g;if(SA.r>=0&&SA.r<3)ri=SA.r}
 $('botGoal').innerHTML=GOALS.map((g,i)=>`<label class="opt"><input type="radio" name="botG" value="${i}" ${i===gi?'checked':''}><span>${esc(g[0])}</span></label>`).join('');
 $('botRisk').innerHTML=RISK.map((r,i)=>`<label class="opt"><input type="radio" name="botR" value="${i}" ${i===ri?'checked':''}><span>${esc(r[0])}</span></label>`).join('');
-$('botYrs').value=GOALS[gi][1];
+$('botYrs').value=GOALS[gi][1];if(SA){if(SA.y)$('botYrs').value=SA.y;if(SA.a)$('botAmt').value=SA.a}
 function mix(h,r){
  if(h<=1)return[['liq',100]];
  /* NV-V15 */if(h<=2)return r?[['sd',60],['liq',40]]:[['liq',60],['sd',40]];
@@ -2127,7 +2127,7 @@ function botRun(){
   return `<li class="bfund"><span class="sw" style="background:${t.c}"></span><div><h4><span class="role" data-r="${ROLE[k]}">${ROLE[k]}</span>${esc(t.n)}</h4><span class="hid">Fund ${String.fromCharCode(65+i)} · name hidden until registration</span></div><div class="amt2">₹${a.toLocaleString('en-IN')}<small>${p}% a month</small></div><p>${esc(t.why)}</p><div class="facts">${f?`<span>${f.n} funds of this type tracked</span>`:''}${f&&f.ter!=null?`<span>Typical yearly cost ${f.ter.toFixed(2)}%</span>`:''}<span class="lock">Nivesho Score: after registration</span></div></li>`}).join('');
  const ks=m.map(x=>x[0]);let hi=0;for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const v=OV[ks[i]+'|'+ks[j]]??OV[ks[j]+'|'+ks[i]];if(v!=null)hi=Math.max(hi,v)}
  $('botOvl').innerHTML=m.length>1?`<b style="font-size:15px">Most companies any two funds share: ${hi}% <span class="note">(sample)</span></b><div class="ovl-t" aria-hidden="true"><i style="width:${hi*2.5}%"></i><b></b></div><div class="ovl-l"><span>0%, nothing shared</span><span>20% limit</span><span>40%</span></div>`:`<b style="font-size:15px">One fund is enough for this amount.</b><span class="note">The bot adds more funds once your SIP is big enough to split.</span>`;
- const ret=m.reduce((a,[k,p])=>a+T[k].r*p/100,0),last=sim(amt,0,h,ret).at(-1);/* NV-V18 */window.nvBotRet=ret;try{localStorage.setItem('nv-plan',JSON.stringify({ret:+ret.toFixed(1),h,amt}))}catch(e){}
+ const ret=m.reduce((a,[k,p])=>a+T[k].r*p/100,0),last=sim(amt,0,h,ret).at(-1);/* NV-V18 */window.nvBotRet=ret;try{localStorage.setItem('nv-plan',JSON.stringify({ret:+ret.toFixed(1),h,amt}));localStorage.setItem('nv-bot-ans',JSON.stringify({g:gi,r:ri,y:h,a:amt}))}catch(e){}
  /* NV-V14 */const SC=[['Weak markets',ret*.7,'w'],['Expected',ret,'e'],['Strong markets',ret*1.2,'s']].map(([l,r,c])=>[l,r,c,sim(amt,0,h,r).at(-1).v]),mx=SC[2][3]||1;
  $('botProj').innerHTML=`<div class="bp-in">You put in <b>${inr(last.i)}</b> over ${h===1?'1 year':h+' years'}. It could become:</div>`+SC.map(([l,r,c,v])=>`<div class="bp-row bp-${c}"><div class="bp-top"><span>${l} <small>${r.toFixed(1)}% a year</small></span><b>${inr(v)}</b></div><div class="bp-trk"><i style="width:${Math.max(4,v/mx*100)}%"></i><em style="left:${last.i/mx*100}%"></em></div></div>`).join('')+`<p class="bp-note">Plans are built on the expected line. The black tick is what you put in. Real returns won't be steady or guaranteed.</p>`;
 }
