@@ -1202,6 +1202,7 @@ section.band>.wrap>:is(span,.lvl,.motto){display:flex;width:fit-content}
 section.band>.wrap>:is(.cta,.chips,.gz-rules2,.fx-foot,.fx-key){justify-content:center}
 footer .wrap{text-align:center}
 </style>
+<style>/* NV-V20 */.lane .lost{grid-column:-2/-1;padding-left:2px!important;margin-top:-8px}</style>
 </head>
 <body>
 <nav><div class="wrap">
@@ -1893,7 +1894,7 @@ const adj=v=>real?v/Math.pow(1.06,wEnd-age):v;
 const delays=[0,3,5,10].filter(d=>age+d<wEnd);
 const rows=delays.map(d=>({d,start:age+d,v:adj(fvAge(m,ret,age+d)),inv:m*12*(wEnd-age-d)}));
 const top=rows[0].v||1;
-$('race').innerHTML=rows.map((r,i)=>`<div><div class="lane ${i?'':'first'}"><div class="who">${i?'Start at '+r.start:'Start now, at '+r.start}<small>${i?'wait '+r.d+' years, invest '+(wEnd-r.start):'invest '+(wEnd-r.start)} years</small></div><div class="track"><div class="fill" data-w="${Math.max(2,r.v/top*100)}"></div><span class="amt">${inr(r.v)}</span></div></div>${i?`<span class="lost">${inr(top-r.v)} less (${Math.round((1-r.v/top)*100)}% gone)</span>`:''}</div>`).join('');
+$('race').innerHTML=rows.map((r,i)=>`<div><div class="lane ${i?'':'first'}"><div class="who">${i?'Start at '+r.start:'Start now, at '+r.start}<small>${i?'wait '+r.d+' years, invest '+(wEnd-r.start):'invest '+(wEnd-r.start)} years</small></div><div class="track"><div class="fill" data-w="${Math.max(2,r.v/top*100)}"></div><span class="amt">${inr(r.v)}</span></div>${i?`<span class="lost">${inr(top-r.v)} less (${Math.round((1-r.v/top)*100)}% gone)</span>`:''}</div></div>`).join('');
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#race .fill').forEach(f=>f.style.width=f.dataset.w+'%')));
 const five=rows.find(r=>r.d===5)||rows.at(-1);
 $('waitHead').innerHTML=`Wait ${five.d} years and you lose <em>${esc(inr(top-five.v))}</em>`;
