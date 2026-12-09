@@ -2092,9 +2092,10 @@ const T={
  lc:{n:'Large cap fund',cat:'Large Cap',r:12,c:'#34d399',why:'The core: a manager picks among India\'s 100 biggest companies, the steadiest part of the share market.'},
  flx:{n:'Flexi cap fund',cat:'Flexi Cap',r:12,c:'#5eead4',why:'A manager picks across company sizes. The bot picks one that shares few companies with the large cap fund.'},
  mid:{n:'Mid cap fund',cat:'Mid Cap',r:13,c:'#a5b4fc',why:'Faster-growing companies. Capped at 20% of the plan because they can fall 40% in bad years.'},
+ sml:{n:'Small cap fund',cat:'Small Cap',r:13,c:'#c4b5fd',why:'Young, fast-growing companies. Only for goals 15+ years away, and kept with mid cap under 20% of the plan, because they can fall 40% or more.'},
  agg:{n:'Aggressive hybrid fund',cat:'Aggressive Hybrid',r:11,c:'#fda4af',why:'Mostly shares (65–80%) with a slice of bonds (20–35%). Grows close to an equity fund, while the bond part softens falls a little.'}
 };
-/* NV-V13 */const ROLE={lc:'Grow',flx:'Grow',mid:'Grow',agg:'Balance',baf:'Balance',mul:'Cushion',ch:'Steady',sd:'Steady',liq:'Safe'};
+/* NV-V13 */const ROLE={lc:'Grow',flx:'Grow',mid:'Grow',sml:'Grow',agg:'Balance',baf:'Balance',mul:'Cushion',ch:'Steady',sd:'Steady',liq:'Safe'};
 const OV={'lc|flx':19,'lc|mid':4,'flx|mid':11,'lc|baf':15,'baf|flx':12,'baf|mid':4,'lc|mul':12,'flx|mul':10,'mid|mul':3,'baf|mul':9};
 const GOALS=[['Emergency fund',1],['Trip or bike',2],['Car',5],['House down payment',10],['Freedom by 40',15],['Retirement',25]];
 const RISK=[['Sell to stop the pain',0],['Wait it out',1],['Invest more, it\'s a sale',2]];
@@ -2108,6 +2109,7 @@ function mix(h,r){
  if(h<=3)return[[['liq',60],['sd',40]],[['baf',40],['sd',60]],[['baf',60],['sd',40]]][r];
  if(h<=5)return[[['baf',40],['sd',40],['ch',20]],[['baf',60],['sd',20],['lc',20]],[['baf',50],['lc',30],['sd',20]]][r];
  if(h<=7)return[[['baf',50],['lc',30],['sd',20]],[['lc',45],['flx',35],['sd',20]],[['lc',45],['flx',40],['mid',15]]][r];
+ /* NV-V21 */if(h>=15&&r===2)return[['lc',35],['flx',30],['mid',10],['sml',10],['agg',15]];
  return[[['lc',45],['baf',35],['sd',20]],[['lc',45],['flx',35],['mid',20]],[['lc',35],['flx',30],['mid',20],['agg',15]]][r];
 }
 let F=null;
